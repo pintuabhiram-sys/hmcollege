@@ -109,7 +109,7 @@ export default function App() {
     const syncNavigationFromUrl = () => {
       const path = window.location.pathname.replace(/\/+$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
-      const routePages: Record<string, 'fees' | 'exams' | 'portal' | 'pay'> = {
+      const routePages: Record<string, 'fees' | 'exams' | 'portal' | 'pay' | undefined> = {
         '/fees': 'fees',
         '/exams': 'exams',
         '/student-portal': 'portal',
@@ -121,7 +121,7 @@ export default function App() {
         '#portal': 'portal',
         '#pay': 'pay'
       };
-      const page = routePages[path] || routePages[hash] || 'home';
+      const page: 'home' | 'fees' | 'exams' | 'portal' | 'pay' = routePages[path] || routePages[hash] || 'home';
       setCurrentPage(page);
 
       if (page !== 'home') {
@@ -454,7 +454,7 @@ export default function App() {
               <div className="hero">
                 <div>
                   <h1>
-                    Science, commerce and social work, <em>close to home.</em>
+                    Quality Education, Personal Care, <em>Bright Careers.</em>
                   </h1>
                   <p>
                     Degree (CUFYUGP 2024 Honours) and postgraduate programmes at Mariyad, Manjeri, affiliated to the University of Calicut. Small classes, real labs, and teachers who know your name.
