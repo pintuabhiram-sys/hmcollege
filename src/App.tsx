@@ -5,10 +5,8 @@ import {
   Printer,
   Wallet,
   UserRound,
-  CalendarDays,
   Award,
   Bell,
-  Download,
   ArrowRight
 } from 'lucide-react';
 import SemesterFeesModal from './components/SemesterFeesModal';
@@ -56,8 +54,8 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
 ];
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'exams' | 'portal' | 'pay'>('home');
-  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'exams' | 'portal' | 'contact'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'portal' | 'pay'>('home');
+  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact'>('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
   const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
@@ -93,9 +91,6 @@ export default function App() {
   const [showPortalPassword, setShowPortalPassword] = useState(false);
   const [isLoggedInStudent, setIsLoggedInStudent] = useState(false);
 
-  // Exams page state
-  const [examCourseFilter, setExamCourseFilter] = useState('');
-
   // Contact Form state
   const [nameVal, setNameVal] = useState('');
   const [phoneVal, setPhoneVal] = useState('');
@@ -107,19 +102,17 @@ export default function App() {
     const syncNavigationFromUrl = () => {
       const path = window.location.pathname.replace(/\/+$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
-      const routePages: Record<string, 'fees' | 'exams' | 'portal' | 'pay' | undefined> = {
+      const routePages: Record<string, 'fees' | 'portal' | 'pay' | undefined> = {
         '/fees': 'fees',
-        '/exams': 'exams',
         '/student-portal': 'portal',
         '/portal': 'portal',
         '/pay': 'pay',
         '#fees': 'fees',
-        '#exams': 'exams',
         '#student-portal': 'portal',
         '#portal': 'portal',
         '#pay': 'pay'
       };
-      const page: 'home' | 'fees' | 'exams' | 'portal' | 'pay' = routePages[path] || routePages[hash] || 'home';
+      const page: 'home' | 'fees' | 'portal' | 'pay' = routePages[path] || routePages[hash] || 'home';
       setCurrentPage(page);
 
       if (page !== 'home') {
@@ -172,10 +165,9 @@ export default function App() {
     return () => observer.disconnect();
   }, [currentPage]);
 
-  const navigateTo = (page: 'home' | 'fees' | 'exams' | 'portal' | 'pay', anchor?: string) => {
-    const routeHashes: Record<'fees' | 'exams' | 'portal' | 'pay', string> = {
+  const navigateTo = (page: 'home' | 'fees' | 'portal' | 'pay', anchor?: string) => {
+    const routeHashes: Record<'fees' | 'portal' | 'pay', string> = {
       fees: '#fees',
-      exams: '#exams',
       portal: '#student-portal',
       pay: '#pay'
     };
@@ -359,19 +351,6 @@ export default function App() {
               </li>
               <li>
                 <a
-                  href="/#exams"
-                  className={`nav-link ${activeNavItem === 'exams' ? 'active' : ''}`}
-                  aria-current={activeNavItem === 'exams' ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateTo('exams');
-                  }}
-                >
-                  Exams
-                </a>
-              </li>
-              <li>
-                <a
                   href="/#student-portal"
                   className={`nav-link ${activeNavItem === 'portal' ? 'active' : ''}`}
                   aria-current={activeNavItem === 'portal' ? 'page' : undefined}
@@ -522,18 +501,12 @@ export default function App() {
                 <button type="button" onClick={() => navigateTo('portal')}>
                   <UserRound className="quick-icon" aria-hidden="true" /><span className="quick-copy">Student login<span>Marks, attendance</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => navigateTo('exams')}>
-                  <CalendarDays className="quick-icon" aria-hidden="true" /><span className="quick-copy">Exam dates<span>By semester</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
                 <a href="https://results.uoc.ac.in/" target="_blank" rel="noopener noreferrer">
                   <Award className="quick-icon" aria-hidden="true" /><span className="quick-copy">Results<span>University of Calicut</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </a>
                 <a href="#notices" onClick={(e) => { e.preventDefault(); navigateTo('home', 'notices'); }}>
                   <Bell className="quick-icon" aria-hidden="true" /><span className="quick-copy">Notices<span>Latest updates</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </a>
-                <button type="button" onClick={() => navigateTo('exams')}>
-                  <Download className="quick-icon" aria-hidden="true" /><span className="quick-copy">Downloads<span>Forms, syllabus</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
               </div>
             </div>
           </div>
@@ -1156,111 +1129,6 @@ export default function App() {
               </p>
             </div>
           )}
-        </main>
-      )}
-
-      {/* =====================================================================
-          PAGE VIEW: EXAMS
-          ===================================================================== */}
-      {currentPage === 'exams' && (
-        <main className="wrap">
-          <div className="ph1">
-            <h1>Exams</h1>
-            <p>Timetables, deadlines and downloads in one place.</p>
-          </div>
-
-          <div className="panel">
-            <label className="f" style={{ maxWidth: '420px' }}>
-              Programme
-              <select
-                id="c"
-                value={examCourseFilter}
-                onChange={(e) => setExamCourseFilter(e.target.value)}
-              >
-                <option value="">All programmes</option>
-                {DETAILED_COURSES.map((course) => (
-                  <option key={course.id} value={course.id}>
-                    {course.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <div className="panel">
-            <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Exam timetable</h3>
-            <div className="tw">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Programme</th>
-                    <th>Semester</th>
-                    <th>Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DETAILED_COURSES.filter((c) => !examCourseFilter || c.id === examCourseFilter).map((course) =>
-                    course.semesters.map((sem) => (
-                      <tr key={`${course.id}-${sem.semester}`}>
-                        <td>{course.name}</td>
-                        <td>Semester {sem.semester}</td>
-                        <td style={{ fontWeight: 600, color: 'var(--coral)' }}>
-                          {sem.semester % 2 === 1 ? 'Nov 24, 2026' : 'Apr 18, 2027'}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="panel" id="results">
-            <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Important dates</h3>
-            <div className="tw">
-              <table style={{ minWidth: 0 }}>
-                <tbody>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)', width: '280px' }}>Exam registration last date</td>
-                    <td style={{ fontWeight: 700 }}>October 30, 2026</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Hall ticket download</td>
-                    <td style={{ fontWeight: 700 }}>November 15, 2026</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Results announced</td>
-                    <td style={{ fontWeight: 700 }}>January 12, 2027</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Revaluation last date</td>
-                    <td style={{ fontWeight: 700 }}>January 28, 2027</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="panel" id="downloads">
-            <h3 style={{ marginBottom: '10px', fontSize: '20px' }}>Downloads</h3>
-            <p style={{ margin: 0, color: '#374151', fontSize: '15px' }}>
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading latest University of Calicut syllabus...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Syllabus
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading 2026-27 Academic calendar...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Academic calendar
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading previous semester question papers...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Previous question papers
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading exam application forms...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Forms
-              </a>
-            </p>
-          </div>
         </main>
       )}
 
