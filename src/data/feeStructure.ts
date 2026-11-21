@@ -470,6 +470,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 21500,
     eligibility: 'Pass in +2 with Mathematics or Computer Science as a subject.',
     highlights: 'Full-stack software engineering, Cloud systems, Cybersecurity, and hands-on coding laboratories.',
+    summary: 'Build practical technology skills with the B.Sc. Information Technology Honours programme. Explore full-stack software engineering, cloud systems, and cybersecurity, supported by hands-on coding laboratories. Develop the knowledge to create, secure, and maintain the digital systems used across today’s connected world.',
     image: '/images/courses/bsc-it.svg'
   },
   {
@@ -483,6 +484,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 19000,
     eligibility: 'Pass in +2 Higher Secondary in any stream from recognized board.',
     highlights: 'Cognitive Science, Clinical counseling, Neuropsychology, and advanced psychometric testing lab.',
+    summary: 'Understand human thought and behaviour with the B.Sc. Psychology Honours programme. Explore cognitive science, clinical counselling, and neuropsychology, and gain exposure to psychometric testing in a dedicated laboratory. Build a foundation for further study and work in psychology and related fields.',
     image: '/images/courses/bsc-psy.svg'
   },
   {
@@ -496,6 +498,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 14500,
     eligibility: 'Pass in +2 Higher Secondary with Physics and Mathematics.',
     highlights: 'Quantum mechanics, Condensed matter, Advanced optics, Electronics lab, and Computational physics.',
+    summary: 'Investigate the principles that shape the physical world with the B.Sc. Physics Honours programme. The screenshot highlights quantum physics and optics, supported by laboratory learning. Develop analytical and scientific skills through the study of fundamental concepts and their applications.',
     image: '/images/courses/bsc-phy.svg'
   },
   {
@@ -509,6 +512,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15500,
     eligibility: 'Pass in +2 with Chemistry and Mathematics / Biology.',
     highlights: 'Organic synthesis, Analytical instrumentation, Polymer chemistry, and Green chemical methods.',
+    summary: 'Explore the science of matter with the B.Sc. Chemistry Honours programme. The screenshot highlights analytical and organic chemistry, with laboratory themes including chemical analysis. Build a foundation in chemical concepts and practical investigation.',
     image: '/images/courses/bsc-chem.svg'
   },
   {
@@ -522,6 +526,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 13000,
     eligibility: 'Pass in +2 with Mathematics group or equivalent.',
     highlights: 'Linear algebra, Real analysis, Data modeling, Graph theory, and Mathematical computing.',
+    summary: 'Develop mathematical reasoning with the B.Sc. Mathematics Honours programme. The screenshot highlights modelling and analysis, combining abstract concepts with ways to describe and interpret real-world problems. Strengthen your analytical skills for further study and a range of careers.',
     image: '/images/courses/bsc-math.svg'
   },
   {

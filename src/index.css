@@ -439,7 +439,7 @@ section {
 
 .face {
   aspect-ratio: 1;
-  border-radius: 50% 50% 50% 8px;
+  border-radius: 50%;
   background: linear-gradient(150deg, var(--green2), var(--green));
   display: grid;
   place-items: center;
@@ -1612,7 +1612,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
   padding-top: 8px;
 }
