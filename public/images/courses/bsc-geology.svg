@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f2e8"/>
+      <stop offset="100%" stop-color="#e5dccb"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="655" cy="95" r="38" fill="#f2b84b"/>
+  <path d="M90 250l150-130 125 95 145-120 200 155v100H90z" fill="#12503f"/>
+  <path d="M90 278q160-30 310 5t310-10v77H90z" fill="#8b5a3c"/>
+  <path d="M90 306q170-22 320 8t300-8v44H90z" fill="#c27d48"/>
+  <path d="M90 330q190-14 330 6t290-6v20H90z" fill="#e0502d"/>
+  <polygon points="185,205 215,155 245,205 230,245 200,245" fill="#5eead4" stroke="#0d3d31" stroke-width="3.5"/>
+  <polygon points="560,210 582,165 612,195 596,240 568,238" fill="#f2b84b" stroke="#0d3d31" stroke-width="3.5"/>
+  <text x="400" y="395" text-anchor="middle" fill="#12503f" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">GEOLOGY • MINERALOGY &amp; EARTH SCIENCE</text>
+</svg>

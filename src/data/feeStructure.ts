@@ -437,6 +437,7 @@ export interface CourseSummary {
   feePerSem: number;
   eligibility: string;
   highlights: string;
+  image: string;
 }
 
 export const COURSES_SUMMARY: CourseSummary[] = [
@@ -453,7 +454,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '36 Seats',
     feePerSem: 24000,
     eligibility: 'Pass in Higher Secondary (+2) with Mathematics / Computer Science / Informatics Practices or recognized equivalent under Calicut University UGCAP.',
-    highlights: 'Machine Learning, Robotics, Deep Learning, NLP, Generative AI & Blockchain Technology under CUFGP 2024 Regulations.'
+    highlights: 'Machine Learning, Robotics, Deep Learning, NLP, Generative AI & Blockchain Technology under CUFGP 2024 Regulations.',
+    image: '/images/courses/bsc-ai.svg'
   },
   {
     id: 'bsc-it',
@@ -465,7 +467,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '36 Seats',
     feePerSem: 21500,
     eligibility: 'Pass in +2 with Mathematics or Computer Science as a subject.',
-    highlights: 'Full-stack software engineering, Cloud systems, Cybersecurity, and hands-on coding laboratories.'
+    highlights: 'Full-stack software engineering, Cloud systems, Cybersecurity, and hands-on coding laboratories.',
+    image: '/images/courses/bsc-it.svg'
   },
   {
     id: 'bsc-psy',
@@ -477,7 +480,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '36 Seats',
     feePerSem: 19000,
     eligibility: 'Pass in +2 Higher Secondary in any stream from recognized board.',
-    highlights: 'Cognitive Science, Clinical counseling, Neuropsychology, and advanced psychometric testing lab.'
+    highlights: 'Cognitive Science, Clinical counseling, Neuropsychology, and advanced psychometric testing lab.',
+    image: '/images/courses/bsc-psy.svg'
   },
   {
     id: 'bsc-phy',
@@ -489,7 +493,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '30 Seats',
     feePerSem: 14500,
     eligibility: 'Pass in +2 Higher Secondary with Physics and Mathematics.',
-    highlights: 'Quantum mechanics, Condensed matter, Advanced optics, Electronics lab, and Computational physics.'
+    highlights: 'Quantum mechanics, Condensed matter, Advanced optics, Electronics lab, and Computational physics.',
+    image: '/images/courses/bsc-phy.svg'
   },
   {
     id: 'bsc-chem',
@@ -501,7 +506,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '30 Seats',
     feePerSem: 15500,
     eligibility: 'Pass in +2 with Chemistry and Mathematics / Biology.',
-    highlights: 'Organic synthesis, Analytical instrumentation, Polymer chemistry, and Green chemical methods.'
+    highlights: 'Organic synthesis, Analytical instrumentation, Polymer chemistry, and Green chemical methods.',
+    image: '/images/courses/bsc-chem.svg'
   },
   {
     id: 'bsc-math',
@@ -513,7 +519,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '30 Seats',
     feePerSem: 13000,
     eligibility: 'Pass in +2 with Mathematics group or equivalent.',
-    highlights: 'Linear algebra, Real analysis, Data modeling, Graph theory, and Mathematical computing.'
+    highlights: 'Linear algebra, Real analysis, Data modeling, Graph theory, and Mathematical computing.',
+    image: '/images/courses/bsc-math.svg'
   },
   {
     id: 'bsc-geo',
@@ -525,7 +532,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '30 Seats',
     feePerSem: 13500,
     eligibility: 'Pass in +2 in Science or Humanities group.',
-    highlights: 'Geomorphology, Cartography, Satellite Remote Sensing, GIS mapping, and Field spatial surveys.'
+    highlights: 'Geomorphology, Cartography, Satellite Remote Sensing, GIS mapping, and Field spatial surveys.',
+    image: '/images/courses/bsc-geo.svg'
   },
   {
     id: 'bsc-geology',
@@ -537,7 +545,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '30 Seats',
     feePerSem: 16500,
     eligibility: 'Pass in +2 with Science (Physics, Chemistry, Maths/Biology).',
-    highlights: 'Mineralogy, Petrology, Structural geology, Paleontology, and Geoscience field training in Kerala terrain.'
+    highlights: 'Mineralogy, Petrology, Structural geology, Paleontology, and Geoscience field training in Kerala terrain.',
+    image: '/images/courses/bsc-geology.svg'
   },
   {
     id: 'bsc-zoology',
@@ -549,7 +558,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '30 Seats',
     feePerSem: 15000,
     eligibility: 'Pass in +2 with Biology / Life Sciences group.',
-    highlights: 'Cell biology, Animal physiology, Genetics, Ecology, Applied zoology, and Biodiversity field studies.'
+    highlights: 'Cell biology, Animal physiology, Genetics, Ecology, Applied zoology, and Biodiversity field studies.',
+    image: '/images/courses/bsc-zoology.svg'
   },
   {
     id: 'bsc-botany',
@@ -561,7 +571,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '30 Seats',
     feePerSem: 15000,
     eligibility: 'Pass in +2 with Biology / Botany / Science group.',
-    highlights: 'Plant anatomy, Phytochemistry, Plant tissue culture, Horticulture, and Herbal resource exploration.'
+    highlights: 'Plant anatomy, Phytochemistry, Plant tissue culture, Horticulture, and Herbal resource exploration.',
+    image: '/images/courses/bsc-botany.svg'
   },
   {
     id: 'bcom-fin',
@@ -573,7 +584,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '40 Seats',
     feePerSem: 16500,
     eligibility: 'Pass in +2 with Commerce group or minimum 45% aggregate in other streams.',
-    highlights: 'Corporate financial management, Investment analysis, Direct & Indirect tax, and Fintech tools.'
+    highlights: 'Corporate financial management, Investment analysis, Direct & Indirect tax, and Fintech tools.',
+    image: '/images/courses/bcom-fin.svg'
   },
   {
     id: 'bcom-ca',
@@ -585,7 +597,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '40 Seats',
     feePerSem: 17500,
     eligibility: 'Pass in +2 with Commerce or relevant qualifying stream.',
-    highlights: 'E-commerce frameworks, Tally ERP, Database administration, and Business digital systems.'
+    highlights: 'E-commerce frameworks, Tally ERP, Database administration, and Business digital systems.',
+    image: '/images/courses/bcom-ca.svg'
   },
   {
     id: 'bcom-prof',
@@ -597,7 +610,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '40 Seats',
     feePerSem: 19500,
     eligibility: 'Pass in +2 with Commerce with high aggregate or qualifying marks.',
-    highlights: 'Integrated CA/CMA preparation, Advanced corporate auditing, Strategic management, and Corporate governance.'
+    highlights: 'Integrated CA/CMA preparation, Advanced corporate auditing, Strategic management, and Corporate governance.',
+    image: '/images/courses/bcom-prof.svg'
   },
 
   // -------------------------------------------------------------
@@ -613,7 +627,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '20 Seats',
     feePerSem: 22000,
     eligibility: 'Pass in any recognized Bachelor degree (B.A / B.Sc / B.Com / BSW) with minimum 50% aggregate marks under University of Calicut PGCAP.',
-    highlights: 'Specialization in Disaster Preparedness, Psychosocial Rehabilitation, Community Work, and Humanitarian Relief Logistics.'
+    highlights: 'Specialization in Disaster Preparedness, Psychosocial Rehabilitation, Community Work, and Humanitarian Relief Logistics.',
+    image: '/images/courses/msw-dm.svg'
   },
   {
     id: 'msc-psy',
@@ -625,7 +640,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '15 Seats',
     feePerSem: 26000,
     eligibility: 'B.A / B.Sc in Psychology with minimum 50% aggregate marks from University of Calicut or recognized equivalent.',
-    highlights: 'Advanced Psychometrics, Cognitive Neuroscience, Clinical Practicum, and State-of-the-Art Experimental Psychology Laboratory.'
+    highlights: 'Advanced Psychometrics, Cognitive Neuroscience, Clinical Practicum, and State-of-the-Art Experimental Psychology Laboratory.',
+    image: '/images/courses/msc-psy.svg'
   },
   {
     id: 'msc-geo',
@@ -637,7 +653,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '15 Seats',
     feePerSem: 26000,
     eligibility: 'B.Sc Geography or recognized allied geospatial/earth science degree with minimum 50% marks.',
-    highlights: 'GIS & Remote Sensing Lab, GPS Surveying, Spatial Analytics, Urban Planning, and Environmental Field Work.'
+    highlights: 'GIS & Remote Sensing Lab, GPS Surveying, Spatial Analytics, Urban Planning, and Environmental Field Work.',
+    image: '/images/courses/msc-geo.svg'
   },
   {
     id: 'msc-phy',
@@ -649,7 +666,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '12 Seats',
     feePerSem: 26000,
     eligibility: 'B.Sc Physics with Mathematics subsidiary / complementary with minimum 50% marks under University of Calicut.',
-    highlights: 'Condensed Matter Physics, Quantum Mechanics, Computational Modeling, and Advanced Optical & Electronic Instrumentation.'
+    highlights: 'Condensed Matter Physics, Quantum Mechanics, Computational Modeling, and Advanced Optical & Electronic Instrumentation.',
+    image: '/images/courses/msc-phy.svg'
   },
   {
     id: 'mcom-fin',
@@ -661,7 +679,8 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '20 Seats',
     feePerSem: 20000,
     eligibility: 'B.Com or BBA degree with at least 45% aggregate marks from University of Calicut or recognized university.',
-    highlights: 'Financial Derivatives, Corporate Taxation, Portfolio Theory, Financial Econometrics, and Strategic Corporate Analysis.'
+    highlights: 'Financial Derivatives, Corporate Taxation, Portfolio Theory, Financial Econometrics, and Strategic Corporate Analysis.',
+    image: '/images/courses/mcom-fin.svg'
   }
 ];
 

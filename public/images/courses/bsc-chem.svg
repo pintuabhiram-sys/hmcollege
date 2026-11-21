@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5ee"/>
+      <stop offset="100%" stop-color="#dcebe1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#12503f" stroke-width="4" fill="none">
+    <polygon points="560,115 615,147 615,210 560,242 505,210 505,147" opacity="0.35"/>
+    <circle cx="560" cy="178" r="26" opacity="0.35"/>
+  </g>
+  <path d="M270 95h56v62l56 118c7 15-4 32-20 32H234c-16 0-27-17-20-32l56-118V95z" fill="#ffffff" stroke="#12503f" stroke-width="5"/>
+  <path d="M238 232h120l22 45c6 13-3 28-18 28H234c-15 0-24-15-18-28l22-45z" fill="#1f7a5c"/>
+  <rect x="260" y="84" width="76" height="16" rx="6" fill="#12503f"/>
+  <circle cx="282" cy="260" r="8" fill="#d1fae5"/>
+  <circle cx="318" cy="276" r="6" fill="#d1fae5"/>
+  <circle cx="298" cy="195" r="7" fill="#1f7a5c" opacity="0.6"/>
+  <rect x="425" y="135" width="38" height="170" rx="19" fill="#ffffff" stroke="#12503f" stroke-width="5"/>
+  <path d="M428 215h32v69a16 16 0 0 1-32 0z" fill="#e0502d"/>
+  <circle cx="444" cy="112" r="7" fill="#f2b84b"/>
+  <text x="400" y="395" text-anchor="middle" fill="#12503f" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">CHEMISTRY • ANALYTICAL &amp; ORGANIC</text>
+</svg>
