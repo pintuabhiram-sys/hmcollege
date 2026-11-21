@@ -9,7 +9,8 @@ import {
   ArrowLeft,
   ArrowRight,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  AlertTriangle
 } from 'lucide-react';
 import SemesterFeesModal from './components/SemesterFeesModal';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
@@ -239,6 +240,8 @@ export default function App() {
   const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact' | 'apply'>('home');
   const hasUnsentApplicationRef = useRef(false);
   const backGuardArmedRef = useRef(false);
+  const [showLeaveApplyModal, setShowLeaveApplyModal] = useState(false);
+  const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
   const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
@@ -373,15 +376,16 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       if (hasUnsentApplicationRef.current) {
-        const leave = window.confirm(
-          '⚠️ Your 2026 Admission Application is NOT submitted yet! Click Cancel to stay and send your application via WhatsApp, or OK to leave anyway.'
-        );
-        if (!leave) {
-          window.history.pushState({ applyGuard: true }, '', '/#apply');
-          backGuardArmedRef.current = true;
-          return;
-        }
-        backGuardArmedRef.current = false;
+        window.history.pushState({ applyGuard: true }, '', '/#apply');
+        setCurrentPage('apply');
+        setActiveNavItem('apply');
+        setPendingNavAction(() => () => {
+          backGuardArmedRef.current = false;
+          setShowLeaveApplyModal(false);
+          window.history.go(-2);
+        });
+        setShowLeaveApplyModal(true);
+        return;
       }
       syncNavigationFromUrl();
     };
@@ -450,33 +454,41 @@ export default function App() {
   }, [whatsappSent]);
 
   const navigateTo = (page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => {
-    if (hasUnsentApplication && page !== 'apply') {
-      const leaveAnyway = window.confirm(
-        '⚠️ Your 2026 Admission Application is NOT submitted yet! Click Cancel to stay and send your application via WhatsApp, or OK to leave anyway.'
-      );
-      if (!leaveAnyway) return;
-    }
-    const routeHashes: Record<'fees' | 'portal' | 'apply', string> = {
-      fees: '#fees',
-      portal: '#student-portal',
-      apply: '#apply'
-    };
-    const destination = page === 'home'
-      ? `/${anchor ? `#${anchor.replace(/^#/, '')}` : '#home'}`
-      : `/${routeHashes[page]}`;
-    const currentUrl = `${window.location.pathname}${window.location.hash}`;
-    if (currentUrl !== destination) window.history.pushState({}, '', destination);
+    const performNavigation = () => {
+      const routeHashes: Record<'fees' | 'portal' | 'apply', string> = {
+        fees: '#fees',
+        portal: '#student-portal',
+        apply: '#apply'
+      };
+      const destination = page === 'home'
+        ? `/${anchor ? `#${anchor.replace(/^#/, '')}` : '#home'}`
+        : `/${routeHashes[page]}`;
+      const currentUrl = `${window.location.pathname}${window.location.hash}`;
+      if (currentUrl !== destination) window.history.pushState({}, '', destination);
 
-    setCurrentPage(page);
-    setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page);
-    setMenuOpen(false);
-    window.requestAnimationFrame(() => {
-      if (page === 'home') {
-        document.getElementById(anchor?.replace(/^#/, '') || 'home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
+      setCurrentPage(page);
+      setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page);
+      setMenuOpen(false);
+      window.requestAnimationFrame(() => {
+        if (page === 'home') {
+          document.getElementById(anchor?.replace(/^#/, '') || 'home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    };
+
+    if (hasUnsentApplicationRef.current && page !== 'apply') {
+      setPendingNavAction(() => () => {
+        backGuardArmedRef.current = false;
+        setShowLeaveApplyModal(false);
+        performNavigation();
+      });
+      setShowLeaveApplyModal(true);
+      return;
+    }
+
+    performNavigation();
   };
 
   const openCoursePage = (course: CourseSummary) => {
@@ -2161,6 +2173,92 @@ export default function App() {
               <p style={{ margin: '4px 0 0', fontSize: '14px', color: '#9db1a5' }}>
                 {activeLightboxSlide.subtitle}
               </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ---------------------------------------------------------------------
+          UNSENT APPLICATION LEAVE MODAL
+          --------------------------------------------------------------------- */}
+      {showLeaveApplyModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Application not sent yet"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 70,
+            background: 'rgba(10, 20, 16, 0.72)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px'
+          }}
+          onClick={() => setShowLeaveApplyModal(false)}
+        >
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '560px',
+              background: '#fff',
+              borderRadius: '20px',
+              padding: '28px',
+              boxShadow: '0 24px 48px rgba(0,0,0,0.28)',
+              border: '1px solid #f3d3c7'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', marginBottom: '14px' }}>
+              <div
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '12px',
+                  background: '#fff3ef',
+                  color: 'var(--coral)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <AlertTriangle style={{ width: '24px', height: '24px' }} />
+              </div>
+              <div>
+                <h2 style={{ margin: '0 0 6px', fontSize: '24px', color: '#111827', fontFamily: 'var(--font-heading)' }}>
+                  Application Not Sent Yet!
+                </h2>
+                <p style={{ margin: 0, color: 'var(--muted)', fontSize: '15px', lineHeight: 1.6 }}>
+                  You have filled out details in the 2026 Admission Form, but your application has NOT been sent to the college office yet. Please click 'Submit &amp; Send via WhatsApp' to complete your application.
+                </p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: '22px' }}>
+              <button
+                type="button"
+                className="btn p"
+                onClick={() => setShowLeaveApplyModal(false)}
+              >
+                Stay &amp; Complete Application
+              </button>
+              <button
+                type="button"
+                className="btn s"
+                onClick={() => {
+                  const action = pendingNavAction;
+                  setPendingNavAction(null);
+                  if (action) {
+                    action();
+                  } else {
+                    backGuardArmedRef.current = false;
+                    setShowLeaveApplyModal(false);
+                  }
+                }}
+              >
+                Leave Without Submitting
+              </button>
             </div>
           </div>
         </div>
