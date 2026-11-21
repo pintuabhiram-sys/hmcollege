@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   CheckCircle2,
@@ -237,6 +237,7 @@ const isAdmissionDraftEmpty = (draft: AdmissionDraft): boolean =>
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
   const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact' | 'apply'>('home');
+  const hasUnsentApplicationRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
   const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
@@ -312,6 +313,21 @@ export default function App() {
     const syncNavigationFromUrl = () => {
       const path = window.location.pathname.replace(/\/+$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
+      const isApplyUrl = path === '/apply' || hash === '#apply';
+
+      if (hasUnsentApplicationRef.current && !isApplyUrl) {
+        const leaveAnyway = window.confirm(
+          '⚠️ Your 2026 Admission Application is NOT submitted yet! Click Cancel to stay and send your application via WhatsApp, or OK to leave anyway.'
+        );
+        if (!leaveAnyway) {
+          window.history.pushState({ applyGuard: true }, '', '/#apply');
+          setCurrentPage('apply');
+          setActiveNavItem('apply');
+          return;
+        }
+        hasUnsentApplicationRef.current = false;
+      }
+
       if (hash.startsWith('#course-')) {
         const courseId = hash.slice('#course-'.length);
         const matched = COURSES_SUMMARY.find((c) => c.id.toLowerCase() === courseId);
@@ -380,6 +396,8 @@ export default function App() {
     if (!('IntersectionObserver' in window) || observedSections.length === 0) return;
 
     const observer = new IntersectionObserver((entries) => {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (path === '/apply' || window.location.hash.toLowerCase() === '#apply') return;
       const visible = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => Math.abs(a.boundingClientRect.top - 120) - Math.abs(b.boundingClientRect.top - 120));
@@ -413,6 +431,17 @@ export default function App() {
       dobYear ||
       submittedApplication
     );
+
+  useEffect(() => {
+    hasUnsentApplicationRef.current = hasUnsentApplication;
+  }, [hasUnsentApplication]);
+
+  useEffect(() => {
+    if (!hasUnsentApplication) return;
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (path !== '/apply' && window.location.hash.toLowerCase() !== '#apply') return;
+    window.history.pushState({ applyGuard: true }, '', '/#apply');
+  }, [hasUnsentApplication]);
 
   const navigateTo = (page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => {
     if (hasUnsentApplication && page !== 'apply') {
