@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf6ee"/>
+      <stop offset="100%" stop-color="#e3eee7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="205" r="135" fill="#12503f" opacity="0.08"/>
+  <path d="M315 295v-35c-30-16-48-48-48-84 0-56 46-100 106-100 54 0 96 36 105 84l24 38c6 9-1 21-12 21h-15v32c0 16-13 28-29 28h-35v16z" fill="#12503f"/>
+  <g fill="none" stroke="#f2b84b" stroke-width="4" stroke-linecap="round">
+    <path d="M320 165c12-26 42-38 70-26 18 8 28 24 28 42"/>
+    <path d="M308 202c-16-10-20-32-6-46"/>
+    <path d="M348 214c22 0 38-14 40-34"/>
+    <path d="M326 234c18 12 46 8 60-8"/>
+  </g>
+  <g fill="#e0502d">
+    <circle cx="320" cy="165" r="6"/>
+    <circle cx="390" cy="139" r="6"/>
+    <circle cx="418" cy="181" r="6"/>
+    <circle cx="348" cy="214" r="6"/>
+  </g>
+  <path d="M160 220q35-55 70 0t70 0" fill="none" stroke="#1f7a5c" stroke-width="3.5" opacity="0.6"/>
+  <path d="M510 220q35-55 70 0t70 0" fill="none" stroke="#e0502d" stroke-width="3.5" opacity="0.6"/>
+  <text x="400" y="395" text-anchor="middle" fill="#12503f" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">PSYCHOLOGY • COGNITIVE &amp; CLINICAL SCIENCE</text>
+</svg>

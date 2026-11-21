@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f7f1"/>
+      <stop offset="100%" stop-color="#d5e9d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="195" r="130" fill="#1f7a5c" opacity="0.1"/>
+  <path d="M400 330V135" stroke="#12503f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M400 265c-75-15-115-65-100-115 62 5 100 45 100 115z" fill="#1f7a5c"/>
+  <path d="M400 230c80-20 115-70 95-120-60 10-95 55-95 120z" fill="#12503f"/>
+  <path d="M400 175c-45-35-45-85 0-110 45 25 45 75 0 110z" fill="#f2b84b"/>
+  <circle cx="400" cy="120" r="14" fill="#e0502d"/>
+  <path d="M342 200l58 45M455 170l-55 42" stroke="#d1fae5" stroke-width="3" stroke-linecap="round"/>
+  <text x="400" y="395" text-anchor="middle" fill="#12503f" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">BOTANY • PLANT SCIENCE &amp; HERBAL STUDY</text>
+</svg>

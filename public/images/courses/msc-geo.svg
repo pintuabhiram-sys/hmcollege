@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b382d"/>
+      <stop offset="100%" stop-color="#195c48"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g fill="none" stroke="#a7f3d0" opacity="0.32" stroke-width="2.5">
+    <ellipse cx="385" cy="225" rx="220" ry="110"/>
+    <ellipse cx="385" cy="225" rx="160" ry="78"/>
+    <ellipse cx="385" cy="225" rx="100" ry="46"/>
+    <ellipse cx="385" cy="225" rx="45" ry="20"/>
+  </g>
+  <path d="M510 105l42-42 32 32-42 42z" fill="#f2b84b"/>
+  <rect x="468" y="96" width="52" height="16" rx="4" transform="rotate(-45 494 104)" fill="#e0502d"/>
+  <rect x="556" y="102" width="52" height="16" rx="4" transform="rotate(-45 582 110)" fill="#e0502d"/>
+  <path d="M495 140l-95 75M515 150l-55 85M480 125l-125 55" stroke="#f2b84b" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="385" cy="225" r="10" fill="#e0502d" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="395" text-anchor="middle" fill="#d1fae5" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">M.SC. GEOGRAPHY • SPATIAL ANALYTICS</text>
+</svg>

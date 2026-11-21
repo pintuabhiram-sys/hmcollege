@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f7f3"/>
+      <stop offset="100%" stop-color="#e4ebe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="165" y="88" width="320" height="225" rx="16" fill="#12503f"/>
+  <rect x="183" y="106" width="284" height="170" rx="8" fill="#ffffff"/>
+  <rect x="202" y="126" width="110" height="16" rx="4" fill="#1f7a5c"/>
+  <rect x="202" y="156" width="246" height="22" rx="5" fill="#eef6f1"/>
+  <rect x="202" y="190" width="246" height="22" rx="5" fill="#fef3c7"/>
+  <rect x="202" y="224" width="170" height="22" rx="5" fill="#eef6f1"/>
+  <rect x="295" y="313" width="60" height="22" fill="#0d3d31"/>
+  <rect x="250" y="335" width="150" height="12" rx="6" fill="#12503f"/>
+  <ellipse cx="585" cy="155" rx="68" ry="22" fill="#f2b84b" stroke="#12503f" stroke-width="4"/>
+  <path d="M517 155v120c0 12 30 22 68 22s68-10 68-22V155" fill="#1f7a5c" stroke="#12503f" stroke-width="4"/>
+  <ellipse cx="585" cy="155" rx="68" ry="22" fill="#f2b84b" stroke="#12503f" stroke-width="4"/>
+  <path d="M517 215c0 12 30 22 68 22s68-10 68-22" fill="none" stroke="#d1fae5" stroke-width="3.5"/>
+  <text x="400" y="395" text-anchor="middle" fill="#12503f" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">COMMERCE • ERP &amp; DIGITAL SYSTEMS</text>
+</svg>

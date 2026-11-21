@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f8f4"/>
+      <stop offset="100%" stop-color="#d8ebe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round">
+    <path d="M210 95c55 30 55 95 0 125s-55 95 0 125" stroke="#12503f"/>
+    <path d="M275 95c-55 30-55 95 0 125s55 95 0 125" stroke="#e0502d"/>
+    <line x1="216" y1="125" x2="269" y2="125" stroke="#f2b84b" stroke-width="4"/>
+    <line x1="224" y1="158" x2="261" y2="158" stroke="#1f7a5c" stroke-width="4"/>
+    <line x1="216" y1="190" x2="269" y2="190" stroke="#f2b84b" stroke-width="4"/>
+    <line x1="216" y1="250" x2="269" y2="250" stroke="#1f7a5c" stroke-width="4"/>
+    <line x1="224" y1="282" x2="261" y2="282" stroke="#f2b84b" stroke-width="4"/>
+    <line x1="216" y1="315" x2="269" y2="315" stroke="#1f7a5c" stroke-width="4"/>
+  </g>
+  <g transform="translate(495,210)">
+    <path d="M0 0c-45-70-115-60-95 5 12 45 60 35 95-5z" fill="#1f7a5c"/>
+    <path d="M0 0c45-70 115-60 95 5-12 45-60 35-95-5z" fill="#1f7a5c"/>
+    <path d="M0 5c-40 20-75 65-45 85 28 18 45-25 45-85z" fill="#f2b84b"/>
+    <path d="M0 5c40 20 75 65 45 85-28 18-45-25-45-85z" fill="#f2b84b"/>
+    <rect x="-5" y="-32" width="10" height="92" rx="5" fill="#12503f"/>
+    <circle cx="-55" cy="-22" r="10" fill="#e0502d"/>
+    <circle cx="55" cy="-22" r="10" fill="#e0502d"/>
+  </g>
+  <text x="400" y="395" text-anchor="middle" fill="#12503f" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">ZOOLOGY • GENETICS &amp; BIODIVERSITY</text>
+</svg>
