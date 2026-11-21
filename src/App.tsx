@@ -309,7 +309,7 @@ export default function App() {
               src="/logo.png"
               alt="H.M College Logo"
               loading="eager"
-              className="h-10 w-auto object-contain mix-blend-multiply"
+              className="h-12 w-auto object-contain mix-blend-multiply"
             />
             <div>
               H.M College<small>of Science and Technology, Manjeri</small>

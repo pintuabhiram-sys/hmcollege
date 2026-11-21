@@ -20,7 +20,7 @@
 }
 
 html {
-  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(100px + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
   background-color: #ffffff;
   color: #111827;
@@ -116,7 +116,7 @@ header {
   grid-template-columns: minmax(220px, 1fr) auto minmax(160px, 1fr);
   gap: clamp(16px, 2vw, 32px);
   align-items: center;
-  height: 72px;
+  height: 100px;
 }
 
 .nav > .logo { justify-self: start; min-width: 0; }
@@ -183,7 +183,7 @@ nav a:hover, nav button:hover {
     position: absolute;
     left: 0;
     right: 0;
-    top: 72px;
+    top: 100px;
     background: #ffffff;
     flex-direction: column;
     gap: 0;
@@ -216,7 +216,7 @@ nav a:hover, nav button:hover {
   grid-template-columns: 1.1fr 0.9fr;
   gap: 48px;
   align-items: center;
-  padding: 64px 0 56px;
+  padding: 36px 0 56px;
 }
 
 .hero h1 {
@@ -915,7 +915,7 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
 
 #courses {
   padding: 48px 0 64px;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 108px;
 }
 
 .about-section {
@@ -1204,7 +1204,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 /* Section links clear the sticky header on both click and browser anchor navigation. */
 .hero-wrapper,
 #contact {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 112px;
 }
 
 .programme-groups {
@@ -1352,11 +1352,11 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   .nav > nav ul,
   .nav > nav ul.open {
     position: absolute;
-    top: 72px;
+    top: 100px;
     left: 50%;
     right: auto;
     width: 100vw;
-    max-height: calc(100dvh - 72px);
+    max-height: calc(100dvh - 100px);
     overflow-y: auto;
     transform: translateX(-50%);
     box-sizing: border-box;
