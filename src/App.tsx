@@ -477,7 +477,7 @@ export default function App() {
       const currentUrl = `${window.location.pathname}${window.location.hash}`;
       if (page === 'apply') {
         if (currentUrl !== '/#apply') window.history.pushState({}, '', '/#apply');
-        armApplyBackGuard();
+        
       } else {
         backGuardArmedRef.current = false;
         if (currentUrl !== destination) window.history.pushState({}, '', destination);
@@ -1488,7 +1488,7 @@ export default function App() {
 
           {!submittedApplication ? (
             <div className="panel">
-              <form className="f" style={{ maxWidth: '720px' }} onSubmit={handleApplicationSubmit}>
+              <form className="f" style={{ maxWidth: '720px' }} onFocusCapture={armApplyBackGuard} onClick={armApplyBackGuard} onSubmit={handleApplicationSubmit}>
                 <label>
                   Student Full Name *
                   <input
