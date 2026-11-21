@@ -788,13 +788,13 @@ export default function App() {
                 src="/hmc.png"
                 alt=""
                 loading="lazy"
-                className="absolute inset-0 z-0 w-full h-full object-cover object-center opacity-40 pointer-events-none select-none"
+                className="absolute inset-0 z-0 w-full h-full object-cover object-center opacity-75 pointer-events-none select-none"
               />
-              <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/85 via-white/55 to-white/30" />
+              <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/75 via-white/45 to-white/20" />
             </div>
 
             <div className="wrap cg relative z-10">
-              <div className="contact-copy">
+              <div className="contact-copy drop-shadow-sm">
                 <img
                   src="/logo.png"
                   alt=""
