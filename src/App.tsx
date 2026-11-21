@@ -3,12 +3,9 @@ import {
   X,
   CheckCircle2,
   Printer,
-  Wallet,
   UserRound,
-  CalendarDays,
   Award,
   Bell,
-  Download,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
@@ -238,8 +235,8 @@ const isAdmissionDraftEmpty = (draft: AdmissionDraft): boolean =>
   !draft.dismissedReminderKey;
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'exams' | 'portal' | 'pay' | 'course' | 'apply'>('home');
-  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'exams' | 'portal' | 'contact' | 'apply'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
+  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact' | 'apply'>('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
   const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
@@ -298,29 +295,11 @@ export default function App() {
   ];
   const dobYears = Array.from({ length: 2010 - 1980 + 1 }, (_, i) => String(2010 - i));
 
-  // Pay fees online page state
-  const [payStudentId, setPayStudentId] = useState('');
-  const [payCourseId, setPayCourseId] = useState<string>(DETAILED_COURSES[0].id);
-  const [paySemester, setPaySemester] = useState<number>(1);
-  const [payMethod, setPayMethod] = useState<'UPI' | 'Card' | 'Net banking'>('UPI');
-  const [paymentReceipt, setPaymentReceipt] = useState<{
-    receiptNo: string;
-    date: string;
-    studentId: string;
-    courseName: string;
-    semester: number;
-    method: string;
-    amount: string;
-  } | null>(null);
-
   // Student portal state
   const [portalUsername, setPortalUsername] = useState('');
   const [portalPassword, setPortalPassword] = useState('');
   const [showPortalPassword, setShowPortalPassword] = useState(false);
   const [isLoggedInStudent, setIsLoggedInStudent] = useState(false);
-
-  // Exams page state
-  const [examCourseFilter, setExamCourseFilter] = useState('');
 
   // Contact Form state
   const [nameVal, setNameVal] = useState('');
@@ -346,25 +325,21 @@ export default function App() {
           return;
         }
       }
-      const routePages: Record<string, 'fees' | 'exams' | 'portal' | 'pay' | 'apply' | undefined> = {
+      const routePages: Record<string, 'fees' | 'portal' | 'apply' | undefined> = {
         '/fees': 'fees',
-        '/exams': 'exams',
         '/student-portal': 'portal',
         '/portal': 'portal',
-        '/pay': 'pay',
         '/apply': 'apply',
         '#fees': 'fees',
-        '#exams': 'exams',
         '#student-portal': 'portal',
         '#portal': 'portal',
-        '#pay': 'pay',
         '#apply': 'apply'
       };
-      const page: 'home' | 'fees' | 'exams' | 'portal' | 'pay' | 'apply' = routePages[path] || routePages[hash] || 'home';
+      const page: 'home' | 'fees' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
       setCurrentPage(page);
 
       if (page !== 'home') {
-        setActiveNavItem(page === 'pay' ? 'fees' : page);
+        setActiveNavItem(page);
         window.requestAnimationFrame(() => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -421,6 +396,7 @@ export default function App() {
     !whatsappSent &&
     Boolean(
       applicationForm.fullName.trim() ||
+      applicationForm.dateOfBirth.trim() ||
       applicationForm.mobile.trim() ||
       applicationForm.email.trim() ||
       applicationForm.programmeId ||
@@ -438,18 +414,16 @@ export default function App() {
       submittedApplication
     );
 
-  const navigateTo = (page: 'home' | 'fees' | 'exams' | 'portal' | 'pay' | 'apply', anchor?: string) => {
+  const navigateTo = (page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => {
     if (hasUnsentApplication && page !== 'apply') {
       const leaveAnyway = window.confirm(
         '⚠️ Your 2026 Admission Application is NOT submitted yet! Click Cancel to stay and send your application via WhatsApp, or OK to leave anyway.'
       );
       if (!leaveAnyway) return;
     }
-    const routeHashes: Record<'fees' | 'exams' | 'portal' | 'pay' | 'apply', string> = {
+    const routeHashes: Record<'fees' | 'portal' | 'apply', string> = {
       fees: '#fees',
-      exams: '#exams',
       portal: '#student-portal',
-      pay: '#pay',
       apply: '#apply'
     };
     const destination = page === 'home'
@@ -459,7 +433,7 @@ export default function App() {
     if (currentUrl !== destination) window.history.pushState({}, '', destination);
 
     setCurrentPage(page);
-    setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page === 'pay' ? 'fees' : page);
+    setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page);
     setMenuOpen(false);
     window.requestAnimationFrame(() => {
       if (page === 'home') {
@@ -573,8 +547,6 @@ export default function App() {
   }, [activeLightboxSlide]);
 
   const currentDetailedCourse = DETAILED_COURSES.find((c) => c.id === feesSelectedCourseId) || DETAILED_COURSES[0];
-  const payCurrentCourse = DETAILED_COURSES.find((c) => c.id === payCourseId) || DETAILED_COURSES[0];
-  const paySemesterFee = payCurrentCourse.semesters.find((s) => s.semester === paySemester)?.total || payCurrentCourse.feePerSemester;
 
   const createApplicationSummary = (form: AdmissionApplication): StoredApplicationSummary => {
     const programme = COURSES_SUMMARY.find((course) => course.id === form.programmeId);
@@ -632,19 +604,6 @@ export default function App() {
     !whatsappSent &&
     hasApplicationProgress &&
     dismissedReminderKey !== applicationReminderKey;
-
-  const handlePaySubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPaymentReceipt({
-      receiptNo: 'DEMO-' + Date.now().toString().slice(-6),
-      date: new Date().toLocaleDateString('en-IN'),
-      studentId: payStudentId || 'HMC-2026-REG',
-      courseName: payCurrentCourse.name,
-      semester: paySemester,
-      method: payMethod,
-      amount: '₹ ' + paySemesterFee.toLocaleString('en-IN')
-    });
-  };
 
   const handlePortalLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -808,19 +767,6 @@ export default function App() {
               </li>
               <li>
                 <a
-                  href="/#exams"
-                  className={`nav-link ${activeNavItem === 'exams' ? 'active' : ''}`}
-                  aria-current={activeNavItem === 'exams' ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateTo('exams');
-                  }}
-                >
-                  Exams
-                </a>
-              </li>
-              <li>
-                <a
                   href="/#student-portal"
                   className={`nav-link ${activeNavItem === 'portal' ? 'active' : ''}`}
                   aria-current={activeNavItem === 'portal' ? 'page' : undefined}
@@ -856,14 +802,6 @@ export default function App() {
               style={{ padding: '8px 18px', minHeight: '38px', fontSize: '14px' }}
             >
               Apply Now
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('pay')}
-              className="btn p"
-              style={{ padding: '8px 18px', minHeight: '38px', fontSize: '14px' }}
-            >
-              Pay Fees
             </button>
             <button
               id="mb"
@@ -918,9 +856,9 @@ export default function App() {
                     Degree (CUFGP 2024 Honours) and postgraduate programmes at Mariyad, Manjeri, affiliated to the University of Calicut. Small classes, real labs, and teachers who know your name.
                   </p>
                   <div className="cta">
-                    <a className="btn p" href="#contact" onClick={(e) => { e.preventDefault(); navigateTo('home', 'contact'); }}>
-                      Apply for 2026
-                    </a>
+                    <button type="button" className="btn p" onClick={() => openApplicationForm()}>
+                      Apply Now — 2026 Admissions
+                    </button>
                     <a className="btn s" href="#courses" onClick={(e) => { e.preventDefault(); navigateTo('home', 'courses'); }}>
                       See all courses
                     </a>
@@ -1019,14 +957,11 @@ export default function App() {
 
               {/* Quick Links */}
               <div className="quick">
-                <button type="button" onClick={() => navigateTo('pay')}>
-                  <Wallet className="quick-icon" aria-hidden="true" /><span className="quick-copy">Pay fees<span>Online payment</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
+                <button type="button" onClick={() => openApplicationForm()}>
+                  <CheckCircle2 className="quick-icon" aria-hidden="true" /><span className="quick-copy">Apply Now<span>2026 Admissions</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </button>
                 <button type="button" onClick={() => navigateTo('portal')}>
                   <UserRound className="quick-icon" aria-hidden="true" /><span className="quick-copy">Student login<span>Marks, attendance</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => navigateTo('exams')}>
-                  <CalendarDays className="quick-icon" aria-hidden="true" /><span className="quick-copy">Exam dates<span>By semester</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </button>
                 <a href="https://results.uoc.ac.in/" target="_blank" rel="noopener noreferrer">
                   <Award className="quick-icon" aria-hidden="true" /><span className="quick-copy">Results<span>University of Calicut</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
@@ -1034,9 +969,6 @@ export default function App() {
                 <a href="#notices" onClick={(e) => { e.preventDefault(); navigateTo('home', 'notices'); }}>
                   <Bell className="quick-icon" aria-hidden="true" /><span className="quick-copy">Notices<span>Latest updates</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </a>
-                <button type="button" onClick={() => navigateTo('exams')}>
-                  <Download className="quick-icon" aria-hidden="true" /><span className="quick-copy">Downloads<span>Forms, syllabus</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
               </div>
             </div>
           </div>
@@ -1446,17 +1378,6 @@ export default function App() {
             <p style={{ margin: '22px 0 0', display: 'flex', gap: '12px' }}>
               <button
                 type="button"
-                className="btn p"
-                onClick={() => {
-                  setPayCourseId(currentDetailedCourse.id);
-                  setPaySemester(1);
-                  navigateTo('pay');
-                }}
-              >
-                Pay online
-              </button>
-              <button
-                type="button"
                 className="btn s"
                 onClick={() => openFeesModal(currentDetailedCourse.id, 'breakdown')}
               >
@@ -1483,274 +1404,6 @@ export default function App() {
                 </tbody>
               </table>
             </div>
-          </div>
-        </main>
-      )}
-
-      {/* =====================================================================
-          PAGE VIEW: PAY ONLINE
-          ===================================================================== */}
-      {currentPage === 'pay' && (
-        <main className="wrap">
-          <div className="ph1">
-            <h1>Pay fees online</h1>
-            <p>Choose your programme and semester, then pay.</p>
-          </div>
-
-          <div className="demo">
-            Demo only. No real payment happens here. Connect your payment gateway (Razorpay, PayU or your bank) where the comment in the code says.
-          </div>
-
-          {!paymentReceipt ? (
-            <div className="panel" id="form">
-              <form className="f" onSubmit={handlePaySubmit}>
-                <label>
-                  Student ID / Register number
-                  <input
-                    id="sid"
-                    type="text"
-                    value={payStudentId}
-                    onChange={(e) => setPayStudentId(e.target.value)}
-                    placeholder="e.g. HMC23IT014"
-                    required
-                  />
-                </label>
-                <label>
-                  Programme
-                  <select
-                    id="c"
-                    value={payCourseId}
-                    onChange={(e) => {
-                      setPayCourseId(e.target.value);
-                      setPaySemester(1);
-                    }}
-                  >
-                    {DETAILED_COURSES.map((course) => (
-                      <option key={course.id} value={course.id}>
-                        {course.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Semester
-                  <select
-                    id="s"
-                    value={paySemester}
-                    onChange={(e) => setPaySemester(Number(e.target.value))}
-                  >
-                    {payCurrentCourse.semesters.map((s) => (
-                      <option key={s.semester} value={s.semester}>
-                        Semester {s.semester}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <div>
-                  <span style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 600 }}>Amount Due</span>
-                  <div className="bn" id="amt" style={{ color: 'var(--coral)' }}>
-                    ₹ {paySemesterFee.toLocaleString('en-IN')}
-                  </div>
-                </div>
-                <fieldset style={{ border: 0, padding: 0, display: 'grid', gap: '8px', margin: '8px 0' }}>
-                  <legend style={{ fontWeight: 600, marginBottom: '6px', fontSize: '14.5px' }}>Payment method</legend>
-                  <label className="opt">
-                    <input
-                      type="radio"
-                      name="m"
-                      value="UPI"
-                      checked={payMethod === 'UPI'}
-                      onChange={() => setPayMethod('UPI')}
-                    />
-                    <span>UPI (Google Pay, PhonePe, Paytm, BHIM)</span>
-                  </label>
-                  <label className="opt">
-                    <input
-                      type="radio"
-                      name="m"
-                      value="Card"
-                      checked={payMethod === 'Card'}
-                      onChange={() => setPayMethod('Card')}
-                    />
-                    <span>Debit / credit card</span>
-                  </label>
-                  <label className="opt">
-                    <input
-                      type="radio"
-                      name="m"
-                      value="Net banking"
-                      checked={payMethod === 'Net banking'}
-                      onChange={() => setPayMethod('Net banking')}
-                    />
-                    <span>Net banking</span>
-                  </label>
-                </fieldset>
-                <button className="btn p" type="submit">
-                  Pay now ₹ {paySemesterFee.toLocaleString('en-IN')}
-                </button>
-              </form>
-            </div>
-          ) : (
-            <div className="panel" id="ok">
-              <span className="tag">Payment successful (demo)</span>
-              <h3 style={{ margin: '14px 0 8px', fontSize: '22px' }}>Receipt</h3>
-              <div className="tw">
-                <table style={{ minWidth: 0 }}>
-                  <tbody id="rc">
-                    <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)', width: '200px' }}>Receipt no.</td>
-                      <td style={{ fontWeight: 700, color: '#111827' }}>{paymentReceipt.receiptNo}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Date</td>
-                      <td>{paymentReceipt.date}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Student ID</td>
-                      <td>{paymentReceipt.studentId}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Programme</td>
-                      <td>{paymentReceipt.courseName}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Semester</td>
-                      <td>Semester {paymentReceipt.semester}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Method</td>
-                      <td>{paymentReceipt.method}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Amount paid</td>
-                      <td style={{ fontWeight: 800, color: 'var(--green2)', fontSize: '18px' }}>{paymentReceipt.amount}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p style={{ margin: '20px 0 0', display: 'flex', gap: '12px' }}>
-                <button
-                  type="button"
-                  className="btn s"
-                  onClick={() => window.print()}
-                >
-                  <Printer style={{ width: '16px', height: '16px' }} />
-                  Print receipt
-                </button>
-                <button
-                  type="button"
-                  className="btn p"
-                  onClick={() => setPaymentReceipt(null)}
-                >
-                  Pay another fee
-                </button>
-              </p>
-            </div>
-          )}
-        </main>
-      )}
-
-      {/* =====================================================================
-          PAGE VIEW: EXAMS
-          ===================================================================== */}
-      {currentPage === 'exams' && (
-        <main className="wrap">
-          <div className="ph1">
-            <h1>Exams</h1>
-            <p>Timetables, deadlines and downloads in one place.</p>
-          </div>
-
-          <div className="panel">
-            <label className="f" style={{ maxWidth: '420px' }}>
-              Programme
-              <select
-                id="c"
-                value={examCourseFilter}
-                onChange={(e) => setExamCourseFilter(e.target.value)}
-              >
-                <option value="">All programmes</option>
-                {DETAILED_COURSES.map((course) => (
-                  <option key={course.id} value={course.id}>
-                    {course.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <div className="panel">
-            <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Exam timetable</h3>
-            <div className="tw">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Programme</th>
-                    <th>Semester</th>
-                    <th>Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DETAILED_COURSES.filter((c) => !examCourseFilter || c.id === examCourseFilter).map((course) =>
-                    course.semesters.map((sem) => (
-                      <tr key={`${course.id}-${sem.semester}`}>
-                        <td>{course.name}</td>
-                        <td>Semester {sem.semester}</td>
-                        <td style={{ fontWeight: 600, color: 'var(--coral)' }}>
-                          {sem.semester % 2 === 1 ? 'Nov 24, 2026' : 'Apr 18, 2027'}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="panel" id="results">
-            <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Important dates</h3>
-            <div className="tw">
-              <table style={{ minWidth: 0 }}>
-                <tbody>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)', width: '280px' }}>Exam registration last date</td>
-                    <td style={{ fontWeight: 700 }}>October 30, 2026</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Hall ticket download</td>
-                    <td style={{ fontWeight: 700 }}>November 15, 2026</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Results announced</td>
-                    <td style={{ fontWeight: 700 }}>January 12, 2027</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Revaluation last date</td>
-                    <td style={{ fontWeight: 700 }}>January 28, 2027</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="panel" id="downloads">
-            <h3 style={{ marginBottom: '10px', fontSize: '20px' }}>Downloads</h3>
-            <p style={{ margin: 0, color: '#374151', fontSize: '15px' }}>
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading latest University of Calicut syllabus...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Syllabus
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading 2026-27 Academic calendar...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Academic calendar
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading previous semester question papers...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Previous question papers
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading exam application forms...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Forms
-              </a>
-            </p>
           </div>
         </main>
       )}
@@ -2273,10 +1926,10 @@ export default function App() {
               <button
                 type="button"
                 className="btn s"
-                onClick={() => navigateTo('pay')}
+                onClick={() => openApplicationForm()}
                 style={{ marginTop: '10px' }}
               >
-                Pay semester fees
+                Apply for a Programme
               </button>
             </div>
           )}
@@ -2350,13 +2003,10 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setPayCourseId(selectedCourseInfo.id);
-                navigateTo('pay');
-              }}
+              onClick={() => openApplicationForm(selectedCourseInfo.id)}
               className="btn p"
             >
-              <span>Pay Semester Fee</span>
+              <span>Apply for this Programme</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
