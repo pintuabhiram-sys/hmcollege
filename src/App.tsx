@@ -2,9 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   X,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
   Printer,
   Wallet,
   UserRound,
@@ -15,45 +12,46 @@ import {
   ArrowRight
 } from 'lucide-react';
 import SemesterFeesModal from './components/SemesterFeesModal';
+import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
 import { DETAILED_COURSES, OFFICIAL_BANK_DETAILS, BANK_LABELS, COURSES_SUMMARY, CourseSummary } from './data/feeStructure';
 
-export interface GallerySlide {
-  id: number;
-  src: string;
-  title: string;
-  subtitle: string;
-}
+export type GallerySlide = CarouselSlide;
 
 export const OFFICIAL_SLIDES: GallerySlide[] = [
   {
     id: 1,
     src: '/images/gallery-conference.svg',
     title: 'HIMICON 2026 International Conference',
-    subtitle: 'Celebrating Academic Excellence & Global Engagement at H.M College, Manjeri'
+    subtitle: 'Celebrating Academic Excellence & Global Engagement at H.M College, Manjeri',
+    alt: 'Illustrated auditorium stage at H.M. College during HIMICON 2026 International Conference, showing emerald curtains, a mountain-landscape presentation screen, and four speakers seated before the stage.'
   },
   {
     id: 2,
-    src: '/images/University Rank Holders.png',
+    src: '/images/gallery-ranks.svg',
     title: 'University of Calicut Rank Holders 2024-25',
-    subtitle: 'Liya Fathima (1st Rank, BSc IT) • Haneen (2nd Rank, BSc Zoology) • Mahir (7th Rank, BSc IT)'
+    subtitle: 'Liya Fathima (1st Rank, BSc IT) • Haneen (2nd Rank, BSc Zoology) • Mahir (7th Rank, BSc IT)',
+    alt: 'Illustrated honours graphic celebrating H.M. College University of Calicut Rank Holders 2024-25, featuring three top-ranking graduates framed beneath a graduation cap emblem and gold stars.'
   },
   {
     id: 3,
     src: '/images/campus-aerial.svg',
     title: 'Illustrated Campus View & Western Ghats',
-    subtitle: 'A local illustration of the green landscape around H.M. College at Alukkal, Mariyad'
+    subtitle: 'A local illustration of the green landscape around H.M. College at Alukkal, Mariyad',
+    alt: 'Illustrated aerial view of H.M. College at Alukkal, Mariyad, Manjeri, depicting the terracotta-roofed main academic building nestled among green Western Ghats hills, coconut palms, and a curved campus road.'
   },
   {
     id: 4,
     src: '/images/campus-lab.svg',
     title: 'Academic Life, Laboratories & Central Library',
-    subtitle: 'State-of-the-art science labs, central library, and student quadrangle.'
+    subtitle: 'State-of-the-art science labs, central library, and student quadrangle.',
+    alt: 'Illustrated science laboratory and learning space at H.M. College with tall sunlit windows, laboratory workbenches holding glass flasks, and student study tables.'
   },
   {
     id: 5,
     src: '/images/campus-sports.svg',
     title: 'Sports Facilities & Campus Drive',
-    subtitle: 'Multi-purpose Basketball Court, Campus Entrance Gate, and tree-lined campus road'
+    subtitle: 'Multi-purpose Basketball Court, Campus Entrance Gate, and tree-lined campus road',
+    alt: 'Illustrated campus sports grounds at H.M. College showing an outdoor green basketball court, basketball hoop, palm trees, and surrounding hills under a bright sky.'
   }
 ];
 
@@ -216,13 +214,16 @@ export default function App() {
     setIsFeesModalOpen(true);
   };
 
-  const nextSlide = () => {
-    setActiveSlideIndex((prev) => (prev + 1) % OFFICIAL_SLIDES.length);
-  };
-
-  const prevSlide = () => {
-    setActiveSlideIndex((prev) => (prev - 1 + OFFICIAL_SLIDES.length) % OFFICIAL_SLIDES.length);
-  };
+  useEffect(() => {
+    if (!activeLightboxSlide) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveLightboxSlide(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeLightboxSlide]);
 
   const currentDetailedCourse = DETAILED_COURSES.find((c) => c.id === feesSelectedCourseId) || DETAILED_COURSES[0];
   const payCurrentCourse = DETAILED_COURSES.find((c) => c.id === payCourseId) || DETAILED_COURSES[0];
@@ -489,7 +490,7 @@ export default function App() {
                   </div>
                   <div className="ph b" onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[1])} style={{ cursor: 'pointer' }} title="Click to enlarge">
                     <img
-                      src="/images/University Rank Holders.png"
+                      src="/images/gallery-ranks.svg"
                       alt="University of Calicut Rank Holders"
                       loading="eager"
                     />
@@ -538,150 +539,16 @@ export default function App() {
           </div>
 
           {/* ---------------------------------------------------------------------
-              OFFICIAL CAMPUS PHOTO GALLERY SLIDER
+              OFFICIAL CAMPUS PHOTO GALLERY CAROUSEL
               --------------------------------------------------------------------- */}
-          <section id="gallery" style={{ padding: '56px 0', borderBottom: '1px solid var(--line)', background: '#ffffff' }}>
-            <div className="wrap">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-                <div>
-                  <h2 className="sh" style={{ margin: 0, fontSize: '32px', color: '#111827' }}>Campus &amp; Academic Highlights</h2>
-                  <p className="sub" style={{ margin: '4px 0 0', fontSize: '15px', color: '#4b5563' }}>
-                    Illustrated views of campus, programmes and student life at H.M. College, Manjeri.
-                  </p>
-                </div>
-                {/* Slider Controls */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#4b5563', marginRight: '6px' }}>
-                    {activeSlideIndex + 1} / {OFFICIAL_SLIDES.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={prevSlide}
-                    aria-label="Previous Slide"
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '50%',
-                      border: '2px solid #111827',
-                      background: '#ffffff',
-                      cursor: 'pointer',
-                      display: 'grid',
-                      placeItems: 'center',
-                      color: '#111827',
-                      boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-                    }}
-                  >
-                    <ChevronLeft style={{ width: '18px', height: '18px' }} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextSlide}
-                    aria-label="Next Slide"
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '50%',
-                      border: '2px solid #111827',
-                      background: '#ffffff',
-                      cursor: 'pointer',
-                      display: 'grid',
-                      placeItems: 'center',
-                      color: '#111827',
-                      boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-                    }}
-                  >
-                    <ChevronRight style={{ width: '18px', height: '18px' }} />
-                  </button>
-                </div>
-              </div>
-
-              {/* Featured Slide Display */}
-              <div
-                style={{
-                  position: 'relative',
-                  borderRadius: '16px',
-                  overflow: 'hidden',
-                  boxShadow: '0 6px 20px rgba(0,0,0,0.08)',
-                  cursor: 'pointer',
-                  background: '#f3f4f6',
-                  maxHeight: 'min(62vw, 720px)',
-                  border: '1px solid #e5e7eb'
-                }}
-                onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[activeSlideIndex])}
-              >
-                <img
-                  src={OFFICIAL_SLIDES[activeSlideIndex].src}
-                  alt={OFFICIAL_SLIDES[activeSlideIndex].title}
-                  loading="lazy"
-                  style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 'min(62vw, 720px)', objectFit: 'contain', background: '#f8fafc' }}
-                />
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 'auto 0 0 0',
-                    padding: '24px 20px 18px',
-                    background: 'linear-gradient(180deg, transparent 0%, rgba(17,24,39,0.92) 100%)',
-                    color: '#ffffff',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'flex-end',
-                    gap: '16px'
-                  }}
-                >
-                  <div>
-                    <strong style={{ fontSize: '18px', display: 'block', fontFamily: 'var(--font-heading)', color: '#ffffff' }}>
-                      {OFFICIAL_SLIDES[activeSlideIndex].title}
-                    </strong>
-                    <span style={{ fontSize: '13px', opacity: 0.9, color: '#f3f4f6' }}>
-                      {OFFICIAL_SLIDES[activeSlideIndex].subtitle}
-                    </span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', background: 'rgba(255,255,255,0.25)', color: '#ffffff', padding: '6px 12px', borderRadius: '99px', backdropFilter: 'blur(4px)', fontWeight: 600 }}>
-                    <Maximize2 style={{ width: '14px', height: '14px' }} />
-                    <span>Enlarge</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Thumbnail Navigation */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(5, 1fr)',
-                  gap: '12px',
-                  marginTop: '14px'
-                }}
-              >
-                {OFFICIAL_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setActiveSlideIndex(idx)}
-                    style={{
-                      padding: 0,
-                      border: activeSlideIndex === idx ? '3px solid var(--coral)' : '1px solid #e5e7eb',
-                      borderRadius: '10px',
-                      overflow: 'hidden',
-                      background: '#f8fafc',
-                      cursor: 'pointer',
-                      aspectRatio: '16/9',
-                      position: 'relative',
-                      transition: 'all 0.15s ease',
-                      boxShadow: activeSlideIndex === idx ? '0 4px 12px rgba(224,80,45,0.2)' : 'none'
-                    }}
-                    title={slide.title}
-                  >
-                    <img
-                      src={slide.src}
-                      alt={slide.title}
-                      loading="lazy"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          </section>
+          <CampusCarousel
+            slides={OFFICIAL_SLIDES}
+            activeIndex={activeSlideIndex}
+            onChangeIndex={setActiveSlideIndex}
+            onOpenLightbox={setActiveLightboxSlide}
+            isLightboxOpen={Boolean(activeLightboxSlide)}
+            autoplayIntervalMs={4500}
+          />
 
           {/* ---------------------------------------------------------------------
               ABOUT SECTION (With Mrs. Shabana, Principal)
@@ -1591,6 +1458,9 @@ export default function App() {
           --------------------------------------------------------------------- */}
       {activeLightboxSlide && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLightboxSlide.title}
           style={{
             position: 'fixed',
             inset: 0,
@@ -1618,6 +1488,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
               onClick={() => setActiveLightboxSlide(null)}
               style={{
                 position: 'absolute',
@@ -1626,8 +1497,8 @@ export default function App() {
                 background: 'rgba(0,0,0,0.5)',
                 border: 'none',
                 color: '#fff',
-                width: '36px',
-                height: '36px',
+                width: '40px',
+                height: '40px',
                 borderRadius: '50%',
                 display: 'grid',
                 placeItems: 'center',
@@ -1640,7 +1511,8 @@ export default function App() {
             </button>
             <img
               src={activeLightboxSlide.src}
-              alt={activeLightboxSlide.title}
+              alt={activeLightboxSlide.alt}
+              referrerPolicy="no-referrer"
               loading="lazy"
               style={{ width: '100%', maxHeight: '72vh', objectFit: 'contain', background: '#0e1a15', display: 'block' }}
             />

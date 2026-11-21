@@ -184,7 +184,7 @@ export default function SemesterFeesModal({
     <div className="fixed inset-0 z-50 bg-[#061838]/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto">
       <div className="bg-white rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden my-auto">
         {/* Top Header */}
-        <div className="bg-[#12503f] text-white p-5 sm:p-6 flex items-center justify-between shrink-0 border-b border-white/10">
+        <div className="bg-gradient-to-r from-[#074417] via-[#0B6623] to-[#147a36] text-white p-5 sm:p-6 flex items-center justify-between shrink-0 border-b border-white/10">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center font-black shadow-md shrink-0">
               <img src="/logo.png" alt="H.M College Crest" loading="lazy" className="w-full h-full object-contain mix-blend-multiply" />
@@ -223,7 +223,7 @@ export default function SemesterFeesModal({
               }}
               className={`pb-3 px-3.5 sm:px-4 border-b-2 font-bold text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-2 ${
                 activeTab === 'breakdown'
-                  ? 'border-[#12503f] text-[#12503f]'
+                  ? 'border-[#0B6623] text-[#0B6623]'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -237,7 +237,7 @@ export default function SemesterFeesModal({
               }}
               className={`pb-3 px-3.5 sm:px-4 border-b-2 font-bold text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-2 ${
                 activeTab === 'allCourses'
-                  ? 'border-[#12503f] text-[#12503f]'
+                  ? 'border-[#0B6623] text-[#0B6623]'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -257,7 +257,7 @@ export default function SemesterFeesModal({
             </button>
           </div>
           <div className="hidden md:flex items-center gap-2 pb-2 text-xs text-slate-500">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <ShieldCheck className="w-4 h-4 text-[#0B6623]" />
             <span>256-bit Secure Collegiate Gateway</span>
           </div>
         </div>
@@ -266,7 +266,7 @@ export default function SemesterFeesModal({
         <div className="p-4 sm:p-6 md:p-8 overflow-y-auto flex-grow space-y-6">
           {activeTab === 'breakdown' && (
             <div className="space-y-6">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-emerald-50 to-teal-50/60 p-5 rounded-2xl border border-emerald-100">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-[#eef7f0] to-[#e4f2e7] p-5 rounded-2xl border border-[#cde5d3]">
                 <div className="flex-grow">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Select Academic Programme:
@@ -277,7 +277,7 @@ export default function SemesterFeesModal({
                       setSelectedCourseId(e.target.value);
                       setSelectedSemester(1);
                     }}
-                    className="w-full sm:max-w-md bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-bold text-[#12503f] shadow-sm outline-none"
+                    className="w-full sm:max-w-md bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-bold text-[#0B6623] shadow-sm outline-none"
                   >
                     {COURSE_FEES_DATA.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -286,12 +286,12 @@ export default function SemesterFeesModal({
                     ))}
                   </select>
                 </div>
-                <div className="flex items-center gap-4 border-t lg:border-t-0 pt-3 lg:pt-0 border-emerald-200/60">
+                <div className="flex items-center gap-4 border-t lg:border-t-0 pt-3 lg:pt-0 border-[#c7e3ce]">
                   <div className="text-left lg:text-right">
                     <span className="text-[11px] text-slate-500 uppercase font-bold tracking-wider block">
                       Per Semester Fee
                     </span>
-                    <strong className="text-xl sm:text-2xl font-black text-[#12503f]">
+                    <strong className="text-xl sm:text-2xl font-black text-[#0B6623]">
                       ₹ {currentCourse.feePerSemester.toLocaleString()}
                     </strong>
                     <span className="text-[11px] text-slate-500 block">
@@ -322,7 +322,7 @@ export default function SemesterFeesModal({
                       onClick={() => setSelectedSemester(sem.semester)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border ${
                         validSemester === sem.semester
-                          ? 'bg-[#12503f] text-white border-[#12503f] shadow-md shadow-emerald-900/20'
+                          ? 'bg-[#0B6623] text-white border-[#0B6623] shadow-md shadow-[#0B6623]/20'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -381,7 +381,7 @@ export default function SemesterFeesModal({
               <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="bg-slate-100 px-4 py-3 font-bold text-xs text-slate-700 uppercase tracking-wider flex justify-between items-center">
                   <span>Semester-wise Schedule — {currentCourse.name}</span>
-                  <span className="text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full font-semibold">
+                  <span className="text-[#0B6623] bg-[#dcfce7] px-2.5 py-0.5 rounded-full font-semibold">
                     Approved by University of Calicut
                   </span>
                 </div>
@@ -403,10 +403,10 @@ export default function SemesterFeesModal({
                         <tr
                           key={s.semester}
                           className={`transition-colors ${
-                            validSemester === s.semester ? 'bg-emerald-50/70' : 'hover:bg-slate-50'
+                            validSemester === s.semester ? 'bg-[#eef7f0]' : 'hover:bg-slate-50'
                           }`}
                         >
-                          <td className="py-3 px-4 font-bold text-[#12503f]">
+                          <td className="py-3 px-4 font-bold text-[#0B6623]">
                             Semester {s.semester}
                           </td>
                           <td className="py-3 px-4">₹ {s.tuitionFee.toLocaleString()}</td>
@@ -422,7 +422,7 @@ export default function SemesterFeesModal({
                                 setSelectedSemester(s.semester);
                                 setActiveTab('payOnline');
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-[#12503f] hover:bg-[#1f7a5c] text-white font-bold text-[11px] transition-colors shadow-sm"
+                              className="px-3 py-1.5 rounded-lg bg-[#0B6623] hover:bg-[#147a36] text-white font-bold text-[11px] transition-colors shadow-sm"
                             >
                               Pay Sem {s.semester}
                             </button>
@@ -435,7 +435,7 @@ export default function SemesterFeesModal({
                         <td className="py-3.5 px-4" colSpan={5}>
                           Full {currentCourse.duration} Programme Aggregate Total
                         </td>
-                        <td className="py-3.5 px-4 text-right font-black text-base text-[#12503f]">
+                        <td className="py-3.5 px-4 text-right font-black text-base text-[#0B6623]">
                           ₹ {currentCourse.totalCourseFee.toLocaleString()}
                         </td>
                         <td className="text-center">
@@ -475,7 +475,7 @@ export default function SemesterFeesModal({
                     onClick={() => setCourseCategoryFilter('all')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
                       courseCategoryFilter === 'all'
-                        ? 'bg-[#12503f] text-white'
+                        ? 'bg-[#0B6623] text-white'
                         : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -485,7 +485,7 @@ export default function SemesterFeesModal({
                     onClick={() => setCourseCategoryFilter('FYUGP')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
                       courseCategoryFilter === 'FYUGP'
-                        ? 'bg-[#12503f] text-white'
+                        ? 'bg-[#0B6623] text-white'
                         : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -495,7 +495,7 @@ export default function SemesterFeesModal({
                     onClick={() => setCourseCategoryFilter('PG')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
                       courseCategoryFilter === 'PG'
-                        ? 'bg-[#12503f] text-white'
+                        ? 'bg-[#0B6623] text-white'
                         : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -505,7 +505,7 @@ export default function SemesterFeesModal({
                     onClick={() => setCourseCategoryFilter('Science')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
                       courseCategoryFilter === 'Science'
-                        ? 'bg-[#12503f] text-white'
+                        ? 'bg-[#0B6623] text-white'
                         : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -515,7 +515,7 @@ export default function SemesterFeesModal({
                     onClick={() => setCourseCategoryFilter('Commerce')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
                       courseCategoryFilter === 'Commerce'
-                        ? 'bg-[#12503f] text-white'
+                        ? 'bg-[#0B6623] text-white'
                         : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -527,7 +527,7 @@ export default function SemesterFeesModal({
               <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-[#12503f] text-white font-bold">
+                    <thead className="bg-[#0B6623] text-white [&_th]:text-white font-bold">
                       <tr>
                         <th className="py-3 px-4">Programme Name</th>
                         <th className="py-3 px-4">Degree</th>
@@ -540,13 +540,13 @@ export default function SemesterFeesModal({
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {filteredCoursesForTable.map((c) => (
-                        <tr key={c.id} className="hover:bg-emerald-50/30 transition-colors">
+                        <tr key={c.id} className="hover:bg-[#eef7f0]/60 transition-colors">
                           <td className="py-3.5 px-4">
                             <div className="font-bold text-slate-900 text-sm">{c.name}</div>
                             <div className="text-[11px] text-slate-500 font-mono">{c.code} • Calicut University</div>
                           </td>
                           <td className="py-3.5 px-4">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-[#12503f]">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#dcfce7] text-[#0B6623]">
                               {c.degree} ({c.semestersCount} Semesters)
                             </span>
                           </td>
@@ -557,12 +557,12 @@ export default function SemesterFeesModal({
                             </span>
                             <span className="block text-[10px] text-slate-400">/ semester</span>
                           </td>
-                          <td className="py-3.5 px-4 text-right font-black text-base text-[#12503f]">
+                          <td className="py-3.5 px-4 text-right font-black text-base text-[#0B6623]">
                             ₹ {c.totalCourseFee.toLocaleString()}
                           </td>
                           <td className="py-3.5 px-4 text-center">
-                            <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold">
-                              <BadgeCheck className="w-3 h-3 text-emerald-600" />
+                            <span className="inline-flex items-center gap-1 text-[#0B6623] bg-[#eef7f0] border border-[#c7e3ce] px-2 py-0.5 rounded-full text-[10px] font-bold">
+                              <BadgeCheck className="w-3 h-3 text-[#0B6623]" />
                               <span>Eligible</span>
                             </span>
                           </td>
@@ -602,7 +602,7 @@ export default function SemesterFeesModal({
           {activeTab === 'payOnline' && (
             <div>
               {paidReceipt ? (
-                <div className="bg-white border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+                <div className="bg-white border-2 border-[#0B6623]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
                   {/* Watermark Crest */}
                   <div className="absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none select-none">
                     <img src="/logo.png" alt="" loading="lazy" className="w-96 h-96 object-contain mix-blend-multiply" />
@@ -612,11 +612,11 @@ export default function SemesterFeesModal({
                     <div className="flex items-center gap-4">
                       <img src="/logo.png" alt="H.M College Crest" loading="lazy" className="w-16 h-18 object-contain shrink-0 hidden sm:block mix-blend-multiply" />
                       <div>
-                        <div className="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <div className="inline-flex items-center gap-1.5 bg-[#dcfce7] text-[#0B6623] text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0B6623]" />
                           <span>Payment Successfully Remitted</span>
                         </div>
-                        <h3 className="text-xl sm:text-2xl font-black text-[#12503f]">
+                        <h3 className="text-xl sm:text-2xl font-black text-[#0B6623]">
                           H.M COLLEGE OF SCIENCE &amp; TECHNOLOGY, MANJERI
                         </h3>
                         <p className="text-xs text-slate-500">
@@ -651,7 +651,7 @@ export default function SemesterFeesModal({
                     <div className="space-y-2">
                       <div className="flex justify-between border-b border-slate-200 pb-1.5">
                         <span className="text-slate-500">Programme:</span>
-                        <strong className="text-[#12503f] font-bold">{paidReceipt.courseName}</strong>
+                        <strong className="text-[#0B6623] font-bold">{paidReceipt.courseName}</strong>
                       </div>
                       <div className="flex justify-between border-b border-slate-200 pb-1.5">
                         <span className="text-slate-500">Semester Term:</span>
@@ -668,7 +668,7 @@ export default function SemesterFeesModal({
 
                   <div className="border border-slate-200 rounded-2xl overflow-hidden">
                     <table className="w-full text-xs text-left">
-                      <thead className="bg-[#12503f] text-white font-bold">
+                      <thead className="bg-[#0B6623] text-white [&_th]:text-white font-bold">
                         <tr>
                           <th className="py-2.5 px-4">Fee Head Particulars</th>
                           <th className="py-2.5 px-4 text-right">Amount (INR)</th>
@@ -700,12 +700,12 @@ export default function SemesterFeesModal({
                           <td className="py-2.5 px-4 text-right">₹ {paidReceipt.examFee.toLocaleString()}</td>
                         </tr>
                       </tbody>
-                      <tfoot className="bg-emerald-50 border-t-2 border-emerald-200 font-bold">
+                      <tfoot className="bg-[#eef7f0] border-t-2 border-[#c7e3ce] font-bold">
                         <tr>
-                          <td className="py-3 px-4 text-emerald-950 font-black text-sm">
+                          <td className="py-3 px-4 text-[#063d15] font-black text-sm">
                             Total Remitted &amp; Reconciled
                           </td>
-                          <td className="py-3 px-4 text-right text-emerald-800 font-black text-base">
+                          <td className="py-3 px-4 text-right text-[#0B6623] font-black text-base">
                             ₹ {paidReceipt.totalAmount.toLocaleString()}
                           </td>
                         </tr>
@@ -723,7 +723,7 @@ export default function SemesterFeesModal({
                     </button>
                     <button
                       onClick={() => setPaidReceipt(null)}
-                      className="px-6 py-2.5 rounded-xl bg-[#12503f] hover:bg-[#1f7a5c] text-white font-bold text-xs transition-all"
+                      className="px-6 py-2.5 rounded-xl bg-[#0B6623] hover:bg-[#147a36] text-white font-bold text-xs transition-all"
                     >
                       Pay Another Semester
                     </button>
@@ -734,7 +734,7 @@ export default function SemesterFeesModal({
                   <div className="md:col-span-6 space-y-4">
                     <div className="border-b border-slate-200 pb-2 flex items-center justify-between">
                       <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <Receipt className="w-4 h-4 text-[#12503f]" />
+                        <Receipt className="w-4 h-4 text-[#0B6623]" />
                         <span>1. Student &amp; Course Details</span>
                       </h3>
                       <span className="text-[11px] text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded">
@@ -812,7 +812,7 @@ export default function SemesterFeesModal({
                         <select
                           value={validSemester}
                           onChange={(e) => setSelectedSemester(Number(e.target.value))}
-                          className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs outline-none font-bold text-[#12503f]"
+                          className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs outline-none font-bold text-[#0B6623]"
                         >
                           {currentCourse.semesters.map((s) => (
                             <option key={s.semester} value={s.semester}>
@@ -840,9 +840,9 @@ export default function SemesterFeesModal({
                         <span>Calicut Univ Exam Fee:</span>
                         <span className="font-semibold text-slate-900">₹ {semesterFee.examFee.toLocaleString()}</span>
                       </div>
-                      <div className="border-t border-slate-200 pt-2 flex justify-between font-black text-sm text-[#12503f]">
+                      <div className="border-t border-slate-200 pt-2 flex justify-between font-black text-sm text-[#0B6623]">
                         <span>Total Payable Amount:</span>
-                        <span className="text-base text-emerald-700">₹ {semesterFee.total.toLocaleString()}</span>
+                        <span className="text-base text-[#0B6623]">₹ {semesterFee.total.toLocaleString()}</span>
                       </div>
                     </div>
                   </div>
@@ -871,7 +871,7 @@ export default function SemesterFeesModal({
                             onClick={() => setPaymentMethod(m.id as any)}
                             className={`p-3 rounded-xl border text-left flex flex-col justify-between text-xs font-bold transition-all ${
                               paymentMethod === m.id
-                                ? 'border-[#12503f] bg-emerald-50/80 text-[#12503f] shadow-sm ring-1 ring-[#12503f]'
+                                ? 'border-[#0B6623] bg-[#eef7f0] text-[#0B6623] shadow-sm ring-1 ring-[#0B6623]'
                                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                             }`}
                           >
@@ -905,7 +905,7 @@ export default function SemesterFeesModal({
                             title="Copy UPI ID"
                           >
                             {copiedField === 'upi-pay' ? (
-                              <Check className="w-4 h-4 text-emerald-600" />
+                              <Check className="w-4 h-4 text-[#0B6623]" />
                             ) : (
                               <Copy className="w-4 h-4" />
                             )}
@@ -1002,7 +1002,7 @@ export default function SemesterFeesModal({
                         </div>
                         <div className="flex justify-between">
                           <span className="text-slate-500">Account No:</span>
-                          <strong className="text-[#12503f] font-mono">{BANK_TRANSFER_DETAILS.accountNumber}</strong>
+                          <strong className="text-[#0B6623] font-mono">{BANK_TRANSFER_DETAILS.accountNumber}</strong>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-slate-500">IFSC Code:</span>
@@ -1031,7 +1031,7 @@ export default function SemesterFeesModal({
                       )}
                     </button>
                     <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 text-center">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#0B6623]" />
                       <span>256-bit SSL encrypted. Official fee receipt issued immediately.</span>
                     </div>
                   </div>
