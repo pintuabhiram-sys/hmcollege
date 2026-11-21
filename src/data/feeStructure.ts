@@ -26,7 +26,7 @@ export interface CourseFeeDetail extends DetailedCourse {}
 
 export const DETAILED_COURSES: DetailedCourse[] = [
   // -------------------------------------------------------------
-  // UNDERGRADUATE: CUFYUGP 2024 FOUR YEAR HONOURS PROGRAMMES
+  // UNDERGRADUATE: CUFGP 2024 FOUR YEAR HONOURS PROGRAMMES
   // -------------------------------------------------------------
   {
     id: "bsc-ai",
@@ -441,7 +441,7 @@ export interface CourseSummary {
 
 export const COURSES_SUMMARY: CourseSummary[] = [
   // -------------------------------------------------------------
-  // UNDERGRADUATE CUFYUGP 2024 HONOURS (13 COURSES)
+  // UNDERGRADUATE CUFGP 2024 HONOURS (13 COURSES)
   // -------------------------------------------------------------
   {
     id: 'bsc-ai',
@@ -453,7 +453,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     seats: '36 Seats',
     feePerSem: 24000,
     eligibility: 'Pass in Higher Secondary (+2) with Mathematics / Computer Science / Informatics Practices or recognized equivalent under Calicut University UGCAP.',
-    highlights: 'Machine Learning, Robotics, Deep Learning, NLP, Generative AI & Blockchain Technology under CUFYUGP 2024 Regulations.'
+    highlights: 'Machine Learning, Robotics, Deep Learning, NLP, Generative AI & Blockchain Technology under CUFGP 2024 Regulations.'
   },
   {
     id: 'bsc-it',
