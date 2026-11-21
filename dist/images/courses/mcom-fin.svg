@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf6ee"/>
+      <stop offset="100%" stop-color="#e8dcc6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#12503f" stroke-width="3">
+    <line x1="210" y1="150" x2="210" y2="290"/><rect x="194" y="178" width="32" height="78" rx="4" fill="#1f7a5c"/>
+    <line x1="295" y1="120" x2="295" y2="275"/><rect x="279" y="150" width="32" height="90" rx="4" fill="#12503f"/>
+    <line x1="380" y1="140" x2="380" y2="295"/><rect x="364" y="182" width="32" height="68" rx="4" fill="#e0502d"/>
+    <line x1="465" y1="95" x2="465" y2="245"/><rect x="449" y="122" width="32" height="92" rx="4" fill="#1f7a5c"/>
+    <line x1="550" y1="75" x2="550" y2="235"/><rect x="534" y="100" width="32" height="100" rx="4" fill="#f2b84b"/>
+  </g>
+  <path d="M165 275l125-75 90 18 85-65 115-65" fill="none" stroke="#e0502d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="580,88 552,85 574,114" fill="#e0502d"/>
+  <text x="400" y="395" text-anchor="middle" fill="#12503f" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">M.COM. FINANCE • PORTFOLIO &amp; DERIVATIVES</text>
+</svg>

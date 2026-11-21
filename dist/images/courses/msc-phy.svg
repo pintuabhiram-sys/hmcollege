@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d352c"/>
+      <stop offset="100%" stop-color="#175241"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <line x1="120" y1="215" x2="345" y2="180" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="340,105 460,285 280,285" fill="#1f7a5c" stroke="#a7f3d0" stroke-width="4" opacity="0.9"/>
+  <line x1="400" y1="168" x2="670" y2="128" stroke="#e0502d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="414" y1="190" x2="670" y2="178" stroke="#f2b84b" stroke-width="6" stroke-linecap="round"/>
+  <line x1="428" y1="212" x2="670" y2="232" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+  <line x1="442" y1="234" x2="670" y2="282" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/>
+  <text x="400" y="395" text-anchor="middle" fill="#d1fae5" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3.5">M.SC. PHYSICS • CONDENSED MATTER &amp; OPTICS</text>
+</svg>

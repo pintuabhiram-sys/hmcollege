@@ -110,6 +110,25 @@ export default function App() {
     address: ''
   });
   const [submittedApplication, setSubmittedApplication] = useState<SubmittedAdmissionApplication | null>(null);
+  const [dobDay, setDobDay] = useState('');
+  const [dobMonth, setDobMonth] = useState('');
+  const [dobYear, setDobYear] = useState('');
+  const dobDays = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
+  const dobMonths = [
+    { value: '01', label: 'January' },
+    { value: '02', label: 'February' },
+    { value: '03', label: 'March' },
+    { value: '04', label: 'April' },
+    { value: '05', label: 'May' },
+    { value: '06', label: 'June' },
+    { value: '07', label: 'July' },
+    { value: '08', label: 'August' },
+    { value: '09', label: 'September' },
+    { value: '10', label: 'October' },
+    { value: '11', label: 'November' },
+    { value: '12', label: 'December' }
+  ];
+  const dobYears = Array.from({ length: 2010 - 1980 + 1 }, (_, i) => String(2010 - i));
 
   // Student portal state
   const [portalUsername, setPortalUsername] = useState('');
@@ -243,6 +262,13 @@ export default function App() {
   const updateApplicationField = (field: keyof AdmissionApplication, value: string) => {
     setApplicationForm((current) => ({ ...current, [field]: value }));
   };
+
+  useEffect(() => {
+    setApplicationForm((current) => ({
+      ...current,
+      dateOfBirth: dobDay && dobMonth && dobYear ? `${dobDay}/${dobMonth}/${dobYear}` : ''
+    }));
+  }, [dobDay, dobMonth, dobYear]);
 
   useEffect(() => {
     if (!activeLightboxSlide) return;
@@ -1069,11 +1095,44 @@ export default function App() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
                   <label>
                     Date of Birth
-                    <input
-                      type="date"
-                      value={applicationForm.dateOfBirth}
-                      onChange={(e) => updateApplicationField('dateOfBirth', e.target.value)}
-                    />
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr 1.2fr', gap: '8px' }}>
+                      <select
+                        aria-label="Date of Birth Day"
+                        value={dobDay}
+                        onChange={(e) => setDobDay(e.target.value)}
+                      >
+                        <option value="">Day</option>
+                        {dobDays.map((day) => (
+                          <option key={day} value={day}>
+                            {day}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        aria-label="Date of Birth Month"
+                        value={dobMonth}
+                        onChange={(e) => setDobMonth(e.target.value)}
+                      >
+                        <option value="">Month</option>
+                        {dobMonths.map((month) => (
+                          <option key={month.value} value={month.value}>
+                            {month.label}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        aria-label="Date of Birth Year"
+                        value={dobYear}
+                        onChange={(e) => setDobYear(e.target.value)}
+                      >
+                        <option value="">Year</option>
+                        {dobYears.map((year) => (
+                          <option key={year} value={year}>
+                            {year}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </label>
                   <label>
                     Gender
