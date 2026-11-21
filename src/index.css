@@ -20,7 +20,7 @@
 }
 
 html {
-  scroll-padding-top: calc(100px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(116px + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
   background-color: #ffffff;
   color: #111827;
@@ -115,10 +115,10 @@ header {
 
 .nav {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) auto minmax(160px, 1fr);
-  gap: clamp(16px, 2vw, 32px);
+  grid-template-columns: minmax(250px, 1fr) auto minmax(180px, 1fr);
+  gap: clamp(20px, 2.2vw, 36px);
   align-items: center;
-  height: 100px;
+  height: 116px;
 }
 
 .nav > .logo { justify-self: start; min-width: 0; }
@@ -126,7 +126,7 @@ header {
 .nav > div:last-child { justify-self: end; }
 
 .logo {
-  font: 800 20px "Bricolage Grotesque", sans-serif;
+  font: 800 24px "Bricolage Grotesque", sans-serif;
   text-decoration: none;
   line-height: 1.1;
   color: #111827;
@@ -134,13 +134,13 @@ header {
 
 .logo small {
   display: block;
-  font: 500 12px Figtree, sans-serif;
+  font: 500 13.5px Figtree, sans-serif;
   color: #4b5563;
 }
 
 nav ul {
   display: flex;
-  gap: clamp(14px, 1.65vw, 28px);
+  gap: clamp(18px, 2vw, 36px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -154,9 +154,9 @@ nav a, nav button {
   background: none;
   border: none;
   font: inherit;
-  font-size: 15px;
+  font-size: 17.5px;
   cursor: pointer;
-  padding: 0;
+  padding: 6px 2px;
   transition: color 0.15s ease;
 }
 
@@ -169,10 +169,10 @@ nav a:hover, nav button:hover {
   background: #ffffff;
   border: 2px solid #111827;
   border-radius: 10px;
-  padding: 8px 14px;
-  font: 600 15px Figtree, sans-serif;
+  padding: 10px 18px;
+  font: 600 16px Figtree, sans-serif;
   color: #111827;
-  min-height: 44px;
+  min-height: 48px;
   cursor: pointer;
 }
 
@@ -185,11 +185,11 @@ nav a:hover, nav button:hover {
     position: absolute;
     left: 0;
     right: 0;
-    top: 100px;
+    top: 116px;
     background: #ffffff;
     flex-direction: column;
     gap: 0;
-    padding: 12px 24px 20px;
+    padding: 14px 24px 22px;
     border-bottom: 1px solid #e5e7eb;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
   }
@@ -198,7 +198,7 @@ nav a:hover, nav button:hover {
   }
   nav li a, nav li button {
     display: block;
-    padding: 12px 0;
+    padding: 14px 0;
     text-align: left;
     width: 100%;
     border-bottom: 1px solid #f3f4f6;
@@ -1045,8 +1045,8 @@ nav a::after, nav button::after {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -8px;
-  height: 2px;
+  bottom: -4px;
+  height: 2.5px;
   background: var(--coral);
   transform: scaleX(0);
   transform-origin: left;
@@ -1206,7 +1206,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 /* Section links clear the sticky header on both click and browser anchor navigation. */
 .hero-wrapper,
 #contact {
-  scroll-margin-top: 112px;
+  scroll-margin-top: 128px;
 }
 
 .courses-header-bar {
@@ -1496,11 +1496,11 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   .nav > nav ul,
   .nav > nav ul.open {
     position: absolute;
-    top: 100px;
+    top: 116px;
     left: 50%;
     right: auto;
     width: 100vw;
-    max-height: calc(100dvh - 100px);
+    max-height: calc(100dvh - 116px);
     overflow-y: auto;
     transform: translateX(-50%);
     box-sizing: border-box;
@@ -1515,16 +1515,16 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   .nav > nav li { width: 100%; }
 
   .nav > nav li a {
-    padding: 12px 0;
+    padding: 14px 0;
   }
 }
 
 @media(max-width: 560px) {
-  .nav > .logo { font-size: 16px; gap: 8px !important; }
-  .nav > .logo small { font-size: 9px; }
-  .nav > .logo img { height: 36px; }
-  .nav > div:last-child .btn { padding: 7px 10px !important; font-size: 12px !important; }
-  #mb { padding: 7px 9px; font-size: 13px; }
+  .nav > .logo { font-size: 18px; gap: 8px !important; }
+  .nav > .logo small { font-size: 10.5px; }
+  .nav > .logo img { height: 42px; }
+  .nav > div:last-child .btn { padding: 9px 14px !important; font-size: 13.5px !important; min-height: 42px !important; }
+  #mb { padding: 9px 13px; font-size: 14.5px; min-height: 42px; }
 }
 
 @media(max-width: 380px) {

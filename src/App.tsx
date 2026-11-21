@@ -934,7 +934,7 @@ export default function App() {
               src="/logo.png"
               alt="H.M College Logo"
               loading="eager"
-              className="h-12 w-auto object-contain mix-blend-multiply"
+              className="h-14 w-auto object-contain mix-blend-multiply"
             />
             <div>
               H.M College<small>of Science and Technology, Manjeri</small>
@@ -1011,12 +1011,12 @@ export default function App() {
             </ul>
           </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <button
               type="button"
               onClick={() => openApplicationForm()}
               className="btn p"
-              style={{ padding: '8px 18px', minHeight: '38px', fontSize: '14px' }}
+              style={{ padding: '12px 26px', minHeight: '48px', fontSize: '16px' }}
             >
               Apply Now
             </button>
