@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   X,
   CheckCircle2,
@@ -238,6 +238,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
   const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact' | 'apply'>('home');
   const hasUnsentApplicationRef = useRef(false);
+  const backGuardArmedRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
   const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
@@ -296,6 +297,12 @@ export default function App() {
   ];
   const dobYears = Array.from({ length: 2010 - 1980 + 1 }, (_, i) => String(2010 - i));
 
+  const armApplyBackGuard = () => {
+    if (backGuardArmedRef.current) return;
+    backGuardArmedRef.current = true;
+    window.history.pushState({ applyGuard: true }, '', '/#apply');
+  };
+
   // Student portal state
   const [portalUsername, setPortalUsername] = useState('');
   const [portalPassword, setPortalPassword] = useState('');
@@ -309,76 +316,78 @@ export default function App() {
   const [sentSuccess, setSentSuccess] = useState(false);
 
   // Keep routed views and home section navigation in sync with the browser URL.
-  useEffect(() => {
-    const syncNavigationFromUrl = () => {
-      const path = window.location.pathname.replace(/\/+$/, '') || '/';
-      const hash = window.location.hash.toLowerCase();
-      const isApplyUrl = path === '/apply' || hash === '#apply';
+  const syncNavigationFromUrl = useCallback(() => {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const hash = window.location.hash.toLowerCase();
 
-      if (hasUnsentApplicationRef.current && !isApplyUrl) {
-        const leaveAnyway = window.confirm(
-          '⚠️ Your 2026 Admission Application is NOT submitted yet! Click Cancel to stay and send your application via WhatsApp, or OK to leave anyway.'
-        );
-        if (!leaveAnyway) {
-          window.history.pushState({ applyGuard: true }, '', '/#apply');
-          setCurrentPage('apply');
-          setActiveNavItem('apply');
-          return;
-        }
-        hasUnsentApplicationRef.current = false;
-      }
-
-      if (hash.startsWith('#course-')) {
-        const courseId = hash.slice('#course-'.length);
-        const matched = COURSES_SUMMARY.find((c) => c.id.toLowerCase() === courseId);
-        if (matched) {
-          setSelectedCourseInfo(matched);
-          setCurrentPage('course');
-          setActiveNavItem('courses');
-          window.requestAnimationFrame(() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-          return;
-        }
-      }
-      const routePages: Record<string, 'fees' | 'portal' | 'apply' | undefined> = {
-        '/fees': 'fees',
-        '/student-portal': 'portal',
-        '/portal': 'portal',
-        '/apply': 'apply',
-        '#fees': 'fees',
-        '#student-portal': 'portal',
-        '#portal': 'portal',
-        '#apply': 'apply'
-      };
-      const page: 'home' | 'fees' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
-      setCurrentPage(page);
-
-      if (page !== 'home') {
-        setActiveNavItem(page);
+    if (hash.startsWith('#course-')) {
+      const courseId = hash.slice('#course-'.length);
+      const matched = COURSES_SUMMARY.find((c) => c.id.toLowerCase() === courseId);
+      if (matched) {
+        setSelectedCourseInfo(matched);
+        setCurrentPage('course');
+        setActiveNavItem('courses');
         window.requestAnimationFrame(() => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-      } else {
-        const sectionItems: Record<string, 'home' | 'courses' | 'contact'> = {
-          '#courses': 'courses',
-          '#contact': 'contact'
-        };
-        setActiveNavItem(sectionItems[hash] || 'home');
-        const targetId = hash === '#top' || hash === '' ? 'home' : hash.slice(1);
-        window.requestAnimationFrame(() => {
-          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+        return;
       }
+    }
+    const routePages: Record<string, 'fees' | 'portal' | 'apply' | undefined> = {
+      '/fees': 'fees',
+      '/student-portal': 'portal',
+      '/portal': 'portal',
+      '/apply': 'apply',
+      '#fees': 'fees',
+      '#student-portal': 'portal',
+      '#portal': 'portal',
+      '#apply': 'apply'
     };
+    const page: 'home' | 'fees' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
+    setCurrentPage(page);
+
+    if (page !== 'home') {
+      setActiveNavItem(page);
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    } else {
+      const sectionItems: Record<string, 'home' | 'courses' | 'contact'> = {
+        '#courses': 'courses',
+        '#contact': 'contact'
+      };
+      setActiveNavItem(sectionItems[hash] || 'home');
+      const targetId = hash === '#top' || hash === '' ? 'home' : hash.slice(1);
+      window.requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }, []);
+
+  useEffect(() => {
     syncNavigationFromUrl();
     window.addEventListener('hashchange', syncNavigationFromUrl);
-    window.addEventListener('popstate', syncNavigationFromUrl);
-    return () => {
-      window.removeEventListener('hashchange', syncNavigationFromUrl);
-      window.removeEventListener('popstate', syncNavigationFromUrl);
+    return () => window.removeEventListener('hashchange', syncNavigationFromUrl);
+  }, [syncNavigationFromUrl]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      if (hasUnsentApplicationRef.current) {
+        const leave = window.confirm(
+          '⚠️ Your 2026 Admission Application is NOT submitted yet! Click Cancel to stay and send your application via WhatsApp, or OK to leave anyway.'
+        );
+        if (!leave) {
+          window.history.pushState({ applyGuard: true }, '', '/#apply');
+          backGuardArmedRef.current = true;
+          return;
+        }
+        backGuardArmedRef.current = false;
+      }
+      syncNavigationFromUrl();
     };
-  }, []);
+    window.addEventListener('popstate', handlePopState, true);
+    return () => window.removeEventListener('popstate', handlePopState, true);
+  }, [syncNavigationFromUrl]);
 
   // Observe the hero and the two primary destinations on the home page.
   useEffect(() => {
@@ -437,11 +446,8 @@ export default function App() {
   }, [hasUnsentApplication]);
 
   useEffect(() => {
-    if (!hasUnsentApplication) return;
-    const path = window.location.pathname.replace(/\/+$/, '') || '/';
-    if (path !== '/apply' && window.location.hash.toLowerCase() !== '#apply') return;
-    window.history.pushState({ applyGuard: true }, '', '/#apply');
-  }, [hasUnsentApplication]);
+    if (whatsappSent) backGuardArmedRef.current = false;
+  }, [whatsappSent]);
 
   const navigateTo = (page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => {
     if (hasUnsentApplication && page !== 'apply') {
@@ -523,6 +529,7 @@ export default function App() {
     setSubmittedApplication(null);
     setWhatsappSent(false);
     setDismissedReminderKey('');
+    backGuardArmedRef.current = false;
   };
 
   useEffect(() => {
@@ -1455,7 +1462,7 @@ export default function App() {
                   <input
                     type="text"
                     value={applicationForm.fullName}
-                    onChange={(e) => updateApplicationField('fullName', e.target.value)}
+                    onChange={(e) => { armApplyBackGuard(); updateApplicationField('fullName', e.target.value); }}
                     placeholder="Full name as in SSLC / equivalent"
                     required
                   />
@@ -1468,7 +1475,7 @@ export default function App() {
                       <select
                         aria-label="Date of Birth Day"
                         value={dobDay}
-                        onChange={(e) => setDobDay(e.target.value)}
+                        onChange={(e) => { armApplyBackGuard(); setDobDay(e.target.value); }}
                       >
                         <option value="">Day</option>
                         {dobDays.map((day) => (
@@ -1480,7 +1487,7 @@ export default function App() {
                       <select
                         aria-label="Date of Birth Month"
                         value={dobMonth}
-                        onChange={(e) => setDobMonth(e.target.value)}
+                        onChange={(e) => { armApplyBackGuard(); setDobMonth(e.target.value); }}
                       >
                         <option value="">Month</option>
                         {dobMonths.map((month) => (
@@ -1492,7 +1499,7 @@ export default function App() {
                       <select
                         aria-label="Date of Birth Year"
                         value={dobYear}
-                        onChange={(e) => setDobYear(e.target.value)}
+                        onChange={(e) => { armApplyBackGuard(); setDobYear(e.target.value); }}
                       >
                         <option value="">Year</option>
                         {dobYears.map((year) => (
@@ -1507,7 +1514,7 @@ export default function App() {
                     Gender
                     <select
                       value={applicationForm.gender}
-                      onChange={(e) => updateApplicationField('gender', e.target.value)}
+                      onChange={(e) => { armApplyBackGuard(); updateApplicationField('gender', e.target.value); }}
                     >
                       <option value="">Select gender</option>
                       <option value="Female">Female</option>
@@ -1524,7 +1531,7 @@ export default function App() {
                     type="tel"
                     inputMode="tel"
                     value={applicationForm.mobile}
-                    onChange={(e) => updateApplicationField('mobile', e.target.value)}
+                    onChange={(e) => { armApplyBackGuard(); updateApplicationField('mobile', e.target.value); }}
                     placeholder="e.g. 80756 11845"
                     required
                   />
@@ -1535,7 +1542,7 @@ export default function App() {
                     Admission Quota
                     <select
                       value={applicationForm.admissionQuota}
-                      onChange={(e) => updateApplicationField('admissionQuota', e.target.value)}
+                      onChange={(e) => { armApplyBackGuard(); updateApplicationField('admissionQuota', e.target.value); }}
                     >
                       <option value="">Select admission quota</option>
                       <option value="Calicut University CAP (Merit Quota)">Calicut University CAP (Merit Quota)</option>
@@ -1550,7 +1557,7 @@ export default function App() {
                     Community / Reservation Category (for CAP &amp; e-Grantz)
                     <select
                       value={applicationForm.category}
-                      onChange={(e) => updateApplicationField('category', e.target.value)}
+                      onChange={(e) => { armApplyBackGuard(); updateApplicationField('category', e.target.value); }}
                     >
                       <option value="">Select community / reservation category</option>
                       <option value="General / Open Merit">General / Open Merit</option>
@@ -1573,7 +1580,7 @@ export default function App() {
                   <input
                     type="email"
                     value={applicationForm.email}
-                    onChange={(e) => updateApplicationField('email', e.target.value)}
+                    onChange={(e) => { armApplyBackGuard(); updateApplicationField('email', e.target.value); }}
                     placeholder="student@example.com"
                   />
                 </label>
@@ -1582,7 +1589,7 @@ export default function App() {
                   Programme Applying For *
                   <select
                     value={applicationForm.programmeId}
-                    onChange={(e) => updateApplicationField('programmeId', e.target.value)}
+                    onChange={(e) => { armApplyBackGuard(); updateApplicationField('programmeId', e.target.value); }}
                     required
                   >
                     <option value="">Select a programme</option>
@@ -1608,7 +1615,7 @@ export default function App() {
                     Qualifying Examination
                     <select
                       value={applicationForm.qualifyingExam}
-                      onChange={(e) => updateApplicationField('qualifyingExam', e.target.value)}
+                      onChange={(e) => { armApplyBackGuard(); updateApplicationField('qualifyingExam', e.target.value); }}
                     >
                       <option value="">Select qualification</option>
                       <option value="+2 / Higher Secondary">+2 / Higher Secondary (for UG)</option>
@@ -1619,7 +1626,7 @@ export default function App() {
                     Stream / Board
                     <select
                       value={applicationForm.board}
-                      onChange={(e) => updateApplicationField('board', e.target.value)}
+                      onChange={(e) => { armApplyBackGuard(); updateApplicationField('board', e.target.value); }}
                     >
                       <option value="">Select board</option>
                       <option value="HSE Kerala">HSE Kerala</option>
@@ -1640,7 +1647,7 @@ export default function App() {
                       max="100"
                       step="0.01"
                       value={applicationForm.percentage}
-                      onChange={(e) => updateApplicationField('percentage', e.target.value)}
+                      onChange={(e) => { armApplyBackGuard(); updateApplicationField('percentage', e.target.value); }}
                       placeholder="e.g. 82.5"
                     />
                   </label>
@@ -1649,7 +1656,7 @@ export default function App() {
                     <input
                       type="text"
                       value={applicationForm.capId}
-                      onChange={(e) => updateApplicationField('capId', e.target.value)}
+                      onChange={(e) => { armApplyBackGuard(); updateApplicationField('capId', e.target.value); }}
                       placeholder="e.g. UG2026HMC123456"
                     />
                     <small style={{ fontWeight: 400, color: 'var(--muted)' }}>
@@ -1663,10 +1670,25 @@ export default function App() {
                   <input
                     type="text"
                     value={applicationForm.address}
-                    onChange={(e) => updateApplicationField('address', e.target.value)}
+                    onChange={(e) => { armApplyBackGuard(); updateApplicationField('address', e.target.value); }}
                     placeholder="e.g., Manjeri, Malappuram"
                   />
                 </label>
+
+                <div
+                  style={{
+                    marginBottom: '16px',
+                    padding: '12px 14px',
+                    background: '#fffbeb',
+                    border: '1px solid #fcd34d',
+                    borderRadius: '10px',
+                    color: '#92400e',
+                    fontSize: '14px',
+                    fontWeight: 600
+                  }}
+                >
+                  Note: Your application is not sent until you click Submit &amp; Send via WhatsApp.
+                </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                   <button type="submit" className="btn p">
