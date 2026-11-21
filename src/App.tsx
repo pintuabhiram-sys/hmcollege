@@ -27,7 +27,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
   },
   {
     id: 2,
-    src: '/images/gallery-ranks.svg',
+    src: '/images/University Rank Holders.png',
     title: 'University of Calicut Rank Holders 2024-25',
     subtitle: 'Liya Fathima (1st Rank, BSc IT) • Haneen (2nd Rank, BSc Zoology) • Mahir (7th Rank, BSc IT)',
     alt: 'Illustrated honours graphic celebrating H.M. College University of Calicut Rank Holders 2024-25, featuring three top-ranking graduates framed beneath a graduation cap emblem and gold stars.'
@@ -490,7 +490,7 @@ export default function App() {
                   </div>
                   <div className="ph b" onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[1])} style={{ cursor: 'pointer' }} title="Click to enlarge">
                     <img
-                      src="/images/gallery-ranks.svg"
+                      src="/images/University Rank Holders.png"
                       alt="University of Calicut Rank Holders"
                       loading="eager"
                     />
