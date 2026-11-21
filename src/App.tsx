@@ -2052,6 +2052,9 @@ export default function App() {
               </div>
 
               <h1 className="course-detail-title">{selectedCourseInfo.name}</h1>
+              {selectedCourseInfo.summary && (
+                <p className="course-detail-summary">{selectedCourseInfo.summary}</p>
+              )}
             </div>
 
             <div className="course-detail-media">

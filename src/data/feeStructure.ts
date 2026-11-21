@@ -437,6 +437,7 @@ export interface CourseSummary {
   feePerSem: number;
   eligibility: string;
   highlights: string;
+  summary?: string;
   image: string;
 }
 
@@ -455,6 +456,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 24000,
     eligibility: 'Pass in Higher Secondary (+2) with Mathematics / Computer Science / Informatics Practices or recognized equivalent under Calicut University UGCAP.',
     highlights: 'Machine Learning, Robotics, Deep Learning, NLP, Generative AI & Blockchain Technology under CUFGP 2024 Regulations.',
+    summary: 'Explore the future of technology with the B.Sc. Artificial Intelligence (AI) Honours programme. This four-year degree introduces you to machine learning, robotics, deep learning, natural language processing, and generative AI through a curriculum designed to connect essential concepts with practical applications. Build the knowledge and skills to understand intelligent technologies and prepare for opportunities in a rapidly evolving digital world.',
     image: '/images/courses/bsc-ai.svg'
   },
   {
