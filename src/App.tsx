@@ -4,10 +4,8 @@ import {
   CheckCircle2,
   Printer,
   UserRound,
-  CalendarDays,
   Award,
   Bell,
-  Download,
   ArrowRight,
   ChevronDown,
   ChevronUp
@@ -60,6 +58,8 @@ type AdmissionApplication = {
   fullName: string;
   dateOfBirth: string;
   gender: string;
+  admissionQuota: string;
+  category: string;
   mobile: string;
   email: string;
   programmeId: string;
@@ -76,8 +76,8 @@ type SubmittedAdmissionApplication = AdmissionApplication & {
 };
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'exams' | 'portal' | 'apply'>('home');
-  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'exams' | 'portal' | 'contact'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'portal' | 'apply'>('home');
+  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'apply' | 'contact'>('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
   const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
@@ -98,6 +98,8 @@ export default function App() {
     fullName: '',
     dateOfBirth: '',
     gender: '',
+    admissionQuota: '',
+    category: '',
     mobile: '',
     email: '',
     programmeId: '',
@@ -115,9 +117,6 @@ export default function App() {
   const [showPortalPassword, setShowPortalPassword] = useState(false);
   const [isLoggedInStudent, setIsLoggedInStudent] = useState(false);
 
-  // Exams page state
-  const [examCourseFilter, setExamCourseFilter] = useState('');
-
   // Contact Form state
   const [nameVal, setNameVal] = useState('');
   const [phoneVal, setPhoneVal] = useState('');
@@ -129,23 +128,21 @@ export default function App() {
     const syncNavigationFromUrl = () => {
       const path = window.location.pathname.replace(/\/+$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
-      const routePages: Record<string, 'fees' | 'exams' | 'portal' | 'apply' | undefined> = {
+      const routePages: Record<string, 'fees' | 'portal' | 'apply' | undefined> = {
         '/fees': 'fees',
-        '/exams': 'exams',
         '/student-portal': 'portal',
         '/portal': 'portal',
         '/apply': 'apply',
         '#fees': 'fees',
-        '#exams': 'exams',
         '#student-portal': 'portal',
         '#portal': 'portal',
         '#apply': 'apply'
       };
-      const page: 'home' | 'fees' | 'exams' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
+      const page: 'home' | 'fees' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
       setCurrentPage(page);
 
       if (page !== 'home') {
-        setActiveNavItem(page === 'fees' || page === 'exams' || page === 'portal' ? page : 'home');
+        setActiveNavItem(page === 'fees' || page === 'portal' || page === 'apply' ? page : 'home');
       } else {
         const sectionItems: Record<string, 'home' | 'courses' | 'contact'> = {
           '#courses': 'courses',
@@ -194,10 +191,9 @@ export default function App() {
     return () => observer.disconnect();
   }, [currentPage]);
 
-  const navigateTo = (page: 'home' | 'fees' | 'exams' | 'portal' | 'apply', anchor?: string) => {
-    const routeHashes: Record<'fees' | 'exams' | 'portal' | 'apply', string> = {
+  const navigateTo = (page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => {
+    const routeHashes: Record<'fees' | 'portal' | 'apply', string> = {
       fees: '#fees',
-      exams: '#exams',
       portal: '#student-portal',
       apply: '#apply'
     };
@@ -208,7 +204,7 @@ export default function App() {
     if (currentUrl !== destination) window.history.pushState({}, '', destination);
 
     setCurrentPage(page);
-    setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page === 'fees' || page === 'exams' || page === 'portal' ? page : 'home');
+    setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page === 'fees' || page === 'portal' || page === 'apply' ? page : 'home');
     setMenuOpen(false);
     window.requestAnimationFrame(() => {
       if (page === 'home') {
@@ -278,6 +274,8 @@ export default function App() {
         `Date of Birth: ${submittedApplication.dateOfBirth || '-'}`,
         `Gender: ${submittedApplication.gender || '-'}`,
         `Mobile / WhatsApp: ${submittedApplication.mobile}`,
+        `Admission Quota: ${submittedApplication.admissionQuota || '-'}`,
+        `Community / Reservation Category: ${submittedApplication.category || '-'}`,
         `Email: ${submittedApplication.email || '-'}`,
         `Programme: ${submittedApplication.programmeName}`,
         `Qualifying Examination: ${submittedApplication.qualifyingExam || '-'}`,
@@ -449,19 +447,6 @@ export default function App() {
               </li>
               <li>
                 <a
-                  href="/#exams"
-                  className={`nav-link ${activeNavItem === 'exams' ? 'active' : ''}`}
-                  aria-current={activeNavItem === 'exams' ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateTo('exams');
-                  }}
-                >
-                  Exams
-                </a>
-              </li>
-              <li>
-                <a
                   href="/#student-portal"
                   className={`nav-link ${activeNavItem === 'portal' ? 'active' : ''}`}
                   aria-current={activeNavItem === 'portal' ? 'page' : undefined}
@@ -612,18 +597,12 @@ export default function App() {
                 <button type="button" onClick={() => navigateTo('portal')}>
                   <UserRound className="quick-icon" aria-hidden="true" /><span className="quick-copy">Student login<span>Marks, attendance</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => navigateTo('exams')}>
-                  <CalendarDays className="quick-icon" aria-hidden="true" /><span className="quick-copy">Exam dates<span>By semester</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
                 <a href="https://results.uoc.ac.in/" target="_blank" rel="noopener noreferrer">
                   <Award className="quick-icon" aria-hidden="true" /><span className="quick-copy">Results<span>University of Calicut</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </a>
                 <a href="#notices" onClick={(e) => { e.preventDefault(); navigateTo('home', 'notices'); }}>
                   <Bell className="quick-icon" aria-hidden="true" /><span className="quick-copy">Notices<span>Latest updates</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </a>
-                <button type="button" onClick={() => navigateTo('exams')}>
-                  <Download className="quick-icon" aria-hidden="true" /><span className="quick-copy">Downloads<span>Forms, syllabus</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
               </div>
             </div>
           </div>
@@ -1123,6 +1102,44 @@ export default function App() {
                   />
                 </label>
 
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                  <label>
+                    Admission Quota
+                    <select
+                      value={applicationForm.admissionQuota}
+                      onChange={(e) => updateApplicationField('admissionQuota', e.target.value)}
+                    >
+                      <option value="">Select admission quota</option>
+                      <option value="Calicut University CAP (Merit Quota)">Calicut University CAP (Merit Quota)</option>
+                      <option value="Management Quota (Direct College Admission)">Management Quota (Direct College Admission)</option>
+                      <option value="Community / Minority Quota">Community / Minority Quota</option>
+                      <option value="Sports / Cultural Quota">Sports / Cultural Quota</option>
+                      <option value="Differently Abled (PwD) Quota">Differently Abled (PwD) Quota</option>
+                      <option value="Not Sure / Need Office Guidance">Not Sure / Need Office Guidance</option>
+                    </select>
+                  </label>
+                  <label>
+                    Community / Reservation Category (for CAP &amp; e-Grantz)
+                    <select
+                      value={applicationForm.category}
+                      onChange={(e) => updateApplicationField('category', e.target.value)}
+                    >
+                      <option value="">Select community / reservation category</option>
+                      <option value="General / Open Merit">General / Open Merit</option>
+                      <option value="EWS (Economically Weaker Sections)">EWS (Economically Weaker Sections)</option>
+                      <option value="OBC — Ezhava / Thiyya / Billava (EZ)">OBC — Ezhava / Thiyya / Billava (EZ)</option>
+                      <option value="OBC — Muslim / Mappila (MU)">OBC — Muslim / Mappila (MU)</option>
+                      <option value="OBC — Latin Catholic / Anglo-Indian (LC)">OBC — Latin Catholic / Anglo-Indian (LC)</option>
+                      <option value={'OBC — Viswakarma & Related (VK)'}>{'OBC — Viswakarma & Related (VK)'}</option>
+                      <option value={'OBC — Dheevara & Related (DV)'}>{'OBC — Dheevara & Related (DV)'}</option>
+                      <option value="OBC — Other Backward Classes (OBH / OBX)">OBC — Other Backward Classes (OBH / OBX)</option>
+                      <option value="OEC (Other Eligible Communities)">OEC (Other Eligible Communities)</option>
+                      <option value="SC (Scheduled Caste)">SC (Scheduled Caste)</option>
+                      <option value="ST (Scheduled Tribe)">ST (Scheduled Tribe)</option>
+                    </select>
+                  </label>
+                </div>
+
                 <label>
                   Email Address
                   <input
@@ -1269,6 +1286,14 @@ export default function App() {
                       <td style={{ textAlign: 'left' }}>{submittedApplication.mobile}</td>
                     </tr>
                     <tr>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Admission Quota</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.admissionQuota || '-'}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Community / Reservation Category</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.category || '-'}</td>
+                    </tr>
+                    <tr>
                       <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Email Address</td>
                       <td style={{ textAlign: 'left' }}>{submittedApplication.email || '-'}</td>
                     </tr>
@@ -1311,111 +1336,6 @@ export default function App() {
               </p>
             </div>
           )}
-        </main>
-      )}
-
-      {/* =====================================================================
-          PAGE VIEW: EXAMS
-          ===================================================================== */}
-      {currentPage === 'exams' && (
-        <main className="wrap">
-          <div className="ph1">
-            <h1>Exams</h1>
-            <p>Timetables, deadlines and downloads in one place.</p>
-          </div>
-
-          <div className="panel">
-            <label className="f" style={{ maxWidth: '420px' }}>
-              Programme
-              <select
-                id="c"
-                value={examCourseFilter}
-                onChange={(e) => setExamCourseFilter(e.target.value)}
-              >
-                <option value="">All programmes</option>
-                {DETAILED_COURSES.map((course) => (
-                  <option key={course.id} value={course.id}>
-                    {course.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <div className="panel">
-            <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Exam timetable</h3>
-            <div className="tw">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Programme</th>
-                    <th>Semester</th>
-                    <th>Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DETAILED_COURSES.filter((c) => !examCourseFilter || c.id === examCourseFilter).map((course) =>
-                    course.semesters.map((sem) => (
-                      <tr key={`${course.id}-${sem.semester}`}>
-                        <td>{course.name}</td>
-                        <td>Semester {sem.semester}</td>
-                        <td style={{ fontWeight: 600, color: 'var(--coral)' }}>
-                          {sem.semester % 2 === 1 ? 'Nov 24, 2026' : 'Apr 18, 2027'}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="panel" id="results">
-            <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Important dates</h3>
-            <div className="tw">
-              <table style={{ minWidth: 0 }}>
-                <tbody>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)', width: '280px' }}>Exam registration last date</td>
-                    <td style={{ fontWeight: 700 }}>October 30, 2026</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Hall ticket download</td>
-                    <td style={{ fontWeight: 700 }}>November 15, 2026</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Results announced</td>
-                    <td style={{ fontWeight: 700 }}>January 12, 2027</td>
-                  </tr>
-                  <tr>
-                    <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Revaluation last date</td>
-                    <td style={{ fontWeight: 700 }}>January 28, 2027</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="panel" id="downloads">
-            <h3 style={{ marginBottom: '10px', fontSize: '20px' }}>Downloads</h3>
-            <p style={{ margin: 0, color: '#374151', fontSize: '15px' }}>
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading latest University of Calicut syllabus...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Syllabus
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading 2026-27 Academic calendar...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Academic calendar
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading previous semester question papers...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Previous question papers
-              </a>{' '}
-              •{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading exam application forms...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                Forms
-              </a>
-            </p>
-          </div>
         </main>
       )}
 
