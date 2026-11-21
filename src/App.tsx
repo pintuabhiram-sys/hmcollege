@@ -489,7 +489,7 @@ export default function App() {
                   </div>
                   <div className="ph b" onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[1])} style={{ cursor: 'pointer' }} title="Click to enlarge">
                     <img
-                      src="/images/gallery-ranks.svg"
+                      src="/images/University Rank Holders.png"
                       alt="University of Calicut Rank Holders"
                       loading="eager"
                     />
