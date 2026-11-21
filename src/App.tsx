@@ -1265,33 +1265,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* CUFGP Architecture & AI Banner */}
-              <div className="flagship-card">
-                <div style={{ maxWidth: '68ch' }}>
-                  <div className="flagship-kicker" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#059669', display: 'inline-block' }}></span>
-                    Latest Programme
-                  </div>
-                  <h3 className="flagship-title" style={{ fontSize: '20px', fontWeight: 800, margin: '2px 0 6px' }}>
-                    B.Sc. Artificial Intelligence (AI) Honours — 4-Year CUFGP
-                  </h3>
-                  <p className="flagship-copy" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.5 }}>
-                    Comprehensive curriculum covering <strong>Machine Learning, Robotics, Deep Learning, Natural Language Processing, Generative AI &amp; Blockchain Technology</strong> with dedicated computing laboratories.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const aiCourse = COURSES_SUMMARY.find(c => c.id === 'bsc-ai');
-                    if (aiCourse) openCoursePage(aiCourse);
-                  }}
-                  className="btn p flagship-button"
-                  style={{ background: '#047857', fontSize: '13px', padding: '9px 18px', flexShrink: 0 }}
-                >
-                  Inspect B.Sc AI Curriculum
-                </button>
-              </div>
-
               {/* Filter Tabs Bar */}
               <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '18px' }}>
                 <button
