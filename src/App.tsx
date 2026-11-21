@@ -239,6 +239,8 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
   const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact' | 'apply'>('home');
   const hasUnsentApplicationRef = useRef(false);
+  const currentPageRef = useRef<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
+  const navigateToRef = useRef<(page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => void>(() => {});
   const backGuardArmedRef = useRef(false);
   const [showLeaveApplyModal, setShowLeaveApplyModal] = useState(false);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
@@ -303,7 +305,7 @@ export default function App() {
   const armApplyBackGuard = () => {
     if (backGuardArmedRef.current) return;
     backGuardArmedRef.current = true;
-    window.history.pushState({ applyGuard: true }, '', '/#apply');
+    window.history.pushState({ applyTrap: true }, '', '/#apply');
   };
 
   // Student portal state
@@ -320,6 +322,25 @@ export default function App() {
 
   // Keep routed views and home section navigation in sync with the browser URL.
   const syncNavigationFromUrl = useCallback(() => {
+    if (
+      currentPageRef.current === 'apply' &&
+      hasUnsentApplicationRef.current &&
+      window.location.hash.toLowerCase() !== '#apply'
+    ) {
+      window.history.pushState({ applyTrap: true }, '', '/#apply');
+      currentPageRef.current = 'apply';
+      setCurrentPage('apply');
+      setActiveNavItem('apply');
+      setPendingNavAction(() => () => {
+        hasUnsentApplicationRef.current = false;
+        backGuardArmedRef.current = false;
+        setShowLeaveApplyModal(false);
+        navigateToRef.current('home');
+      });
+      setShowLeaveApplyModal(true);
+      return;
+    }
+
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
     const hash = window.location.hash.toLowerCase();
 
@@ -328,6 +349,7 @@ export default function App() {
       const matched = COURSES_SUMMARY.find((c) => c.id.toLowerCase() === courseId);
       if (matched) {
         setSelectedCourseInfo(matched);
+        currentPageRef.current = 'course';
         setCurrentPage('course');
         setActiveNavItem('courses');
         window.requestAnimationFrame(() => {
@@ -347,6 +369,7 @@ export default function App() {
       '#apply': 'apply'
     };
     const page: 'home' | 'fees' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
+    currentPageRef.current = page;
     setCurrentPage(page);
 
     if (page !== 'home') {
@@ -369,28 +392,12 @@ export default function App() {
 
   useEffect(() => {
     syncNavigationFromUrl();
+    window.addEventListener('popstate', syncNavigationFromUrl);
     window.addEventListener('hashchange', syncNavigationFromUrl);
-    return () => window.removeEventListener('hashchange', syncNavigationFromUrl);
-  }, [syncNavigationFromUrl]);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      if (hasUnsentApplicationRef.current) {
-        window.history.pushState({ applyGuard: true }, '', '/#apply');
-        setCurrentPage('apply');
-        setActiveNavItem('apply');
-        setPendingNavAction(() => () => {
-          backGuardArmedRef.current = false;
-          setShowLeaveApplyModal(false);
-          window.history.go(-2);
-        });
-        setShowLeaveApplyModal(true);
-        return;
-      }
-      syncNavigationFromUrl();
+    return () => {
+      window.removeEventListener('popstate', syncNavigationFromUrl);
+      window.removeEventListener('hashchange', syncNavigationFromUrl);
     };
-    window.addEventListener('popstate', handlePopState, true);
-    return () => window.removeEventListener('popstate', handlePopState, true);
   }, [syncNavigationFromUrl]);
 
   // Observe the hero and the two primary destinations on the home page.
@@ -450,6 +457,10 @@ export default function App() {
   }, [hasUnsentApplication]);
 
   useEffect(() => {
+    currentPageRef.current = currentPage;
+  }, [currentPage]);
+
+  useEffect(() => {
     if (whatsappSent) backGuardArmedRef.current = false;
   }, [whatsappSent]);
 
@@ -464,8 +475,14 @@ export default function App() {
         ? `/${anchor ? `#${anchor.replace(/^#/, '')}` : '#home'}`
         : `/${routeHashes[page]}`;
       const currentUrl = `${window.location.pathname}${window.location.hash}`;
-      if (currentUrl !== destination) window.history.pushState({}, '', destination);
+      if (page === 'apply') {
+        armApplyBackGuard();
+      } else {
+        backGuardArmedRef.current = false;
+        if (currentUrl !== destination) window.history.pushState({}, '', destination);
+      }
 
+      currentPageRef.current = page;
       setCurrentPage(page);
       setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page);
       setMenuOpen(false);
@@ -490,6 +507,7 @@ export default function App() {
 
     performNavigation();
   };
+  navigateToRef.current = navigateTo;
 
   const openCoursePage = (course: CourseSummary) => {
     const destination = `/#course-${course.id}`;
@@ -497,6 +515,7 @@ export default function App() {
     if (currentUrl !== destination) window.history.pushState({}, '', destination);
 
     setSelectedCourseInfo(course);
+    currentPageRef.current = 'course';
     setCurrentPage('course');
     setActiveNavItem('courses');
     setMenuOpen(false);
@@ -2189,7 +2208,7 @@ export default function App() {
           style={{
             position: 'fixed',
             inset: 0,
-            zIndex: 70,
+            zIndex: 9999,
             background: 'rgba(10, 20, 16, 0.72)',
             backdropFilter: 'blur(6px)',
             display: 'flex',
