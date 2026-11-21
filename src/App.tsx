@@ -75,6 +75,163 @@ type SubmittedAdmissionApplication = AdmissionApplication & {
   programmeName: string;
 };
 
+type StoredApplicationSummary = SubmittedAdmissionApplication & {
+  whatsappSent: boolean;
+};
+
+type AdmissionDraft = {
+  fullName: string;
+  dobDay: string;
+  dobMonth: string;
+  dobYear: string;
+  dateOfBirth: string;
+  gender: string;
+  mobile: string;
+  admissionQuota: string;
+  category: string;
+  email: string;
+  programme: string;
+  qualification: string;
+  board: string;
+  marks: string;
+  capId: string;
+  address: string;
+  applicationSummary: StoredApplicationSummary | null;
+  whatsappSent: boolean;
+  dismissedReminderKey: string;
+};
+
+const ADMISSION_DRAFT_KEY = 'hmc_admission_draft_2026';
+
+const EMPTY_ADMISSION_FORM: AdmissionApplication = {
+  fullName: '',
+  dateOfBirth: '',
+  gender: '',
+  admissionQuota: '',
+  category: '',
+  mobile: '',
+  email: '',
+  programmeId: '',
+  qualifyingExam: '',
+  board: '',
+  percentage: '',
+  capId: '',
+  address: ''
+};
+
+const readString = (value: unknown): string => (typeof value === 'string' ? value : '');
+
+const readAdmissionDraft = (): AdmissionDraft | null => {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(ADMISSION_DRAFT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const rawSummary = parsed.applicationSummary;
+    const summaryRecord = rawSummary && typeof rawSummary === 'object' && !Array.isArray(rawSummary)
+      ? (rawSummary as Record<string, unknown>)
+      : null;
+    const summary: StoredApplicationSummary | null = summaryRecord && readString(summaryRecord.reference)
+      ? {
+          fullName: readString(summaryRecord.fullName),
+          dateOfBirth: readString(summaryRecord.dateOfBirth),
+          gender: readString(summaryRecord.gender),
+          admissionQuota: readString(summaryRecord.admissionQuota),
+          category: readString(summaryRecord.category),
+          mobile: readString(summaryRecord.mobile),
+          email: readString(summaryRecord.email),
+          programmeId: readString(summaryRecord.programmeId) || readString(summaryRecord.programme),
+          qualifyingExam: readString(summaryRecord.qualifyingExam) || readString(summaryRecord.qualification),
+          board: readString(summaryRecord.board),
+          percentage: readString(summaryRecord.percentage) || readString(summaryRecord.marks),
+          capId: readString(summaryRecord.capId),
+          address: readString(summaryRecord.address),
+          programmeName: readString(summaryRecord.programmeName),
+          reference: readString(summaryRecord.reference),
+          whatsappSent: summaryRecord.whatsappSent === true
+        }
+      : null;
+
+    return {
+      fullName: readString(parsed.fullName),
+      dobDay: readString(parsed.dobDay),
+      dobMonth: readString(parsed.dobMonth),
+      dobYear: readString(parsed.dobYear),
+      dateOfBirth: readString(parsed.dateOfBirth) ||
+        (readString(parsed.dobDay) && readString(parsed.dobMonth) && readString(parsed.dobYear)
+          ? `${readString(parsed.dobDay)}/${readString(parsed.dobMonth)}/${readString(parsed.dobYear)}`
+          : summary?.dateOfBirth || ''),
+      gender: readString(parsed.gender),
+      mobile: readString(parsed.mobile),
+      admissionQuota: readString(parsed.admissionQuota),
+      category: readString(parsed.category),
+      email: readString(parsed.email),
+      programme: readString(parsed.programme) || readString(parsed.programmeId),
+      qualification: readString(parsed.qualification) || readString(parsed.qualifyingExam),
+      board: readString(parsed.board),
+      marks: readString(parsed.marks) || readString(parsed.percentage),
+      capId: readString(parsed.capId),
+      address: readString(parsed.address),
+      applicationSummary: summary,
+      whatsappSent: parsed.whatsappSent === true || summary?.whatsappSent === true,
+      dismissedReminderKey: readString(parsed.dismissedReminderKey)
+    };
+  } catch {
+    return null;
+  }
+};
+
+const buildAdmissionDraft = (
+  applicationForm: AdmissionApplication,
+  dobDay: string,
+  dobMonth: string,
+  dobYear: string,
+  applicationSummary: StoredApplicationSummary | null,
+  whatsappSent: boolean,
+  dismissedReminderKey: string
+): AdmissionDraft => ({
+  fullName: applicationForm.fullName,
+  dobDay,
+  dobMonth,
+  dobYear,
+  dateOfBirth: applicationForm.dateOfBirth,
+  gender: applicationForm.gender,
+  mobile: applicationForm.mobile,
+  admissionQuota: applicationForm.admissionQuota,
+  category: applicationForm.category,
+  email: applicationForm.email,
+  programme: applicationForm.programmeId,
+  qualification: applicationForm.qualifyingExam,
+  board: applicationForm.board,
+  marks: applicationForm.percentage,
+  capId: applicationForm.capId,
+  address: applicationForm.address,
+  applicationSummary,
+  whatsappSent,
+  dismissedReminderKey
+});
+
+const isAdmissionDraftEmpty = (draft: AdmissionDraft): boolean =>
+  !draft.fullName &&
+  !draft.dobDay &&
+  !draft.dobMonth &&
+  !draft.dobYear &&
+  !draft.dateOfBirth &&
+  !draft.gender &&
+  !draft.mobile &&
+  !draft.admissionQuota &&
+  !draft.category &&
+  !draft.email &&
+  !draft.programme &&
+  !draft.qualification &&
+  !draft.board &&
+  !draft.marks &&
+  !draft.capId &&
+  !draft.address &&
+  !draft.applicationSummary &&
+  !draft.whatsappSent &&
+  !draft.dismissedReminderKey;
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'portal' | 'apply'>('home');
   const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'apply' | 'contact'>('home');
@@ -94,25 +251,31 @@ export default function App() {
   const [feesSelectedCourseId, setFeesSelectedCourseId] = useState<string>(DETAILED_COURSES[0].id);
 
   // Student admission application state
-  const [applicationForm, setApplicationForm] = useState<AdmissionApplication>({
-    fullName: '',
-    dateOfBirth: '',
-    gender: '',
-    admissionQuota: '',
-    category: '',
-    mobile: '',
-    email: '',
-    programmeId: '',
-    qualifyingExam: '',
-    board: '',
-    percentage: '',
-    capId: '',
-    address: ''
-  });
-  const [submittedApplication, setSubmittedApplication] = useState<SubmittedAdmissionApplication | null>(null);
-  const [dobDay, setDobDay] = useState('');
-  const [dobMonth, setDobMonth] = useState('');
-  const [dobYear, setDobYear] = useState('');
+  const [storedDraft] = useState<AdmissionDraft | null>(() => readAdmissionDraft());
+  const [applicationForm, setApplicationForm] = useState<AdmissionApplication>(() => ({
+    ...EMPTY_ADMISSION_FORM,
+    fullName: storedDraft?.fullName || '',
+    dateOfBirth: storedDraft?.dateOfBirth || '',
+    gender: storedDraft?.gender || '',
+    admissionQuota: storedDraft?.admissionQuota || '',
+    category: storedDraft?.category || '',
+    mobile: storedDraft?.mobile || '',
+    email: storedDraft?.email || '',
+    programmeId: storedDraft?.programme || '',
+    qualifyingExam: storedDraft?.qualification || '',
+    board: storedDraft?.board || '',
+    percentage: storedDraft?.marks || '',
+    capId: storedDraft?.capId || '',
+    address: storedDraft?.address || ''
+  }));
+  const [submittedApplication, setSubmittedApplication] = useState<StoredApplicationSummary | null>(
+    storedDraft?.applicationSummary ?? null
+  );
+  const [whatsappSent, setWhatsappSent] = useState(storedDraft?.whatsappSent ?? false);
+  const [dismissedReminderKey, setDismissedReminderKey] = useState(storedDraft?.dismissedReminderKey || '');
+  const [dobDay, setDobDay] = useState(storedDraft?.dobDay || '');
+  const [dobMonth, setDobMonth] = useState(storedDraft?.dobMonth || '');
+  const [dobYear, setDobYear] = useState(storedDraft?.dobYear || '');
   const dobDays = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
   const dobMonths = [
     { value: '01', label: 'January' },
@@ -252,7 +415,6 @@ export default function App() {
   };
 
   const openApplicationForm = (programmeId?: string) => {
-    setSubmittedApplication(null);
     if (programmeId) {
       setApplicationForm((current) => ({ ...current, programmeId }));
     }
@@ -263,12 +425,44 @@ export default function App() {
     setApplicationForm((current) => ({ ...current, [field]: value }));
   };
 
+  const clearApplicationForm = () => {
+    setApplicationForm({ ...EMPTY_ADMISSION_FORM });
+    setDobDay('');
+    setDobMonth('');
+    setDobYear('');
+    setSubmittedApplication(null);
+    setWhatsappSent(false);
+    setDismissedReminderKey('');
+  };
+
   useEffect(() => {
     setApplicationForm((current) => ({
       ...current,
       dateOfBirth: dobDay && dobMonth && dobYear ? `${dobDay}/${dobMonth}/${dobYear}` : ''
     }));
   }, [dobDay, dobMonth, dobYear]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const draft = buildAdmissionDraft(
+      applicationForm,
+      dobDay,
+      dobMonth,
+      dobYear,
+      submittedApplication,
+      whatsappSent,
+      dismissedReminderKey
+    );
+    try {
+      if (isAdmissionDraftEmpty(draft)) {
+        window.localStorage.removeItem(ADMISSION_DRAFT_KEY);
+      } else {
+        window.localStorage.setItem(ADMISSION_DRAFT_KEY, JSON.stringify(draft));
+      }
+    } catch {
+      return;
+    }
+  }, [applicationForm, dobDay, dobMonth, dobYear, submittedApplication, whatsappSent, dismissedReminderKey]);
 
   useEffect(() => {
     if (!activeLightboxSlide) return;
@@ -283,34 +477,62 @@ export default function App() {
 
   const currentDetailedCourse = DETAILED_COURSES.find((c) => c.id === feesSelectedCourseId) || DETAILED_COURSES[0];
 
-  const handleApplicationSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const programme = COURSES_SUMMARY.find((course) => course.id === applicationForm.programmeId);
-    setSubmittedApplication({
-      ...applicationForm,
+  const createApplicationSummary = (form: AdmissionApplication): StoredApplicationSummary => {
+    const programme = COURSES_SUMMARY.find((course) => course.id === form.programmeId);
+    return {
+      ...form,
       programmeName: programme?.name || '',
-      reference: `HMC-APP-2026-${Date.now().toString().slice(-6)}`
-    });
+      reference: `HMC-APP-2026-${Date.now().toString().slice(-6)}`,
+      whatsappSent: true
+    };
   };
 
-  const applicationWhatsAppUrl = submittedApplication
-    ? `https://wa.me/918075611845?text=${encodeURIComponent([
-        `Student Admission Application — ${submittedApplication.reference}`,
-        `Student Name: ${submittedApplication.fullName}`,
-        `Date of Birth: ${submittedApplication.dateOfBirth || '-'}`,
-        `Gender: ${submittedApplication.gender || '-'}`,
-        `Mobile / WhatsApp: ${submittedApplication.mobile}`,
-        `Admission Quota: ${submittedApplication.admissionQuota || '-'}`,
-        `Community / Reservation Category: ${submittedApplication.category || '-'}`,
-        `Email: ${submittedApplication.email || '-'}`,
-        `Programme: ${submittedApplication.programmeName}`,
-        `Qualifying Examination: ${submittedApplication.qualifyingExam || '-'}`,
-        `Stream / Board: ${submittedApplication.board || '-'}`,
-        `Aggregate: ${submittedApplication.percentage ? `${submittedApplication.percentage}%` : '-'}`,
-        `CAP ID: ${submittedApplication.capId || 'Not registered yet'}`,
-        `Address / Place: ${submittedApplication.address || '-'}`
-      ].join('\n'))}`
-    : '';
+  const buildApplicationWhatsAppUrl = (application: SubmittedAdmissionApplication) =>
+    `https://wa.me/918075611845?text=${encodeURIComponent([
+      `Student Admission Application — ${application.reference}`,
+      `Student Name: ${application.fullName}`,
+      `Date of Birth: ${application.dateOfBirth || '-'}`,
+      `Gender: ${application.gender || '-'}`,
+      `Mobile / WhatsApp: ${application.mobile}`,
+      `Admission Quota: ${application.admissionQuota || '-'}`,
+      `Community / Reservation Category: ${application.category || '-'}`,
+      `Email: ${application.email || '-'}`,
+      `Programme: ${application.programmeName}`,
+      `Qualifying Examination: ${application.qualifyingExam || '-'}`,
+      `Stream / Board: ${application.board || '-'}`,
+      `Aggregate: ${application.percentage ? `${application.percentage}%` : '-'}`,
+      `CAP ID: ${application.capId || 'Not registered yet'}`,
+      `Address / Place: ${application.address || '-'}`
+    ].join('\n'))}`;
+
+  const sendApplicationViaWhatsApp = (application: SubmittedAdmissionApplication) => {
+    window.open(buildApplicationWhatsAppUrl(application), '_blank', 'noopener,noreferrer');
+    setWhatsappSent(true);
+    setSubmittedApplication((current) => current
+      ? { ...current, whatsappSent: true }
+      : { ...application, whatsappSent: true });
+  };
+
+  const handleApplicationSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const summary = createApplicationSummary(applicationForm);
+    setSubmittedApplication(summary);
+    sendApplicationViaWhatsApp(summary);
+  };
+
+  const applicationReminderKey = [
+    applicationForm.fullName.trim(),
+    applicationForm.mobile.trim(),
+    submittedApplication?.reference || ''
+  ].join('|');
+  const hasApplicationProgress = Boolean(
+    applicationForm.fullName.trim() || applicationForm.mobile.trim() || submittedApplication
+  );
+  const showUnsentApplicationReminder =
+    currentPage === 'home' &&
+    !whatsappSent &&
+    hasApplicationProgress &&
+    dismissedReminderKey !== applicationReminderKey;
 
   const handlePortalLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -614,6 +836,52 @@ export default function App() {
                   </div>
                 </div>
               </div>
+
+              {showUnsentApplicationReminder && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    flexWrap: 'wrap',
+                    margin: '0 0 18px',
+                    padding: '12px 14px',
+                    border: '1px solid #f3c9a6',
+                    borderRadius: '12px',
+                    background: '#fff8f1',
+                    color: '#7c3f1d',
+                    fontSize: '14px'
+                  }}
+                >
+                  <CheckCircle2 style={{ width: '18px', height: '18px', flexShrink: 0 }} aria-hidden="true" />
+                  <span style={{ flex: '1 1 320px', fontWeight: 600 }}>
+                    You have an unsent 2026 Admission Application — Complete &amp; Send to Office
+                  </span>
+                  <button
+                    type="button"
+                    className="btn p"
+                    style={{ padding: '8px 14px' }}
+                    onClick={() => navigateTo('apply')}
+                  >
+                    Complete &amp; Send
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Dismiss unsent application reminder"
+                    onClick={() => setDismissedReminderKey(applicationReminderKey)}
+                    style={{
+                      display: 'inline-flex',
+                      padding: '4px',
+                      border: 0,
+                      background: 'transparent',
+                      color: 'inherit',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <X style={{ width: '16px', height: '16px' }} aria-hidden="true" />
+                  </button>
+                </div>
+              )}
 
               {/* Quick Links */}
               <div className="quick">
@@ -1299,9 +1567,26 @@ export default function App() {
                   />
                 </label>
 
-                <button type="submit" className="btn p">
-                  Create Application Summary
-                </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                  <button type="submit" className="btn p">
+                    Submit &amp; Send via WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={clearApplicationForm}
+                    style={{
+                      padding: '8px 10px',
+                      border: '1px solid transparent',
+                      background: 'transparent',
+                      color: 'var(--muted)',
+                      cursor: 'pointer',
+                      fontSize: '13px',
+                      textDecoration: 'underline'
+                    }}
+                  >
+                    Clear Form
+                  </button>
+                </div>
               </form>
             </div>
           ) : (
@@ -1389,9 +1674,28 @@ export default function App() {
                   <Printer style={{ width: '16px', height: '16px' }} />
                   Print Application
                 </button>
-                <a className="btn p" href={applicationWhatsAppUrl} target="_blank" rel="noopener noreferrer">
-                  Send Application via WhatsApp
-                </a>
+                <button
+                  type="button"
+                  className="btn p"
+                  onClick={() => submittedApplication && sendApplicationViaWhatsApp(submittedApplication)}
+                >
+                  Send Again via WhatsApp
+                </button>
+                <button
+                  type="button"
+                  onClick={clearApplicationForm}
+                  style={{
+                    padding: '8px 10px',
+                    border: '1px solid transparent',
+                    background: 'transparent',
+                    color: 'var(--muted)',
+                    cursor: 'pointer',
+                    fontSize: '13px',
+                    textDecoration: 'underline'
+                  }}
+                >
+                  Clear Form
+                </button>
               </p>
             </div>
           )}
