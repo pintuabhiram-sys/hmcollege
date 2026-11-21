@@ -25,6 +25,7 @@ html {
   background-color: #ffffff;
   color: #111827;
   box-sizing: border-box;
+  overflow-x: clip;
 }
 
 body {
@@ -33,6 +34,7 @@ body {
   color: #111827;
   font: 400 17px/1.6 Figtree, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {

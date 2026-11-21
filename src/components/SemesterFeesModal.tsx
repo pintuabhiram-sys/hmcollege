@@ -868,7 +868,7 @@ export default function SemesterFeesModal({
                           <button
                             key={m.id}
                             type="button"
-                            onClick={() => setPaymentMethod(m.id as any)}
+                            onClick={() => setPaymentMethod(m.id as 'upi' | 'card' | 'netbanking' | 'bank')}
                             className={`p-3 rounded-xl border text-left flex flex-col justify-between text-xs font-bold transition-all ${
                               paymentMethod === m.id
                                 ? 'border-[#0B6623] bg-[#eef7f0] text-[#0B6623] shadow-sm ring-1 ring-[#0B6623]'

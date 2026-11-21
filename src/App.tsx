@@ -235,6 +235,57 @@ const isAdmissionDraftEmpty = (draft: AdmissionDraft): boolean =>
   !draft.whatsappSent &&
   !draft.dismissedReminderKey;
 
+const getDaysInMonth = (month: string, year: string): number => {
+  const monthNumber = Number(month);
+  const yearNumber = Number(year);
+  if (!Number.isInteger(monthNumber) || monthNumber < 1 || monthNumber > 12) return 31;
+  if (monthNumber === 2) {
+    const isLeapYear =
+      Boolean(yearNumber) &&
+      yearNumber % 4 === 0 &&
+      (yearNumber % 100 !== 0 || yearNumber % 400 === 0);
+    return isLeapYear ? 29 : 28;
+  }
+  if ([4, 6, 9, 11].includes(monthNumber)) return 30;
+  return 31;
+};
+
+const getMobileDigitCount = (value: string): number => {
+  const trimmed = value.replace(/[\s()-]/g, '');
+  const withoutCountryCode = trimmed.startsWith('+91')
+    ? trimmed.slice(3)
+    : /^91\d{10}$/.test(trimmed)
+      ? trimmed.slice(2)
+      : trimmed;
+  return withoutCountryCode.replace(/\D/g, '').length;
+};
+
+type NoticeDetails = {
+  category: string;
+  title: string;
+  summary: string;
+  details: string;
+  footnote: string;
+};
+
+const ADMISSION_NOTICE: NoticeDetails = {
+  category: 'Admissions',
+  title: 'CUFGP 2024 Honours',
+  summary: 'Calicut University 4-Year Honours admissions open in Science, Commerce & AI.',
+  details:
+    'CUFGP Admissions 2026: Calicut University Centralised Allotment Process (UGCAP Code: HMC) for Four-Year Honours & Honours with Research programmes active. Contact office: 0483 2767077.',
+  footnote: 'UGCAP Code: HMC (2026-27)'
+};
+
+const POSTGRADUATE_NOTICE: NoticeDetails = {
+  category: 'Postgraduate',
+  title: "PGCAP 2026 Master's",
+  summary: 'M.Sc Psychology, Geography, Physics, M.Com Finance & MSW Disaster Management open.',
+  details:
+    'PGCAP Admissions 2026: Calicut University Centralised PG Allotment for M.Sc, M.Com, and MSW Disaster Management open.',
+  footnote: 'Office of Admissions'
+};
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
   const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact' | 'apply'>('home');
@@ -244,6 +295,8 @@ export default function App() {
   const backGuardArmedRef = useRef(false);
   const [showLeaveApplyModal, setShowLeaveApplyModal] = useState(false);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
+  const [activeNotice, setActiveNotice] = useState<NoticeDetails | null>(null);
+  const noticeModalRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
   const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
@@ -285,7 +338,12 @@ export default function App() {
   const [dobDay, setDobDay] = useState(storedDraft?.dobDay || '');
   const [dobMonth, setDobMonth] = useState(storedDraft?.dobMonth || '');
   const [dobYear, setDobYear] = useState(storedDraft?.dobYear || '');
-  const dobDays = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
+  const [mobileError, setMobileError] = useState('');
+  const [dobError, setDobError] = useState('');
+  const dobDays = Array.from(
+    { length: getDaysInMonth(dobMonth, dobYear) },
+    (_, i) => String(i + 1).padStart(2, '0')
+  );
   const dobMonths = [
     { value: '01', label: 'January' },
     { value: '02', label: 'February' },
@@ -388,6 +446,16 @@ export default function App() {
         document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
+  }, []);
+
+  useEffect(() => {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const hash = window.location.hash.toLowerCase();
+    const isApplyRoute = path === '/apply' || hash === '#apply';
+    if (!isApplyRoute || window.history.length > 1) return;
+    const originalUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    window.history.replaceState({ hmcBaseHome: true }, '', '/#home');
+    window.history.pushState({ hmcApplyEntry: true }, '', originalUrl);
   }, []);
 
   useEffect(() => {
@@ -561,6 +629,8 @@ export default function App() {
     setSubmittedApplication(null);
     setWhatsappSent(false);
     setDismissedReminderKey('');
+    setMobileError('');
+    setDobError('');
     backGuardArmedRef.current = false;
   };
 
@@ -569,6 +639,12 @@ export default function App() {
       ...current,
       dateOfBirth: dobDay && dobMonth && dobYear ? `${dobDay}/${dobMonth}/${dobYear}` : ''
     }));
+  }, [dobDay, dobMonth, dobYear]);
+
+  useEffect(() => {
+    if (dobDay && Number(dobDay) > getDaysInMonth(dobMonth, dobYear)) {
+      setDobDay('');
+    }
   }, [dobDay, dobMonth, dobYear]);
 
   useEffect(() => {
@@ -614,6 +690,41 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeLightboxSlide]);
 
+  useEffect(() => {
+    if (!activeNotice) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const focusable = () =>
+      Array.from(
+        noticeModalRef.current?.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+    focusable()[0]?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveNotice(null);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, [activeNotice]);
+
   const currentDetailedCourse = DETAILED_COURSES.find((c) => c.id === feesSelectedCourseId) || DETAILED_COURSES[0];
 
   const createApplicationSummary = (form: AdmissionApplication): StoredApplicationSummary => {
@@ -654,6 +765,17 @@ export default function App() {
 
   const handleApplicationSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const nextMobileError =
+      getMobileDigitCount(applicationForm.mobile) < 10
+        ? 'Enter a valid mobile number with at least 10 digits (a +91 prefix is fine).'
+        : '';
+    const nextDobError =
+      dobDay && Number(dobDay) > getDaysInMonth(dobMonth, dobYear)
+        ? 'Select a valid day for the chosen birth month and year.'
+        : '';
+    setMobileError(nextMobileError);
+    setDobError(nextDobError);
+    if (nextMobileError || nextDobError) return;
     const summary = createApplicationSummary(applicationForm);
     setSubmittedApplication(summary);
     sendApplicationViaWhatsApp(summary);
@@ -727,7 +849,7 @@ export default function App() {
             {course.id === 'bsc-ai' && <span className="course-flagship-tag">New / flagship</span>}
           </div>
           <p className="course-description line-clamp-2">{course.highlights}</p>
-          <span className="course-seats">{course.seats} seats</span>
+          <span className="course-seats">{course.seats}</span>
         </button>
       ))}
     </div>
@@ -1067,7 +1189,7 @@ export default function App() {
               </div>
               <div>
                 <blockquote>
-                  “At H.M College, we believe higher education should combine scientific rigor with genuine mentorship. Here in Mariyad, Manjeri, our students work in real laboratories, learn in small classes, and graduate prepared for successful careers.”
+                  At H.M College, we believe higher education should combine scientific rigor with genuine mentorship. Here in Mariyad, Manjeri, our students work in real laboratories, learn in small classes, and graduate prepared for successful careers.
                 </blockquote>
                 <p className="sig">Mrs. SHABANA (M.A.), Principal</p>
               </div>
@@ -1186,8 +1308,9 @@ export default function App() {
                   className="note"
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alert('CUFGP Admissions 2026: Calicut University Centralised Allotment Process (UGCAP Code: HMC) for Four-Year Honours & Honours with Research programmes active. Contact office: 0483 2767077.'); } }}
-                  onClick={() => alert('CUFGP Admissions 2026: Calicut University Centralised Allotment Process (UGCAP Code: HMC) for Four-Year Honours & Honours with Research programmes active. Contact office: 0483 2767077.')}
+                  aria-label="Read CUFGP 2024 Honours admission notice"
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveNotice(ADMISSION_NOTICE); } }}
+                  onClick={() => setActiveNotice(ADMISSION_NOTICE)}
                 >
                   <span className="note-category">Admissions</span>
                   <b>CUFGP 2024 Honours</b>
@@ -1215,8 +1338,9 @@ export default function App() {
                   className="note"
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alert('PGCAP Admissions 2026: Calicut University Centralised PG Allotment for M.Sc, M.Com, and MSW Disaster Management open.'); } }}
-                  onClick={() => alert('PGCAP Admissions 2026: Calicut University Centralised PG Allotment for M.Sc, M.Com, and MSW Disaster Management open.')}
+                  aria-label="Read PGCAP 2026 postgraduate admission notice"
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveNotice(POSTGRADUATE_NOTICE); } }}
+                  onClick={() => setActiveNotice(POSTGRADUATE_NOTICE)}
                 >
                   <span className="note-category">Postgraduate</span>
                   <b>PGCAP 2026 Master&apos;s</b>
@@ -1256,6 +1380,10 @@ export default function App() {
               </div>
               <div
                 className="big"
+                role="button"
+                tabIndex={0}
+                aria-label="Enlarge campus facilities photo"
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[3]); } }}
                 onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[3])}
                 style={{ cursor: 'pointer' }}
                 title="Click to expand campus photos"
@@ -1506,8 +1634,10 @@ export default function App() {
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr 1.2fr', gap: '8px' }}>
                       <select
                         aria-label="Date of Birth Day"
+                        aria-invalid={Boolean(dobError)}
+                        aria-describedby={dobError ? 'dob-error' : undefined}
                         value={dobDay}
-                        onChange={(e) => { armApplyBackGuard(); setDobDay(e.target.value); }}
+                        onChange={(e) => { armApplyBackGuard(); setDobError(''); setDobDay(e.target.value); }}
                       >
                         <option value="">Day</option>
                         {dobDays.map((day) => (
@@ -1518,8 +1648,10 @@ export default function App() {
                       </select>
                       <select
                         aria-label="Date of Birth Month"
+                        aria-invalid={Boolean(dobError)}
+                        aria-describedby={dobError ? 'dob-error' : undefined}
                         value={dobMonth}
-                        onChange={(e) => { armApplyBackGuard(); setDobMonth(e.target.value); }}
+                        onChange={(e) => { armApplyBackGuard(); setDobError(''); setDobMonth(e.target.value); }}
                       >
                         <option value="">Month</option>
                         {dobMonths.map((month) => (
@@ -1530,8 +1662,10 @@ export default function App() {
                       </select>
                       <select
                         aria-label="Date of Birth Year"
+                        aria-invalid={Boolean(dobError)}
+                        aria-describedby={dobError ? 'dob-error' : undefined}
                         value={dobYear}
-                        onChange={(e) => { armApplyBackGuard(); setDobYear(e.target.value); }}
+                        onChange={(e) => { armApplyBackGuard(); setDobError(''); setDobYear(e.target.value); }}
                       >
                         <option value="">Year</option>
                         {dobYears.map((year) => (
@@ -1541,6 +1675,11 @@ export default function App() {
                         ))}
                       </select>
                     </div>
+                    {dobError && (
+                      <span id="dob-error" role="alert" style={{ color: '#b91c1c', fontSize: '13px', fontWeight: 500 }}>
+                        {dobError}
+                      </span>
+                    )}
                   </label>
                   <label>
                     Gender
@@ -1563,10 +1702,17 @@ export default function App() {
                     type="tel"
                     inputMode="tel"
                     value={applicationForm.mobile}
-                    onChange={(e) => { armApplyBackGuard(); updateApplicationField('mobile', e.target.value); }}
+                    onChange={(e) => { armApplyBackGuard(); setMobileError(''); updateApplicationField('mobile', e.target.value); }}
                     placeholder="e.g. 80756 11845"
-                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(mobileError)}
+                    aria-describedby={mobileError ? 'mobile-error' : undefined}
                   />
+                  {mobileError && (
+                    <span id="mobile-error" role="alert" style={{ color: '#b91c1c', fontSize: '13px', fontWeight: 500 }}>
+                      {mobileError}
+                    </span>
+                  )}
                 </label>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
@@ -2281,6 +2427,95 @@ export default function App() {
                 }}
               >
                 Leave Without Submitting
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeNotice && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="notice-modal-title"
+          aria-describedby="notice-modal-details"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 80,
+            background: 'rgba(10, 20, 16, 0.72)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px'
+          }}
+          onClick={() => setActiveNotice(null)}
+        >
+          <div
+            ref={noticeModalRef}
+            style={{
+              width: '100%',
+              maxWidth: '560px',
+              maxHeight: 'min(88vh, 720px)',
+              overflowY: 'auto',
+              background: '#fff',
+              borderRadius: '20px',
+              padding: '24px',
+              boxShadow: '0 24px 48px rgba(0,0,0,0.28)',
+              border: '1px solid #cde5d3'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
+              <span className="note-category" style={{ marginBottom: '10px' }}>
+                {activeNotice.category}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveNotice(null)}
+                aria-label="Close notice"
+                style={{
+                  display: 'grid',
+                  placeItems: 'center',
+                  width: '36px',
+                  height: '36px',
+                  flexShrink: 0,
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '50%',
+                  background: '#f9fafb',
+                  color: '#111827',
+                  cursor: 'pointer'
+                }}
+              >
+                <X style={{ width: '18px', height: '18px' }} aria-hidden="true" />
+              </button>
+            </div>
+            <h2 id="notice-modal-title" style={{ margin: '0 0 10px', fontSize: '24px', color: '#111827' }}>
+              {activeNotice.title}
+            </h2>
+            <p style={{ margin: '0 0 14px', fontSize: '15px', fontWeight: 600, color: 'var(--green)' }}>
+              {activeNotice.summary}
+            </p>
+            <p id="notice-modal-details" style={{ margin: 0, fontSize: '15px', lineHeight: 1.65, color: '#374151' }}>
+              {activeNotice.details}
+            </p>
+            <small style={{ display: 'block', marginTop: '14px', color: 'var(--muted)', fontWeight: 600 }}>
+              {activeNotice.footnote}
+            </small>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: '24px' }}>
+              <button type="button" className="btn s" onClick={() => setActiveNotice(null)}>
+                Close
+              </button>
+              <button
+                type="button"
+                className="btn p"
+                onClick={() => {
+                  setActiveNotice(null);
+                  openApplicationForm();
+                }}
+              >
+                Apply Now — 2026 Admissions
               </button>
             </div>
           </div>
