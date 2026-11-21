@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ImageOff, Maximize2, Pause, Play } from 'lucide-react';
+import { ImageOff, Maximize2 } from 'lucide-react';
 
 export interface CarouselSlide {
   id: number;
@@ -31,7 +31,6 @@ export default function CampusCarousel({
 
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusedWithin, setIsFocusedWithin] = useState(false);
-  const [isUserPaused, setIsUserPaused] = useState(false);
   const [isDocumentHidden, setIsDocumentHidden] = useState(
     typeof document !== 'undefined' ? document.visibilityState === 'hidden' : false
   );
@@ -70,7 +69,6 @@ export default function CampusCarousel({
 
   const isAutoplayPaused =
     slides.length <= 1 ||
-    isUserPaused ||
     isHovered ||
     isFocusedWithin ||
     isLightboxOpen ||
@@ -176,7 +174,7 @@ export default function CampusCarousel({
       id="gallery"
       aria-roledescription="carousel"
       aria-labelledby={headingId}
-      className="py-12 sm:py-16 border-b border-gray-200 bg-[#f6f7f5]"
+      className="py-8 sm:py-10 border-b border-gray-200 bg-[#f6f7f5]"
     >
       <div className="wrap">
         <div
@@ -187,50 +185,17 @@ export default function CampusCarousel({
           onBlur={handleBlur}
           onKeyDown={handleCarouselKeyDown}
         >
-          {/* Section Header & Playback Controls */}
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
-            <div className="min-w-0">
-              <h2
-                id={headingId}
-                className="sh !mb-1 text-[clamp(26px,3.6vw,36px)] text-gray-900"
-              >
-                Campus &amp; Academic Highlights
-              </h2>
-              <p className="m-0 text-[15px] text-gray-600 max-w-[60ch]">
-                Illustrated views of campus, programmes and student life at H.M. College, Manjeri.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3 shrink-0">
-              <span
-                className="text-sm font-semibold text-gray-700 tabular-nums"
-                aria-hidden="true"
-              >
-                {activeIndex + 1} / {slides.length}
-              </span>
-
-              {!prefersReducedMotion && (
-                <button
-                  type="button"
-                  onClick={() => setIsUserPaused((prev) => !prev)}
-                  aria-pressed={isUserPaused}
-                  aria-label={isUserPaused ? 'Resume automatic slideshow' : 'Pause automatic slideshow'}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[38px] px-3.5 py-2 rounded-full border border-gray-300 bg-white text-gray-900 text-xs font-semibold hover:border-gray-900 hover:bg-gray-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  {isUserPaused ? (
-                    <>
-                      <Play className="w-3.5 h-3.5 text-[#12503f]" aria-hidden="true" />
-                      <span>Play</span>
-                    </>
-                  ) : (
-                    <>
-                      <Pause className="w-3.5 h-3.5 text-[#12503f]" aria-hidden="true" />
-                      <span>Pause</span>
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
+          {/* Section Header */}
+          <div className="mb-4">
+            <h2
+              id={headingId}
+              className="sh !mb-1 text-[clamp(26px,3.6vw,36px)] text-gray-900"
+            >
+              Campus &amp; Academic Highlights
+            </h2>
+            <p className="m-0 text-[15px] text-gray-600 max-w-[60ch]">
+              Illustrated views of campus, programmes and student life at H.M. College, Manjeri.
+            </p>
           </div>
 
           {/* Screen-reader live region: polite only on manual navigation or when paused */}
@@ -246,31 +211,10 @@ export default function CampusCarousel({
 
           {/* Main Carousel Viewport */}
           <div
-            className="relative rounded-2xl overflow-hidden bg-slate-900 border border-gray-200 shadow-[0_8px_28px_rgba(17,24,39,0.08)]"
+            className="relative w-full rounded-2xl overflow-hidden bg-slate-900 border border-gray-200 shadow-[0_8px_28px_rgba(17,24,39,0.08)]"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {/* Previous / Next Controls overlaid cleanly on the slide frame */}
-            <button
-              type="button"
-              onClick={() => goToPrev()}
-              aria-label="Previous slide"
-              aria-controls={trackId}
-              className="absolute left-2.5 sm:left-4 top-[34%] sm:top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 text-gray-900 border-2 border-gray-900/90 shadow-md grid place-items-center cursor-pointer hover:bg-[#12503f] hover:text-white hover:border-[#12503f] transition-colors duration-200"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => goToNext()}
-              aria-label="Next slide"
-              aria-controls={trackId}
-              className="absolute right-2.5 sm:right-4 top-[34%] sm:top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 text-gray-900 border-2 border-gray-900/90 shadow-md grid place-items-center cursor-pointer hover:bg-[#12503f] hover:text-white hover:border-[#12503f] transition-colors duration-200"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
-
             {/* Sliding Track */}
             <div
               id={trackId}
@@ -297,7 +241,7 @@ export default function CampusCarousel({
                       aria-label={`Enlarge image: ${slide.title}`}
                       className="group block w-full text-left cursor-zoom-in border-0 p-0 bg-transparent focus-visible:outline-offset-[-4px]"
                     >
-                      <div className="relative w-full aspect-[16/9] max-h-[620px] bg-slate-50 overflow-hidden">
+                      <div className="relative w-full aspect-[16/9] max-h-[680px] bg-[#f8fafc] overflow-hidden">
                         {isBroken ? (
                           <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-gradient-to-br from-[#eef5f0] to-[#dce9e0] text-[#12503f]">
                             <ImageOff className="w-10 h-10 opacity-70" aria-hidden="true" />
@@ -367,46 +311,6 @@ export default function CampusCarousel({
                         : 'w-2.5 bg-gray-300 hover:bg-gray-500'
                     }`}
                   />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Responsive Thumbnail Strip */}
-          <div
-            className="mt-2 grid grid-cols-5 gap-2 sm:gap-3"
-            aria-label="Slide thumbnails"
-          >
-            {slides.map((slide, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => goToSlide(idx)}
-                  aria-label={`Select slide ${idx + 1}: ${slide.title}`}
-                  aria-current={isActive ? 'true' : undefined}
-                  title={slide.title}
-                  className={`relative aspect-video rounded-lg sm:rounded-xl overflow-hidden bg-slate-50 cursor-pointer p-0 transition-all duration-200 motion-reduce:transition-none ${
-                    isActive
-                      ? 'border-2 sm:border-[3px] border-[#e0502d] shadow-[0_4px_12px_rgba(224,80,45,0.22)]'
-                      : 'border border-gray-200 opacity-80 hover:opacity-100 hover:border-gray-400'
-                  }`}
-                >
-                  {failedImages[slide.id] ? (
-                    <div className="w-full h-full flex items-center justify-center bg-emerald-50 text-[#12503f] text-[10px] font-semibold px-1 text-center">
-                      {idx + 1}
-                    </div>
-                  ) : (
-                    <img
-                      src={slide.src}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      onError={() => handleImageError(slide.id)}
-                      className="w-full h-full object-cover block"
-                    />
-                  )}
                 </button>
               );
             })}

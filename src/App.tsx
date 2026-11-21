@@ -301,7 +301,7 @@ export default function App() {
               src="/logo.png"
               alt="H.M College Logo"
               loading="eager"
-              className="h-10 w-auto object-contain mix-blend-multiply"
+              className="h-12 w-auto object-contain mix-blend-multiply"
             />
             <div>
               H.M College<small>of Science and Technology, Manjeri</small>
@@ -437,7 +437,7 @@ export default function App() {
                     Quality Education, Personal Care, <em>Bright Careers.</em>
                   </h1>
                   <p>
-                    Degree (CUFYUGP 2024 Honours) and postgraduate programmes at Mariyad, Manjeri, affiliated to the University of Calicut. Small classes, real labs, and teachers who know your name.
+                    Degree (CUFGP 2024 Honours) and postgraduate programmes at Mariyad, Manjeri, affiliated to the University of Calicut. Small classes, real labs, and teachers who know your name.
                   </p>
                   <div className="cta">
                     <a className="btn p" href="#contact" onClick={(e) => { e.preventDefault(); navigateTo('home', 'contact'); }}>
@@ -487,7 +487,7 @@ export default function App() {
                     <b>Admissions open</b>
                     Calicut CAP Code: <strong>HMC</strong>
                     <span style={{ display: 'block', fontSize: '11px', marginTop: '3px', opacity: 0.85 }}>
-                      CUFYUGP &amp; PG Programmes
+                      CUFGP &amp; PG Programmes
                     </span>
                   </div>
                 </div>
@@ -545,7 +545,7 @@ export default function App() {
           </section>
 
           {/* ---------------------------------------------------------------------
-              COURSES SECTION (CUFYUGP 2024 HONOURS & POSTGRADUATE PROGRAMMES)
+              COURSES SECTION (CUFGP 2024 HONOURS & POSTGRADUATE PROGRAMMES)
               --------------------------------------------------------------------- */}
           <section id="courses" className="band">
             <div className="wrap">
@@ -554,39 +554,25 @@ export default function App() {
                 <div>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
                     <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: '99px', background: '#d1fae5', color: '#065f46', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                      CUFYUGP 2024 Honours Scheme
+                      CUFGP 2024 Honours Scheme
                     </span>
                     <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: '99px', background: '#fef3c7', color: '#92400e', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                       Affiliated to University of Calicut
                     </span>
-                    <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: '99px', background: '#e0e7ff', color: '#3730a3', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                      NEP 2020 Aligned
-                    </span>
                   </div>
                   <h2 className="sh" style={{ margin: '4px 0 8px' }}>Academic Programmes</h2>
-                  <p className="sub" style={{ margin: 0, maxWidth: '64ch' }}>
-                    Choose from our 4-Year Undergraduate Honours Programmes (with 3-Year Exit Option &amp; 4th Year Research) and Postgraduate Master&apos;s Degrees.
-                  </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigateTo('fees')}
-                  className="btn p"
-                  style={{ padding: '10px 22px', fontSize: '14px' }}
-                >
-                  View Complete Fee Structure
-                </button>
               </div>
 
-              {/* CUFYUGP Architecture & Flagship AI Banner */}
+              {/* CUFGP Architecture & AI Banner */}
               <div className="flagship-card">
                 <div style={{ maxWidth: '68ch' }}>
                   <div className="flagship-kicker" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#059669', display: 'inline-block' }}></span>
-                    Latest Flagship Programme
+                    Latest Programme
                   </div>
                   <h3 className="flagship-title" style={{ fontSize: '20px', fontWeight: 800, margin: '2px 0 6px' }}>
-                    B.Sc. Artificial Intelligence (AI) Honours — 4-Year CUFYUGP
+                    B.Sc. Artificial Intelligence (AI) Honours — 4-Year CUFGP
                   </h3>
                   <p className="flagship-copy" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.5 }}>
                     Comprehensive curriculum covering <strong>Machine Learning, Robotics, Deep Learning, Natural Language Processing, Generative AI &amp; Blockchain Technology</strong> with dedicated computing laboratories.
@@ -621,7 +607,7 @@ export default function App() {
                   className={`btn ${homeCourseTab === 'FYUGP_Science' ? 'p' : 's'}`}
                   style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
                 >
-                  CUFYUGP Science Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Science').length})
+                  CUFGP Science Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Science').length})
                 </button>
                 <button
                   type="button"
@@ -629,7 +615,7 @@ export default function App() {
                   className={`btn ${homeCourseTab === 'FYUGP_Commerce' ? 'p' : 's'}`}
                   style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
                 >
-                  CUFYUGP Commerce Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Commerce').length})
+                  CUFGP Commerce Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Commerce').length})
                 </button>
                 <button
                   type="button"
@@ -645,11 +631,11 @@ export default function App() {
               <div className="programme-groups">
                 {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Science') &&
                   renderProgrammeGroup(
-                    homeCourseTab === 'FYUGP_Science' ? 'CUFYUGP Science Honours' : 'Science Honours (4-Year CUFYUGP)',
+                    homeCourseTab === 'FYUGP_Science' ? 'CUFGP Science Honours' : 'Science Honours (4-Year CUFGP)',
                     scienceCourses
                   )}
                 {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Commerce') &&
-                  renderProgrammeGroup('Commerce Honours (4-Year CUFYUGP)', commerceCourses)}
+                  renderProgrammeGroup('Commerce Honours (4-Year CUFGP)', commerceCourses)}
                 {(homeCourseTab === 'all' || homeCourseTab === 'PG') &&
                   renderProgrammeGroup('Postgraduate Master’s Degrees (M.Sc / M.Com / MSW)', postgraduateCourses)}
               </div>
@@ -668,11 +654,11 @@ export default function App() {
                   className="note"
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alert('CUFYUGP Admissions 2026: Calicut University Centralised Allotment Process (UGCAP Code: HMC) for Four-Year Honours & Honours with Research programmes active. Contact office: 0483 2767077.'); } }}
-                  onClick={() => alert('CUFYUGP Admissions 2026: Calicut University Centralised Allotment Process (UGCAP Code: HMC) for Four-Year Honours & Honours with Research programmes active. Contact office: 0483 2767077.')}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alert('CUFGP Admissions 2026: Calicut University Centralised Allotment Process (UGCAP Code: HMC) for Four-Year Honours & Honours with Research programmes active. Contact office: 0483 2767077.'); } }}
+                  onClick={() => alert('CUFGP Admissions 2026: Calicut University Centralised Allotment Process (UGCAP Code: HMC) for Four-Year Honours & Honours with Research programmes active. Contact office: 0483 2767077.')}
                 >
                   <span className="note-category">Admissions</span>
-                  <b>CUFYUGP 2024 Honours</b>
+                  <b>CUFGP 2024 Honours</b>
                   <span>Calicut University 4-Year Honours admissions open in Science, Commerce &amp; AI.</span>
                   <br />
                   <small>UGCAP Code: HMC (2026-27)</small>
@@ -689,7 +675,7 @@ export default function App() {
                 >
                   <span className="note-category">Flagship programme</span>
                   <b>B.Sc. AI Honours Enrolling</b>
-                  <span>Flagship Artificial Intelligence &amp; Machine Learning curriculum under CUFYUGP Scheme.</span>
+                  <span>Flagship Artificial Intelligence &amp; Machine Learning curriculum under CUFGP Scheme.</span>
                   <br />
                   <small>Click to view modules</small>
                 </div>
@@ -1442,7 +1428,7 @@ export default function App() {
               <X style={{ width: '22px', height: '22px' }} />
             </button>
             <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--green2)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-              {selectedCourseInfo.programType === 'FYUGP' ? 'CUFYUGP 2024 Honours (4-Year)' : 'Postgraduate Master\'s Degree'} • University of Calicut
+              {selectedCourseInfo.programType === 'FYUGP' ? 'CUFGP 2024 Honours (4-Year)' : 'Postgraduate Master\'s Degree'} • University of Calicut
             </span>
             <h3 style={{ fontSize: '24px', margin: '4px 0 16px', color: 'var(--ink)' }}>
               {selectedCourseInfo.name}
