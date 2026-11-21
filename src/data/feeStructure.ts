@@ -470,6 +470,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 21500,
     eligibility: 'Pass in +2 with Mathematics or Computer Science as a subject.',
     highlights: 'Full-stack software engineering, Cloud systems, Cybersecurity, and hands-on coding laboratories.',
+    summary: 'Build practical technology skills with the B.Sc. Information Technology Honours programme. Explore full-stack software engineering, cloud systems, and cybersecurity, supported by hands-on coding laboratories. Develop the knowledge to create, secure, and maintain the digital systems used across today’s connected world.',
     image: '/images/courses/bsc-it.svg'
   },
   {
@@ -483,6 +484,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 19000,
     eligibility: 'Pass in +2 Higher Secondary in any stream from recognized board.',
     highlights: 'Cognitive Science, Clinical counseling, Neuropsychology, and advanced psychometric testing lab.',
+    summary: 'Understand human thought and behaviour with the B.Sc. Psychology Honours programme. Explore cognitive science, clinical counselling, and neuropsychology, and gain exposure to psychometric testing in a dedicated laboratory. Build a foundation for further study and work in psychology and related fields.',
     image: '/images/courses/bsc-psy.svg'
   },
   {
@@ -535,6 +537,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 13500,
     eligibility: 'Pass in +2 in Science or Humanities group.',
     highlights: 'Geomorphology, Cartography, Satellite Remote Sensing, GIS mapping, and Field spatial surveys.',
+    summary: 'Explore the landscapes and places that shape our world with the B.Sc. Geography Honours programme. Study geomorphology, cartography, satellite remote sensing, and GIS mapping, and develop practical skills through field surveys. Build a foundation for understanding spatial patterns and using geographic tools to investigate real-world environments.',
     image: '/images/courses/bsc-geo.svg'
   },
   {
@@ -548,6 +551,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 16500,
     eligibility: 'Pass in +2 with Science (Physics, Chemistry, Maths/Biology).',
     highlights: 'Mineralogy, Petrology, Structural geology, Paleontology, and Geoscience field training in Kerala terrain.',
+    summary: 'Discover the materials and processes that shape the Earth with the B.Sc. Geology Honours programme. Explore mineralogy, petrology, structural geology, and paleontology, with field training in Kerala’s varied terrain. Develop scientific and observational skills to investigate Earth’s history and resources.',
     image: '/images/courses/bsc-geology.svg'
   },
   {
@@ -561,6 +565,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15000,
     eligibility: 'Pass in +2 with Biology / Life Sciences group.',
     highlights: 'Cell biology, Animal physiology, Genetics, Ecology, Applied zoology, and Biodiversity field studies.',
+    summary: 'Study animal life and the systems that sustain it with the B.Sc. Zoology Honours programme. Explore cell biology, animal physiology, genetics, ecology, and applied zoology, alongside biodiversity field studies. Build a broad foundation for understanding living organisms and the natural world.',
     image: '/images/courses/bsc-zoology.svg'
   },
   {

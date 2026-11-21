@@ -839,13 +839,11 @@ export default function App() {
           </div>
           <div className="course-card-top">
             <span className="course-card-name">{course.name}</span>
-            <span className="course-fee">₹ {course.feePerSem.toLocaleString()}/sem</span>
           </div>
           <div className="course-card-tags">
             <span className={`dept-tag dept-${course.category.toLowerCase().replace(/\s+/g, '-')}`}>
               {course.category}
             </span>
-            {course.id === 'bsc-ai' && <span className="course-flagship-tag">New / flagship</span>}
           </div>
           <p className="course-description line-clamp-2">{course.highlights}</p>
           <span className="course-seats">{course.seats}</span>
@@ -2224,14 +2222,6 @@ export default function App() {
           </section>
 
           <div className="course-detail-actions">
-            <button
-              type="button"
-              onClick={() => navigateTo('home', 'courses')}
-              className="btn s"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back to Courses</span>
-            </button>
             <button
               type="button"
               onClick={() => openApplicationForm(selectedCourseInfo.id)}
