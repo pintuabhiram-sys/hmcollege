@@ -1209,6 +1209,115 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   scroll-margin-top: 112px;
 }
 
+.courses-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.course-search-wrap {
+  position: relative;
+  width: min(100%, 380px);
+  flex: 0 1 380px;
+}
+
+.course-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.course-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 40px 10px 42px;
+  border-radius: 14px;
+  border: 1.5px solid #d1d5db;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.course-search-input::placeholder {
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.course-search-input::-webkit-search-cancel-button,
+.course-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.course-search-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(18, 80, 63, 0.14);
+}
+
+.course-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.course-search-clear:hover {
+  background: #e5e7eb;
+  color: var(--ink);
+}
+
+.course-search-status {
+  margin: -4px 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.course-search-empty {
+  text-align: center;
+  padding: 32px 20px;
+  margin-bottom: 0;
+}
+
+.course-search-empty p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.course-search-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .course-search-wrap {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
 .programme-groups {
   display: grid;
   gap: 30px;

@@ -579,6 +579,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15000,
     eligibility: 'Pass in +2 with Biology / Botany / Science group.',
     highlights: 'Plant anatomy, Phytochemistry, Plant tissue culture, Horticulture, and Herbal resource exploration.',
+    summary: "Discover the fascinating world of plants with our Botany course! Learn how plants grow, make food, reproduce, and thrive in different environments, from tiny cells to vast forests. Through hands-on lab work, field visits, and plant studies, you'll explore the living green world around us and its role in sustaining life. Whether your goal is research, agriculture, forestry, or environmental conservation, this course opens the door to a rewarding career in nature and science.",
     image: '/images/courses/bsc-botany.svg'
   },
   {
