@@ -3,7 +3,6 @@ import {
   X,
   CheckCircle2,
   Printer,
-  Wallet,
   UserRound,
   Award,
   Bell,
@@ -53,8 +52,27 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
   }
 ];
 
+type AdmissionApplication = {
+  fullName: string;
+  dateOfBirth: string;
+  gender: string;
+  mobile: string;
+  email: string;
+  programmeId: string;
+  qualifyingExam: string;
+  board: string;
+  percentage: string;
+  capId: string;
+  address: string;
+};
+
+type SubmittedAdmissionApplication = AdmissionApplication & {
+  reference: string;
+  programmeName: string;
+};
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'portal' | 'pay'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'portal' | 'apply'>('home');
   const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact'>('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
@@ -70,20 +88,21 @@ export default function App() {
   // Fees page state
   const [feesSelectedCourseId, setFeesSelectedCourseId] = useState<string>(DETAILED_COURSES[0].id);
 
-  // Pay fees online page state
-  const [payStudentId, setPayStudentId] = useState('');
-  const [payCourseId, setPayCourseId] = useState<string>(DETAILED_COURSES[0].id);
-  const [paySemester, setPaySemester] = useState<number>(1);
-  const [payMethod, setPayMethod] = useState<'UPI' | 'Card' | 'Net banking'>('UPI');
-  const [paymentReceipt, setPaymentReceipt] = useState<{
-    receiptNo: string;
-    date: string;
-    studentId: string;
-    courseName: string;
-    semester: number;
-    method: string;
-    amount: string;
-  } | null>(null);
+  // Student admission application state
+  const [applicationForm, setApplicationForm] = useState<AdmissionApplication>({
+    fullName: '',
+    dateOfBirth: '',
+    gender: '',
+    mobile: '',
+    email: '',
+    programmeId: '',
+    qualifyingExam: '',
+    board: '',
+    percentage: '',
+    capId: '',
+    address: ''
+  });
+  const [submittedApplication, setSubmittedApplication] = useState<SubmittedAdmissionApplication | null>(null);
 
   // Student portal state
   const [portalUsername, setPortalUsername] = useState('');
@@ -102,21 +121,21 @@ export default function App() {
     const syncNavigationFromUrl = () => {
       const path = window.location.pathname.replace(/\/+$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
-      const routePages: Record<string, 'fees' | 'portal' | 'pay' | undefined> = {
+      const routePages: Record<string, 'fees' | 'portal' | 'apply' | undefined> = {
         '/fees': 'fees',
         '/student-portal': 'portal',
         '/portal': 'portal',
-        '/pay': 'pay',
+        '/apply': 'apply',
         '#fees': 'fees',
         '#student-portal': 'portal',
         '#portal': 'portal',
-        '#pay': 'pay'
+        '#apply': 'apply'
       };
-      const page: 'home' | 'fees' | 'portal' | 'pay' = routePages[path] || routePages[hash] || 'home';
+      const page: 'home' | 'fees' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
       setCurrentPage(page);
 
       if (page !== 'home') {
-        setActiveNavItem(page === 'pay' ? 'fees' : page);
+        setActiveNavItem(page === 'fees' || page === 'portal' ? page : 'home');
       } else {
         const sectionItems: Record<string, 'home' | 'courses' | 'contact'> = {
           '#courses': 'courses',
@@ -165,11 +184,11 @@ export default function App() {
     return () => observer.disconnect();
   }, [currentPage]);
 
-  const navigateTo = (page: 'home' | 'fees' | 'portal' | 'pay', anchor?: string) => {
-    const routeHashes: Record<'fees' | 'portal' | 'pay', string> = {
+  const navigateTo = (page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => {
+    const routeHashes: Record<'fees' | 'portal' | 'apply', string> = {
       fees: '#fees',
       portal: '#student-portal',
-      pay: '#pay'
+      apply: '#apply'
     };
     const destination = page === 'home'
       ? `/${anchor ? `#${anchor.replace(/^#/, '')}` : '#home'}`
@@ -178,7 +197,7 @@ export default function App() {
     if (currentUrl !== destination) window.history.pushState({}, '', destination);
 
     setCurrentPage(page);
-    setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page === 'pay' ? 'fees' : page);
+    setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page === 'fees' || page === 'portal' ? page : 'home');
     setMenuOpen(false);
     window.requestAnimationFrame(() => {
       if (page === 'home') {
@@ -206,6 +225,18 @@ export default function App() {
     setIsFeesModalOpen(true);
   };
 
+  const openApplicationForm = (programmeId?: string) => {
+    setSubmittedApplication(null);
+    if (programmeId) {
+      setApplicationForm((current) => ({ ...current, programmeId }));
+    }
+    navigateTo('apply');
+  };
+
+  const updateApplicationField = (field: keyof AdmissionApplication, value: string) => {
+    setApplicationForm((current) => ({ ...current, [field]: value }));
+  };
+
   useEffect(() => {
     if (!activeLightboxSlide) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -218,21 +249,33 @@ export default function App() {
   }, [activeLightboxSlide]);
 
   const currentDetailedCourse = DETAILED_COURSES.find((c) => c.id === feesSelectedCourseId) || DETAILED_COURSES[0];
-  const payCurrentCourse = DETAILED_COURSES.find((c) => c.id === payCourseId) || DETAILED_COURSES[0];
-  const paySemesterFee = payCurrentCourse.semesters.find((s) => s.semester === paySemester)?.total || payCurrentCourse.feePerSemester;
 
-  const handlePaySubmit = (e: React.FormEvent) => {
+  const handleApplicationSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setPaymentReceipt({
-      receiptNo: 'DEMO-' + Date.now().toString().slice(-6),
-      date: new Date().toLocaleDateString('en-IN'),
-      studentId: payStudentId || 'HMC-2026-REG',
-      courseName: payCurrentCourse.name,
-      semester: paySemester,
-      method: payMethod,
-      amount: '₹ ' + paySemesterFee.toLocaleString('en-IN')
+    const programme = COURSES_SUMMARY.find((course) => course.id === applicationForm.programmeId);
+    setSubmittedApplication({
+      ...applicationForm,
+      programmeName: programme?.name || '',
+      reference: `HMC-APP-2026-${Date.now().toString().slice(-6)}`
     });
   };
+
+  const applicationWhatsAppUrl = submittedApplication
+    ? `https://wa.me/918075611845?text=${encodeURIComponent([
+        `Student Admission Application — ${submittedApplication.reference}`,
+        `Student Name: ${submittedApplication.fullName}`,
+        `Date of Birth: ${submittedApplication.dateOfBirth || '-'}`,
+        `Gender: ${submittedApplication.gender || '-'}`,
+        `Mobile / WhatsApp: ${submittedApplication.mobile}`,
+        `Email: ${submittedApplication.email || '-'}`,
+        `Programme: ${submittedApplication.programmeName}`,
+        `Qualifying Examination: ${submittedApplication.qualifyingExam || '-'}`,
+        `Stream / Board: ${submittedApplication.board || '-'}`,
+        `Aggregate: ${submittedApplication.percentage ? `${submittedApplication.percentage}%` : '-'}`,
+        `CAP ID: ${submittedApplication.capId || 'Not registered yet'}`,
+        `Address / Place: ${submittedApplication.address || '-'}`
+      ].join('\n'))}`
+    : '';
 
   const handlePortalLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -246,6 +289,9 @@ export default function App() {
     (course) => (course.degree === 'UG' || course.programType === 'FYUGP') && course.category === 'Commerce'
   );
   const postgraduateCourses = COURSES_SUMMARY.filter((course) => course.degree === 'PG');
+  const applicationUndergraduateCourses = COURSES_SUMMARY.filter(
+    (course) => course.degree === 'UG' || course.programType === 'FYUGP'
+  );
 
   const renderProgrammeCards = (courses: CourseSummary[]) => (
     <div className="course-card-grid">
@@ -381,11 +427,11 @@ export default function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <button
               type="button"
-              onClick={() => navigateTo('pay')}
+              onClick={() => openApplicationForm()}
               className="btn p"
               style={{ padding: '8px 18px', minHeight: '38px', fontSize: '14px' }}
             >
-              Pay Fees
+              Apply Now
             </button>
             <button
               id="mb"
@@ -440,9 +486,9 @@ export default function App() {
                     Degree (CUFGP 2024 Honours) and postgraduate programmes at Mariyad, Manjeri, affiliated to the University of Calicut. Small classes, real labs, and teachers who know your name.
                   </p>
                   <div className="cta">
-                    <a className="btn p" href="#contact" onClick={(e) => { e.preventDefault(); navigateTo('home', 'contact'); }}>
-                      Apply for 2026
-                    </a>
+                    <button type="button" className="btn p" onClick={() => openApplicationForm()}>
+                      Apply Now — 2026 Admissions
+                    </button>
                     <a className="btn s" href="#courses" onClick={(e) => { e.preventDefault(); navigateTo('home', 'courses'); }}>
                       See all courses
                     </a>
@@ -495,8 +541,8 @@ export default function App() {
 
               {/* Quick Links */}
               <div className="quick">
-                <button type="button" onClick={() => navigateTo('pay')}>
-                  <Wallet className="quick-icon" aria-hidden="true" /><span className="quick-copy">Pay fees<span>Online payment</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
+                <button type="button" onClick={() => openApplicationForm()}>
+                  <CheckCircle2 className="quick-icon" aria-hidden="true" /><span className="quick-copy">Apply Now<span>2026 Admissions</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
                 </button>
                 <button type="button" onClick={() => navigateTo('portal')}>
                   <UserRound className="quick-icon" aria-hidden="true" /><span className="quick-copy">Student login<span>Marks, attendance</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
@@ -914,17 +960,6 @@ export default function App() {
             <p style={{ margin: '22px 0 0', display: 'flex', gap: '12px' }}>
               <button
                 type="button"
-                className="btn p"
-                onClick={() => {
-                  setPayCourseId(currentDetailedCourse.id);
-                  setPaySemester(1);
-                  navigateTo('pay');
-                }}
-              >
-                Pay online
-              </button>
-              <button
-                type="button"
                 className="btn s"
                 onClick={() => openFeesModal(currentDetailedCourse.id, 'breakdown')}
               >
@@ -956,162 +991,250 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          PAGE VIEW: PAY ONLINE
+          PAGE VIEW: STUDENT ADMISSION APPLICATION
           ===================================================================== */}
-      {currentPage === 'pay' && (
+      {currentPage === 'apply' && (
         <main className="wrap">
           <div className="ph1">
-            <h1>Pay fees online</h1>
-            <p>Choose your programme and semester, then pay.</p>
+            <h1>Apply Now — 2026 Admissions</h1>
+            <p>Complete the student admission application, review your reference card, and send it straight to the admission office.</p>
           </div>
 
-          <div className="demo">
-            Demo only. No real payment happens here. Connect your payment gateway (Razorpay, PayU or your bank) where the comment in the code says.
-          </div>
-
-          {!paymentReceipt ? (
-            <div className="panel" id="form">
-              <form className="f" onSubmit={handlePaySubmit}>
+          {!submittedApplication ? (
+            <div className="panel">
+              <form className="f" style={{ maxWidth: '720px' }} onSubmit={handleApplicationSubmit}>
                 <label>
-                  Student ID / Register number
+                  Student Full Name *
                   <input
-                    id="sid"
                     type="text"
-                    value={payStudentId}
-                    onChange={(e) => setPayStudentId(e.target.value)}
-                    placeholder="e.g. HMC23IT014"
+                    value={applicationForm.fullName}
+                    onChange={(e) => updateApplicationField('fullName', e.target.value)}
+                    placeholder="Full name as in SSLC / equivalent"
                     required
                   />
                 </label>
-                <label>
-                  Programme
-                  <select
-                    id="c"
-                    value={payCourseId}
-                    onChange={(e) => {
-                      setPayCourseId(e.target.value);
-                      setPaySemester(1);
-                    }}
-                  >
-                    {DETAILED_COURSES.map((course) => (
-                      <option key={course.id} value={course.id}>
-                        {course.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Semester
-                  <select
-                    id="s"
-                    value={paySemester}
-                    onChange={(e) => setPaySemester(Number(e.target.value))}
-                  >
-                    {payCurrentCourse.semesters.map((s) => (
-                      <option key={s.semester} value={s.semester}>
-                        Semester {s.semester}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <div>
-                  <span style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 600 }}>Amount Due</span>
-                  <div className="bn" id="amt" style={{ color: 'var(--coral)' }}>
-                    ₹ {paySemesterFee.toLocaleString('en-IN')}
-                  </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                  <label>
+                    Date of Birth
+                    <input
+                      type="date"
+                      value={applicationForm.dateOfBirth}
+                      onChange={(e) => updateApplicationField('dateOfBirth', e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Gender
+                    <select
+                      value={applicationForm.gender}
+                      onChange={(e) => updateApplicationField('gender', e.target.value)}
+                    >
+                      <option value="">Select gender</option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Other">Other</option>
+                      <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                  </label>
                 </div>
-                <fieldset style={{ border: 0, padding: 0, display: 'grid', gap: '8px', margin: '8px 0' }}>
-                  <legend style={{ fontWeight: 600, marginBottom: '6px', fontSize: '14.5px' }}>Payment method</legend>
-                  <label className="opt">
-                    <input
-                      type="radio"
-                      name="m"
-                      value="UPI"
-                      checked={payMethod === 'UPI'}
-                      onChange={() => setPayMethod('UPI')}
-                    />
-                    <span>UPI (Google Pay, PhonePe, Paytm, BHIM)</span>
+
+                <label>
+                  Student / Parent Mobile &amp; WhatsApp Number *
+                  <input
+                    type="tel"
+                    inputMode="tel"
+                    value={applicationForm.mobile}
+                    onChange={(e) => updateApplicationField('mobile', e.target.value)}
+                    placeholder="e.g. 80756 11845"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Email Address
+                  <input
+                    type="email"
+                    value={applicationForm.email}
+                    onChange={(e) => updateApplicationField('email', e.target.value)}
+                    placeholder="student@example.com"
+                  />
+                </label>
+
+                <label>
+                  Programme Applying For *
+                  <select
+                    value={applicationForm.programmeId}
+                    onChange={(e) => updateApplicationField('programmeId', e.target.value)}
+                    required
+                  >
+                    <option value="">Select a programme</option>
+                    <optgroup label="CUFYUGP 4-Year Honours">
+                      {applicationUndergraduateCourses.map((course) => (
+                        <option key={course.id} value={course.id}>
+                          {course.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Postgraduate Master's">
+                      {postgraduateCourses.map((course) => (
+                        <option key={course.id} value={course.id}>
+                          {course.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </select>
+                </label>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                  <label>
+                    Qualifying Examination
+                    <select
+                      value={applicationForm.qualifyingExam}
+                      onChange={(e) => updateApplicationField('qualifyingExam', e.target.value)}
+                    >
+                      <option value="">Select qualification</option>
+                      <option value="+2 / Higher Secondary">+2 / Higher Secondary (for UG)</option>
+                      <option value="Bachelor's Degree">Bachelor&apos;s Degree (for PG)</option>
+                    </select>
                   </label>
-                  <label className="opt">
-                    <input
-                      type="radio"
-                      name="m"
-                      value="Card"
-                      checked={payMethod === 'Card'}
-                      onChange={() => setPayMethod('Card')}
-                    />
-                    <span>Debit / credit card</span>
+                  <label>
+                    Stream / Board
+                    <select
+                      value={applicationForm.board}
+                      onChange={(e) => updateApplicationField('board', e.target.value)}
+                    >
+                      <option value="">Select board</option>
+                      <option value="HSE Kerala">HSE Kerala</option>
+                      <option value="CBSE">CBSE</option>
+                      <option value="ICSE">ICSE</option>
+                      <option value="University of Calicut">University of Calicut</option>
+                      <option value="Other">Other</option>
+                    </select>
                   </label>
-                  <label className="opt">
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                  <label>
+                    Aggregate Percentage / Marks (%)
                     <input
-                      type="radio"
-                      name="m"
-                      value="Net banking"
-                      checked={payMethod === 'Net banking'}
-                      onChange={() => setPayMethod('Net banking')}
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.01"
+                      value={applicationForm.percentage}
+                      onChange={(e) => updateApplicationField('percentage', e.target.value)}
+                      placeholder="e.g. 82.5"
                     />
-                    <span>Net banking</span>
                   </label>
-                </fieldset>
-                <button className="btn p" type="submit">
-                  Pay now ₹ {paySemesterFee.toLocaleString('en-IN')}
+                  <label>
+                    Calicut University CAP ID (optional)
+                    <input
+                      type="text"
+                      value={applicationForm.capId}
+                      onChange={(e) => updateApplicationField('capId', e.target.value)}
+                      placeholder="e.g. UG2026HMC123456"
+                    />
+                    <small style={{ fontWeight: 400, color: 'var(--muted)' }}>
+                      Leave blank if applying before CAP registration
+                    </small>
+                  </label>
+                </div>
+
+                <label>
+                  Address / Place
+                  <input
+                    type="text"
+                    value={applicationForm.address}
+                    onChange={(e) => updateApplicationField('address', e.target.value)}
+                    placeholder="e.g., Manjeri, Malappuram"
+                  />
+                </label>
+
+                <button type="submit" className="btn p">
+                  Create Application Summary
                 </button>
               </form>
             </div>
           ) : (
-            <div className="panel" id="ok">
-              <span className="tag">Payment successful (demo)</span>
-              <h3 style={{ margin: '14px 0 8px', fontSize: '22px' }}>Receipt</h3>
+            <div className="panel" style={{ maxWidth: '720px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+                <CheckCircle2 style={{ width: '24px', height: '24px', color: '#1f7a5c' }} />
+                <span className="tag">Application ready to send</span>
+              </div>
+
+              <h2 style={{ fontSize: '24px', margin: '0 0 6px' }}>Application Summary / Reference Card</h2>
+              <p style={{ margin: '0 0 20px', color: 'var(--muted)', fontSize: '14.5px' }}>
+                Print this card or send the complete application to the admission office on WhatsApp.
+              </p>
+
+              <div style={{ background: '#f8fafc', border: '1px dashed #cbd5e1', borderRadius: '14px', padding: '18px', marginBottom: '20px' }}>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  Application Reference
+                </span>
+                <div className="bn" style={{ color: 'var(--coral)', fontSize: '28px', marginTop: '4px' }}>
+                  {submittedApplication.reference}
+                </div>
+              </div>
+
               <div className="tw">
                 <table style={{ minWidth: 0 }}>
-                  <tbody id="rc">
+                  <tbody>
                     <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)', width: '200px' }}>Receipt no.</td>
-                      <td style={{ fontWeight: 700, color: '#111827' }}>{paymentReceipt.receiptNo}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)', width: '220px' }}>Student Full Name</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.fullName}</td>
                     </tr>
                     <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Date</td>
-                      <td>{paymentReceipt.date}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Date of Birth</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.dateOfBirth || '-'}</td>
                     </tr>
                     <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Student ID</td>
-                      <td>{paymentReceipt.studentId}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Gender</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.gender || '-'}</td>
                     </tr>
                     <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Programme</td>
-                      <td>{paymentReceipt.courseName}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Mobile / WhatsApp</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.mobile}</td>
                     </tr>
                     <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Semester</td>
-                      <td>Semester {paymentReceipt.semester}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Email Address</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.email || '-'}</td>
                     </tr>
                     <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Method</td>
-                      <td>{paymentReceipt.method}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Programme Applying For</td>
+                      <td style={{ textAlign: 'left', fontWeight: 600 }}>{submittedApplication.programmeName}</td>
                     </tr>
                     <tr>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Amount paid</td>
-                      <td style={{ fontWeight: 800, color: 'var(--green2)', fontSize: '18px' }}>{paymentReceipt.amount}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Qualifying Examination</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.qualifyingExam || '-'}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Stream / Board</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.board || '-'}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Aggregate Percentage / Marks</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.percentage ? `${submittedApplication.percentage}%` : '-'}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Calicut University CAP ID</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.capId || 'Not registered yet'}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ fontWeight: 600, color: 'var(--muted)' }}>Address / Place</td>
+                      <td style={{ textAlign: 'left' }}>{submittedApplication.address || '-'}</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p style={{ margin: '20px 0 0', display: 'flex', gap: '12px' }}>
-                <button
-                  type="button"
-                  className="btn s"
-                  onClick={() => window.print()}
-                >
+
+              <p style={{ margin: '24px 0 0', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                <button type="button" className="btn s" onClick={() => window.print()}>
                   <Printer style={{ width: '16px', height: '16px' }} />
-                  Print receipt
+                  Print Application
                 </button>
-                <button
-                  type="button"
-                  className="btn p"
-                  onClick={() => setPaymentReceipt(null)}
-                >
-                  Pay another fee
-                </button>
+                <a className="btn p" href={applicationWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+                  Send Application via WhatsApp
+                </a>
               </p>
             </div>
           )}
@@ -1270,10 +1393,10 @@ export default function App() {
               <button
                 type="button"
                 className="btn s"
-                onClick={() => navigateTo('pay')}
+                onClick={() => openApplicationForm()}
                 style={{ marginTop: '10px' }}
               >
-                Pay semester fees
+                Apply for a Programme
               </button>
             </div>
           )}
@@ -1468,13 +1591,12 @@ export default function App() {
                 onClick={() => {
                   const id = selectedCourseInfo.id;
                   setSelectedCourseInfo(null);
-                  setPayCourseId(id);
-                  navigateTo('pay');
+                  openApplicationForm(id);
                 }}
                 className="btn p"
                 style={{ padding: '8px 18px', fontSize: '14px', minHeight: '38px' }}
               >
-                Pay Semester Fee
+                Apply for this Programme
               </button>
             </div>
           </div>
