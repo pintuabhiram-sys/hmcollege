@@ -321,11 +321,11 @@ export default function App() {
   const [sentSuccess, setSentSuccess] = useState(false);
 
   // Keep routed views and home section navigation in sync with the browser URL.
-  const syncNavigationFromUrl = useCallback(() => {
+ const syncNavigationFromUrl = useCallback((event?: Event) => {
     if (
       currentPageRef.current === 'apply' &&
       hasUnsentApplicationRef.current &&
-      window.location.hash.toLowerCase() !== '#apply'
+      (event?.type === 'popstate' || window.location.hash.toLowerCase() !== '#apply')
     ) {
       window.history.pushState({ applyTrap: true }, '', '/#apply');
       currentPageRef.current = 'apply';
@@ -476,6 +476,7 @@ export default function App() {
         : `/${routeHashes[page]}`;
       const currentUrl = `${window.location.pathname}${window.location.hash}`;
       if (page === 'apply') {
+        if (currentUrl !== '/#apply') window.history.pushState({}, '', '/#apply');
         armApplyBackGuard();
       } else {
         backGuardArmedRef.current = false;
