@@ -127,7 +127,7 @@ const readString = (value: unknown): string => (typeof value === 'string' ? valu
 const readAdmissionDraft = (): AdmissionDraft | null => {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = window.localStorage.getItem(ADMISSION_DRAFT_KEY);
+    const raw = window.sessionStorage.getItem(ADMISSION_DRAFT_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const rawSummary = parsed.applicationSummary;
@@ -660,9 +660,9 @@ export default function App() {
     );
     try {
       if (isAdmissionDraftEmpty(draft)) {
-        window.localStorage.removeItem(ADMISSION_DRAFT_KEY);
+        window.sessionStorage.removeItem(ADMISSION_DRAFT_KEY);
       } else {
-        window.localStorage.setItem(ADMISSION_DRAFT_KEY, JSON.stringify(draft));
+        window.sessionStorage.setItem(ADMISSION_DRAFT_KEY, JSON.stringify(draft));
       }
     } catch {
       return;
