@@ -33,7 +33,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
   },
   {
     id: 2,
-    src: '/images/gallery-ranks.svg',
+    src: '/images/University Rank Holders.png',
     title: 'University of Calicut Rank Holders 2024-25',
     subtitle: 'Liya Fathima (1st Rank, BSc IT) • Haneen (2nd Rank, BSc Zoology) • Mahir (7th Rank, BSc IT)'
   },
