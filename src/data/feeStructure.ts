@@ -498,7 +498,6 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 14500,
     eligibility: 'Pass in +2 Higher Secondary with Physics and Mathematics.',
     highlights: 'Quantum mechanics, Condensed matter, Advanced optics, Electronics lab, and Computational physics.',
-    summary: 'Investigate the principles that shape the physical world with the B.Sc. Physics Honours programme. The screenshot highlights quantum physics and optics, supported by laboratory learning. Develop analytical and scientific skills through the study of fundamental concepts and their applications.',
     image: '/images/courses/bsc-phy.svg'
   },
   {
@@ -512,7 +511,6 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15500,
     eligibility: 'Pass in +2 with Chemistry and Mathematics / Biology.',
     highlights: 'Organic synthesis, Analytical instrumentation, Polymer chemistry, and Green chemical methods.',
-    summary: 'Explore the science of matter with the B.Sc. Chemistry Honours programme. The screenshot highlights analytical and organic chemistry, with laboratory themes including chemical analysis. Build a foundation in chemical concepts and practical investigation.',
     image: '/images/courses/bsc-chem.svg'
   },
   {
@@ -526,7 +524,6 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 13000,
     eligibility: 'Pass in +2 with Mathematics group or equivalent.',
     highlights: 'Linear algebra, Real analysis, Data modeling, Graph theory, and Mathematical computing.',
-    summary: 'Develop mathematical reasoning with the B.Sc. Mathematics Honours programme. The screenshot highlights modelling and analysis, combining abstract concepts with ways to describe and interpret real-world problems. Strengthen your analytical skills for further study and a range of careers.',
     image: '/images/courses/bsc-math.svg'
   },
   {
@@ -540,6 +537,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 13500,
     eligibility: 'Pass in +2 in Science or Humanities group.',
     highlights: 'Geomorphology, Cartography, Satellite Remote Sensing, GIS mapping, and Field spatial surveys.',
+    summary: 'Explore the landscapes and places that shape our world with the B.Sc. Geography Honours programme. Study geomorphology, cartography, satellite remote sensing, and GIS mapping, and develop practical skills through field surveys. Build a foundation for understanding spatial patterns and using geographic tools to investigate real-world environments.',
     image: '/images/courses/bsc-geo.svg'
   },
   {
@@ -553,6 +551,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 16500,
     eligibility: 'Pass in +2 with Science (Physics, Chemistry, Maths/Biology).',
     highlights: 'Mineralogy, Petrology, Structural geology, Paleontology, and Geoscience field training in Kerala terrain.',
+    summary: 'Discover the materials and processes that shape the Earth with the B.Sc. Geology Honours programme. Explore mineralogy, petrology, structural geology, and paleontology, with field training in Kerala’s varied terrain. Develop scientific and observational skills to investigate Earth’s history and resources.',
     image: '/images/courses/bsc-geology.svg'
   },
   {
@@ -566,6 +565,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15000,
     eligibility: 'Pass in +2 with Biology / Life Sciences group.',
     highlights: 'Cell biology, Animal physiology, Genetics, Ecology, Applied zoology, and Biodiversity field studies.',
+    summary: 'Study animal life and the systems that sustain it with the B.Sc. Zoology Honours programme. Explore cell biology, animal physiology, genetics, ecology, and applied zoology, alongside biodiversity field studies. Build a broad foundation for understanding living organisms and the natural world.',
     image: '/images/courses/bsc-zoology.svg'
   },
   {
