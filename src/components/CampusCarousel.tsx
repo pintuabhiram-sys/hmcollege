@@ -7,6 +7,8 @@ export interface CarouselSlide {
   title: string;
   subtitle: string;
   alt: string;
+  imageFit?: 'cover' | 'contain';
+  frameClassName?: string;
 }
 
 interface CampusCarouselProps {
@@ -174,147 +176,141 @@ export default function CampusCarousel({
       id="gallery"
       aria-roledescription="carousel"
       aria-labelledby={headingId}
-      className="py-8 sm:py-10 border-b border-gray-200 bg-[#f6f7f5]"
+      className="w-full border-b border-gray-200 bg-[#f6f7f5]"
     >
-      <div className="wrap">
+      <h1 id={headingId} className="sr-only">
+        H.M. College of Science and Technology, Manjeri — Campus &amp; Academic Highlights
+      </h1>
+
+      <div
+        className="outline-none w-full"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onKeyDown={handleCarouselKeyDown}
+      >
+        {/* Screen-reader live region: polite only on manual navigation or when paused */}
         <div
-          className="outline-none"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          onKeyDown={handleCarouselKeyDown}
+          className="sr-only"
+          aria-live={announceManually || isAutoplayPaused ? 'polite' : 'off'}
+          aria-atomic="true"
         >
-          {/* Section Header */}
-          <div className="mb-4">
-            <h2
-              id={headingId}
-              className="sh !mb-1 text-[clamp(26px,3.6vw,36px)] text-gray-900"
-            >
-              Campus &amp; Academic Highlights
-            </h2>
-            <p className="m-0 text-[15px] text-gray-600 max-w-[60ch]">
-              Illustrated views of campus, programmes and student life at H.M. College, Manjeri.
-            </p>
-          </div>
+          {activeSlide
+            ? `Slide ${activeIndex + 1} of ${slides.length}: ${activeSlide.title}. ${activeSlide.subtitle}`
+            : ''}
+        </div>
 
-          {/* Screen-reader live region: polite only on manual navigation or when paused */}
+        {/* Full-Width Hero Illustration Viewport */}
+        <div
+          className="relative w-full overflow-hidden bg-[#dcebe4]"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Sliding Track */}
           <div
-            className="sr-only"
-            aria-live={announceManually || isAutoplayPaused ? 'polite' : 'off'}
-            aria-atomic="true"
+            id={trackId}
+            className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform"
+            style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
           >
-            {activeSlide
-              ? `Slide ${activeIndex + 1} of ${slides.length}: ${activeSlide.title}. ${activeSlide.subtitle}`
-              : ''}
-          </div>
-
-          {/* Main Carousel Viewport */}
-          <div
-            className="relative w-full rounded-2xl overflow-hidden bg-slate-900 border border-gray-200 shadow-[0_8px_28px_rgba(17,24,39,0.08)]"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            {/* Sliding Track */}
-            <div
-              id={trackId}
-              className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform"
-              style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-            >
-              {slides.map((slide, idx) => {
-                const isActive = idx === activeIndex;
-                const isBroken = Boolean(failedImages[slide.id]);
-
-                return (
-                  <div
-                    key={slide.id}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`Slide ${idx + 1} of ${slides.length}: ${slide.title}`}
-                    aria-hidden={!isActive}
-                    className="w-full shrink-0 relative bg-slate-50"
-                  >
-                    <button
-                      type="button"
-                      tabIndex={isActive ? 0 : -1}
-                      onClick={() => onOpenLightbox(slide)}
-                      aria-label={`Enlarge image: ${slide.title}`}
-                      className="group block w-full text-left cursor-zoom-in border-0 p-0 bg-transparent focus-visible:outline-offset-[-4px]"
-                    >
-                      <div className="relative w-full aspect-[16/9] max-h-[680px] bg-[#f8fafc] overflow-hidden">
-                        {isBroken ? (
-                          <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-gradient-to-br from-[#eef5f0] to-[#dce9e0] text-[#12503f]">
-                            <ImageOff className="w-10 h-10 opacity-70" aria-hidden="true" />
-                            <p className="m-0 font-bold text-base">{slide.title}</p>
-                            <p className="m-0 text-sm text-gray-600 max-w-md">{slide.subtitle}</p>
-                          </div>
-                        ) : (
-                          <img
-                            src={slide.src}
-                            alt={slide.alt}
-                            referrerPolicy="no-referrer"
-                            loading={idx === 0 ? 'eager' : 'lazy'}
-                            onError={() => handleImageError(slide.id)}
-                            className="w-full h-full object-contain bg-[#f8fafc] block transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                          />
-                        )}
-                      </div>
-
-                      {/* Responsive Caption: stacked below image on small phones, overlaid with scrim on sm+ */}
-                      <div className="sm:absolute sm:inset-x-0 sm:bottom-0 px-4 py-3.5 sm:px-6 sm:pt-14 sm:pb-5 bg-gray-900 sm:bg-transparent sm:bg-gradient-to-t sm:from-gray-950/90 sm:via-gray-950/55 sm:to-transparent text-white flex items-end justify-between gap-4">
-                        <div className="min-w-0">
-                          <strong
-                            className="block text-base sm:text-lg font-bold text-white leading-snug"
-                            style={{ fontFamily: '"Bricolage Grotesque", Figtree, sans-serif' }}
-                          >
-                            {slide.title}
-                          </strong>
-                          <span className="block text-xs sm:text-sm text-gray-200 mt-0.5 line-clamp-2">
-                            {slide.subtitle}
-                          </span>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-semibold shrink-0 whitespace-nowrap group-hover:bg-white/30 transition-colors">
-                          <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Enlarge</span>
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Slide Indicators (Dots / Pills with Roving Tabindex) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-1" role="tablist" aria-label="Slide indicators">
             {slides.map((slide, idx) => {
               const isActive = idx === activeIndex;
+              const isBroken = Boolean(failedImages[slide.id]);
+              const fitClass = slide.imageFit === 'contain' ? 'object-contain' : 'object-cover';
+
               return (
-                <button
+                <div
                   key={slide.id}
-                  ref={(el) => {
-                    indicatorRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={trackId}
-                  aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => goToSlide(idx)}
-                  className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] flex items-center justify-center bg-transparent border-0 p-1.5 cursor-pointer rounded-full"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`Slide ${idx + 1} of ${slides.length}: ${slide.title}`}
+                  aria-hidden={!isActive}
+                  className="w-full shrink-0 relative"
                 >
-                  <span
-                    className={`block h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
-                      isActive
-                        ? 'w-8 bg-[#e0502d]'
-                        : 'w-2.5 bg-gray-300 hover:bg-gray-500'
-                    }`}
-                  />
-                </button>
+                  <button
+                    type="button"
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => onOpenLightbox(slide)}
+                    aria-label={`Enlarge image: ${slide.title}`}
+                    className="group block w-full text-left cursor-zoom-in border-0 p-0 bg-transparent focus-visible:outline-offset-[-4px]"
+                  >
+                    <div
+                      className={`relative w-full h-[clamp(260px,54vw,380px)] sm:h-[clamp(440px,calc(100svh-164px),740px)] overflow-hidden ${
+                        slide.frameClassName ?? 'bg-[#dcebe4]'
+                      }`}
+                    >
+                      {isBroken ? (
+                        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-gradient-to-br from-[#eef5f0] to-[#dce9e0] text-[#12503f]">
+                          <ImageOff className="w-10 h-10 opacity-70" aria-hidden="true" />
+                          <p className="m-0 font-bold text-base">{slide.title}</p>
+                          <p className="m-0 text-sm text-gray-600 max-w-md">{slide.subtitle}</p>
+                        </div>
+                      ) : (
+                        <img
+                          src={slide.src}
+                          alt={slide.alt}
+                          referrerPolicy="no-referrer"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          onError={() => handleImageError(slide.id)}
+                          className={`w-full h-full ${fitClass} object-center block transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+                        />
+                      )}
+                    </div>
+
+                    {/* Responsive Caption: stacked below image on small phones, overlaid with scrim on sm+ */}
+                    <div className="sm:absolute sm:inset-x-0 sm:bottom-0 px-4 py-3 sm:px-8 sm:pt-10 sm:pb-4 bg-gray-900 sm:bg-transparent sm:bg-gradient-to-t sm:from-gray-950/85 sm:via-gray-950/45 sm:to-transparent text-white flex items-end justify-between gap-4">
+                      <div className="min-w-0">
+                        <strong
+                          className="block text-base sm:text-lg font-bold text-white leading-snug"
+                          style={{ fontFamily: '"Bricolage Grotesque", Figtree, sans-serif' }}
+                        >
+                          {slide.title}
+                        </strong>
+                        <span className="block text-xs sm:text-sm text-gray-200 mt-0.5 line-clamp-2">
+                          {slide.subtitle}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/20 backdrop-blur-sm text-white text-xs font-semibold shrink-0 whitespace-nowrap group-hover:bg-white/30 transition-colors">
+                        <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Enlarge</span>
+                      </span>
+                    </div>
+                  </button>
+                </div>
               );
             })}
           </div>
+        </div>
+
+        {/* Slide Indicators */}
+        <div className="py-1.5 flex flex-wrap items-center justify-center gap-1" role="tablist" aria-label="Slide indicators">
+          {slides.map((slide, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                ref={(el) => {
+                  indicatorRefs.current[idx] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={trackId}
+                aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => goToSlide(idx)}
+                className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] flex items-center justify-center bg-transparent border-0 p-1.5 cursor-pointer rounded-full"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                    isActive
+                      ? 'w-8 bg-[#e0502d]'
+                      : 'w-2.5 bg-gray-300 hover:bg-gray-500'
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -29,35 +29,41 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     src: '/images/gallery-conference.svg',
     title: 'HIMICON 2026 International Conference',
     subtitle: 'Celebrating Academic Excellence & Global Engagement at H.M College, Manjeri',
-    alt: 'Illustrated auditorium stage at H.M. College during HIMICON 2026 International Conference, showing emerald curtains, a mountain-landscape presentation screen, and four speakers seated before the stage.'
+    alt: 'Illustrated auditorium stage at H.M. College during HIMICON 2026 International Conference, showing emerald curtains, a mountain-landscape presentation screen, and four speakers seated before the stage.',
+    imageFit: 'cover'
   },
   {
     id: 2,
     src: '/images/University Rank Holders.png',
     title: 'University of Calicut Rank Holders 2024-25',
     subtitle: 'Liya Fathima (1st Rank, BSc IT) • Haneen (2nd Rank, BSc Zoology) • Mahir (7th Rank, BSc IT)',
-    alt: 'Illustrated honours graphic celebrating H.M. College University of Calicut Rank Holders 2024-25, featuring three top-ranking graduates framed beneath a graduation cap emblem and gold stars.'
+    alt: 'Illustrated honours graphic celebrating H.M. College University of Calicut Rank Holders 2024-25, featuring three top-ranking graduates framed beneath a graduation cap emblem and gold stars.',
+    imageFit: 'contain',
+    frameClassName: 'bg-[radial-gradient(ellipse_at_center,#082752_0%,#031530_100%)]'
   },
   {
     id: 3,
     src: '/images/campus-aerial.svg',
     title: 'Illustrated Campus View & Western Ghats',
     subtitle: 'A local illustration of the green landscape around H.M. College at Alukkal, Mariyad',
-    alt: 'Illustrated aerial view of H.M. College at Alukkal, Mariyad, Manjeri, depicting the terracotta-roofed main academic building nestled among green Western Ghats hills, coconut palms, and a curved campus road.'
+    alt: 'Illustrated aerial view of H.M. College at Alukkal, Mariyad, Manjeri, depicting the terracotta-roofed main academic building nestled among green Western Ghats hills, coconut palms, and a curved campus road.',
+    imageFit: 'cover'
   },
   {
     id: 4,
     src: '/images/campus-lab.svg',
     title: 'Academic Life, Laboratories & Central Library',
     subtitle: 'State-of-the-art science labs, central library, and student quadrangle.',
-    alt: 'Illustrated science laboratory and learning space at H.M. College with tall sunlit windows, laboratory workbenches holding glass flasks, and student study tables.'
+    alt: 'Illustrated science laboratory and learning space at H.M. College with tall sunlit windows, laboratory workbenches holding glass flasks, and student study tables.',
+    imageFit: 'cover'
   },
   {
     id: 5,
     src: '/images/campus-sports.svg',
     title: 'Sports Facilities & Campus Drive',
     subtitle: 'Multi-purpose Basketball Court, Campus Entrance Gate, and tree-lined campus road',
-    alt: 'Illustrated campus sports grounds at H.M. College showing an outdoor green basketball court, basketball hoop, palm trees, and surrounding hills under a bright sky.'
+    alt: 'Illustrated campus sports grounds at H.M. College showing an outdoor green basketball court, basketball hoop, palm trees, and surrounding hills under a bright sky.',
+    imageFit: 'cover'
   }
 ];
 
@@ -1024,94 +1030,19 @@ export default function App() {
       {currentPage === 'home' && (
         <main id="top">
           {/* -----------------------------------------------------------------
-              HERO SECTION WITH SUBTLE WATERMARK BACKGROUND
+              HERO SECTION: CAMPUS & ACADEMIC HIGHLIGHTS
               ----------------------------------------------------------------- */}
           <div id="home" className="hero-wrapper relative overflow-hidden">
-            {/* Ultra-subtle, low-opacity collegiate watermark background behind hero content */}
-            <div
-              className="absolute inset-0 pointer-events-none -z-10 overflow-hidden flex items-center justify-center select-none"
-              aria-hidden="true"
-            >
-              {/* Campus aerial silhouette backdrop */}
-              <img
-                src="/images/campus-aerial.svg"
-                alt=""
-                loading="eager"
-                className="w-full h-full object-cover opacity-[0.05] grayscale mix-blend-multiply scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/95" />
-              {/* Centered large watermark crest */}
-              <img
-                src="/logo.png"
-                alt=""
-                loading="eager"
-                className="absolute w-[440px] h-[480px] max-w-[70vw] object-contain opacity-[0.06] mix-blend-multiply pointer-events-none select-none"
-              />
-            </div>
+            <CampusCarousel
+              slides={OFFICIAL_SLIDES}
+              activeIndex={activeSlideIndex}
+              onChangeIndex={setActiveSlideIndex}
+              onOpenLightbox={setActiveLightboxSlide}
+              isLightboxOpen={Boolean(activeLightboxSlide)}
+              autoplayIntervalMs={4500}
+            />
 
             <div className="wrap">
-              <div className="hero">
-                <div>
-                  <h1>
-                    Quality Education, Personal Care, <em>Bright Careers.</em>
-                  </h1>
-                  <p>
-                    Degree (CUFGP 2024 Honours) and postgraduate programmes at Mariyad, Manjeri, affiliated to the University of Calicut. Small classes, real labs, and teachers who know your name.
-                  </p>
-                  <div className="cta">
-                    <button type="button" className="btn p" onClick={() => openApplicationForm()}>
-                      Apply Now — 2026 Admissions
-                    </button>
-                    <a className="btn s" href="#courses" onClick={(e) => { e.preventDefault(); navigateTo('home', 'courses'); }}>
-                      See all courses
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => navigateTo('fees')}
-                      className="btn s"
-                      style={{ background: 'var(--green)', color: '#fff', borderColor: 'var(--green)' }}
-                    >
-                      Fee Structure
-                    </button>
-                  </div>
-                </div>
-
-              {/* Local illustration collage */}
-                <div className="collage" aria-hidden="true">
-                  <div className="ph a" onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[2])} style={{ cursor: 'pointer' }} title="Click to enlarge">
-                    <img
-                      src="/images/campus-aerial.svg"
-                      alt="Illustration of a college campus surrounded by green hills"
-                      loading="eager"
-                    />
-                    <span>Campus Aerial &amp; Gate</span>
-                  </div>
-                  <div className="ph b" onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[1])} style={{ cursor: 'pointer' }} title="Click to enlarge">
-                    <img
-                      src="/images/University Rank Holders.png"
-                      alt="University of Calicut Rank Holders"
-                      loading="eager"
-                    />
-                    <span>University Rank Holders</span>
-                  </div>
-                  <div className="ph c" onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[3])} style={{ cursor: 'pointer' }} title="Click to enlarge">
-                    <img
-                      src="/images/campus-lab.svg"
-                      alt="Computer and Science Lab"
-                      loading="eager"
-                    />
-                    <span>Labs, Library &amp; Hall</span>
-                  </div>
-                  <div className="stick">
-                    <b>Admissions open</b>
-                    Calicut CAP Code: <strong>HMC</strong>
-                    <span style={{ display: 'block', fontSize: '11px', marginTop: '3px', opacity: 0.85 }}>
-                      CUFGP &amp; PG Programmes
-                    </span>
-                  </div>
-                </div>
-              </div>
-
               {showUnsentApplicationReminder && (
                 <div
                   style={{
@@ -1119,7 +1050,7 @@ export default function App() {
                     alignItems: 'center',
                     gap: '12px',
                     flexWrap: 'wrap',
-                    margin: '0 0 18px',
+                    margin: '18px 0',
                     padding: '12px 14px',
                     border: '1px solid #f3c9a6',
                     borderRadius: '12px',
@@ -1175,18 +1106,6 @@ export default function App() {
               </div>
             </div>
           </div>
-
-          {/* ---------------------------------------------------------------------
-              OFFICIAL CAMPUS PHOTO GALLERY CAROUSEL
-              --------------------------------------------------------------------- */}
-          <CampusCarousel
-            slides={OFFICIAL_SLIDES}
-            activeIndex={activeSlideIndex}
-            onChangeIndex={setActiveSlideIndex}
-            onOpenLightbox={setActiveLightboxSlide}
-            isLightboxOpen={Boolean(activeLightboxSlide)}
-            autoplayIntervalMs={4500}
-          />
 
           {/* ---------------------------------------------------------------------
               ABOUT SECTION (With Mrs. Shabana, Principal)
