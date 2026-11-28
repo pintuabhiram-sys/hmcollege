@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, ImageOff } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
 
 export interface SceneLabel {
   text: string;
@@ -349,6 +349,23 @@ export default function CampusCarousel({
               );
             })}
           </div>
+
+          <button
+            type="button"
+            className="carousel-nav-btn carousel-nav-prev"
+            aria-label="Previous slide"
+            onClick={goToPrev}
+          >
+            <ChevronLeft className="carousel-nav-icon" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="carousel-nav-btn carousel-nav-next"
+            aria-label="Next slide"
+            onClick={goToNext}
+          >
+            <ChevronRight className="carousel-nav-icon" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

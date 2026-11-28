@@ -386,6 +386,70 @@ nav a:hover, nav button:hover {
   object-position: center 45%;
 }
 
+/* Hero carousel navigation arrows */
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 25;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+  transition: background-color 180ms ease, transform 180ms ease,
+    box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.carousel-nav-btn:hover,
+.carousel-nav-btn:focus-visible {
+  background: #0f5132;
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.32);
+}
+
+.carousel-nav-prev {
+  left: 18px;
+}
+
+.carousel-nav-next {
+  right: 18px;
+}
+
+.carousel-nav-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.4;
+}
+
+@media (max-width: 640px) {
+  .carousel-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .carousel-nav-prev {
+    left: 10px;
+  }
+
+  .carousel-nav-next {
+    right: 10px;
+  }
+
+  .carousel-nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 /* quick links */
 .quick {
   width: 100vw;
