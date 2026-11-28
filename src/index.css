@@ -2321,13 +2321,14 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 24px;
+  margin: 0;
+  padding: 14px 0;
   border: none;
   background: transparent;
   border-radius: 10px;
   cursor: pointer;
   text-align: left;
-  font-size: 17px;
+  font-size: 17.5px;
   font-weight: 600;
   color: #111827;
   transition: background-color 160ms ease;
