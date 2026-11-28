@@ -1059,8 +1059,8 @@ export default function App() {
               ]}
             />
 
-            <div className="wrap">
-              {showUnsentApplicationReminder && (
+            {showUnsentApplicationReminder && (
+              <div className="wrap">
                 <div
                   style={{
                     display: 'flex',
@@ -1104,24 +1104,8 @@ export default function App() {
                     <X style={{ width: '16px', height: '16px' }} aria-hidden="true" />
                   </button>
                 </div>
-              )}
-
-              {/* Quick Links */}
-              <div className="quick">
-                <button type="button" onClick={() => openApplicationForm()}>
-                  <CheckCircle2 className="quick-icon" aria-hidden="true" /><span className="quick-copy">Apply Now<span>2026 Admissions</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => navigateTo('portal')}>
-                  <UserRound className="quick-icon" aria-hidden="true" /><span className="quick-copy">Student login<span>Marks, attendance</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
-                <a href="https://results.uoc.ac.in/" target="_blank" rel="noopener noreferrer">
-                  <Award className="quick-icon" aria-hidden="true" /><span className="quick-copy">Results<span>University of Calicut</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </a>
-                <a href="#notices" onClick={(e) => { e.preventDefault(); navigateTo('home', 'notices'); }}>
-                  <Bell className="quick-icon" aria-hidden="true" /><span className="quick-copy">Notices<span>Latest updates</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </a>
               </div>
-            </div>
+            )}
           </div>
 
           {/* ---------------------------------------------------------------------
