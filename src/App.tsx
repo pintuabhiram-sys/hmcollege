@@ -11,7 +11,9 @@ import {
   ChevronDown,
   ChevronUp,
   AlertTriangle,
-  Search
+  Search,
+  Phone,
+  Mail
 } from 'lucide-react';
 import SemesterFeesModal from './components/SemesterFeesModal';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
@@ -374,12 +376,6 @@ export default function App() {
   const [showPortalPassword, setShowPortalPassword] = useState(false);
   const [isLoggedInStudent, setIsLoggedInStudent] = useState(false);
 
-  // Contact Form state
-  const [nameVal, setNameVal] = useState('');
-  const [phoneVal, setPhoneVal] = useState('');
-  const [msgVal, setMsgVal] = useState('');
-  const [sentSuccess, setSentSuccess] = useState(false);
-
   // Keep routed views and home section navigation in sync with the browser URL.
  const syncNavigationFromUrl = useCallback((event?: Event) => {
     if (
@@ -592,17 +588,6 @@ export default function App() {
     window.requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  };
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSentSuccess(true);
-    setTimeout(() => {
-      setSentSuccess(false);
-      setNameVal('');
-      setPhoneVal('');
-      setMsgVal('');
-    }, 4000);
   };
 
   const openFeesModal = (courseId: string, tab: 'breakdown' | 'allCourses' | 'payOnline' = 'breakdown') => {
@@ -1455,97 +1440,6 @@ export default function App() {
             </div>
           </section>
 
-          {/* ---------------------------------------------------------------------
-              CONTACT SECTION WITH SUBTLE WATERMARK BACKGROUND
-              --------------------------------------------------------------------- */}
-          <section id="contact" className="contact relative overflow-hidden">
-            <div className="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true">
-              <img
-                src="/hmc.png"
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 z-0 w-full h-full object-cover object-center opacity-75 pointer-events-none select-none"
-              />
-              <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/75 via-white/45 to-white/20" />
-            </div>
-
-            <div className="wrap cg relative z-10">
-              <div className="contact-copy drop-shadow-sm">
-                <img
-                  src="/logo.png"
-                  alt=""
-                  loading="lazy"
-                  className="h-14 w-auto object-contain mix-blend-multiply mb-3"
-                />
-                <h2 className="sh">Come and visit</h2>
-                <p className="sub">Talk to the office about admissions, fees or documents.</p>
-                <p>
-                  <b>Address</b>
-                  <br />
-                  Alukkal, Mariyad, Manjeri, Malappuram, Kerala 676122
-                </p>
-                <p>
-                  <b>Phone</b>
-                  <br />
-                  <a href="tel:+918075611845">+91 80756 11845</a> • <a href="tel:04832767077">0483 2767077</a>
-                </p>
-                <p>
-                  <b>Email</b>
-                  <br />
-                  <a href="mailto:hmcmanjeri@gmail.com">hmcmanjeri@gmail.com</a>
-                </p>
-              </div>
-
-              {sentSuccess ? (
-                <div style={{ background: '#ffffff', color: '#111827', padding: '32px', borderRadius: '16px', textAlign: 'center', border: '1px solid #e5e7eb', boxShadow: '0 4px 16px rgba(0,0,0,0.05)' }}>
-                  <CheckCircle2 style={{ width: '44px', height: '44px', color: '#1f7a5c', margin: '0 auto 12px' }} />
-                  <h3 style={{ fontSize: '20px', marginBottom: '6px', color: '#111827' }}>Message Dispatched</h3>
-                  <p style={{ margin: 0, color: '#4b5563', fontSize: '15px' }}>
-                    Thank you, {nameVal}. The admission office will get back to you shortly.
-                  </p>
-                </div>
-              ) : (
-                <form id="cf" className="contact-form-card bg-white/85 backdrop-blur-md p-6 md:p-8 rounded-2xl shadow-lg border border-white/60" onSubmit={handleFormSubmit}>
-                  <label className="sr-only" htmlFor="n" style={{ position: 'absolute', left: '-9999px' }}>
-                    Name
-                  </label>
-                  <input
-                    id="n"
-                    type="text"
-                    value={nameVal}
-                    onChange={(e) => setNameVal(e.target.value)}
-                    placeholder="Your name"
-                    required
-                  />
-                  <label htmlFor="p" style={{ position: 'absolute', left: '-9999px' }}>
-                    Phone
-                  </label>
-                  <input
-                    id="p"
-                    type="tel"
-                    value={phoneVal}
-                    onChange={(e) => setPhoneVal(e.target.value)}
-                    placeholder="Phone number"
-                    inputMode="tel"
-                    required
-                  />
-                  <label htmlFor="m" style={{ position: 'absolute', left: '-9999px' }}>
-                    Message
-                  </label>
-                  <textarea
-                    id="m"
-                    value={msgVal}
-                    onChange={(e) => setMsgVal(e.target.value)}
-                    placeholder="How can we help?"
-                    required
-                  />
-                  <button className="btn p" type="submit">
-                    Send message
-                  </button>
-                </form>
-              )}
-            </div>
-          </section>
         </main>
       )}
 
@@ -2297,26 +2191,247 @@ export default function App() {
       {/* ---------------------------------------------------------------------
           FOOTER
           --------------------------------------------------------------------- */}
-      <footer>
-        <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <img
-              src="/logo.png"
-              alt="H.M College Crest"
-              loading="lazy"
-              className="h-10 w-auto object-contain mix-blend-multiply"
-            />
-            <div>
-              <strong style={{ display: 'block', fontSize: '15px', color: '#111827' }}>
-                H.M College of Science and Technology, Manjeri
-              </strong>
-              <div style={{ fontSize: '13px', color: 'var(--muted)' }}>
-                Affiliated to the University of Calicut • Alukkal, Mariyad, Malappuram, Kerala 676122
+      <footer id="contact" className="site-footer">
+        <div className="wrap site-footer-grid">
+          <div>
+            <h3 className="site-footer-heading">Quick Links</h3>
+            <ul className="site-footer-list">
+              <li>
+                <a
+                  href="/#home"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('home'); }}
+                >
+                  Home
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#apply"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); openApplicationForm(); }}
+                >
+                  2026 Admissions
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#courses"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('home', 'courses'); }}
+                >
+                  Academic Programmes
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#fees"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('fees'); }}
+                >
+                  Fee Structure
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#fees"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); openFeesModal(DETAILED_COURSES[0].id, 'payOnline'); }}
+                >
+                  Pay Fees Online
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#student-portal"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('portal'); }}
+                >
+                  Student Portal
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://results.uoc.ac.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="site-footer-link"
+                >
+                  Calicut University Results
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#notices"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('home', 'notices'); }}
+                >
+                  Notice Board
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="site-footer-heading">Explore</h3>
+            <ul className="site-footer-list">
+              <li>
+                <a
+                  href="/#courses"
+                  className="site-footer-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectCourseTab('FYUGP_Science');
+                    navigateTo('home', 'courses');
+                  }}
+                >
+                  CUFGP Science Honours
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#courses"
+                  className="site-footer-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectCourseTab('FYUGP_Commerce');
+                    navigateTo('home', 'courses');
+                  }}
+                >
+                  CUFGP Commerce Honours
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#courses"
+                  className="site-footer-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectCourseTab('PG');
+                    navigateTo('home', 'courses');
+                  }}
+                >
+                  Postgraduate Master&apos;s
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#gallery"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('home', 'gallery'); }}
+                >
+                  Campus Gallery
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#campus"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('home', 'campus'); }}
+                >
+                  Life on Campus
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#about"
+                  className="site-footer-link"
+                  onClick={(e) => { e.preventDefault(); navigateTo('home', 'about'); }}
+                >
+                  Principal&apos;s Message
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="site-footer-heading">Contact Us</h3>
+            <address className="site-footer-contact">
+              <p className="site-footer-org">H.M. College of Science and Technology, Manjeri</p>
+              <p className="site-footer-address">
+                Alukkal, Mariyad, Manjeri, Malappuram, Kerala 676122
+              </p>
+              <p className="site-footer-cap">Calicut University UGCAP Code: HMC</p>
+              <div className="site-footer-contact-links">
+                <a href="tel:+918075611845" className="site-footer-contact-item">
+                  <Phone className="site-footer-contact-icon" aria-hidden="true" />
+                  <span>+91 80756 11845</span>
+                </a>
+                <a href="tel:04832767077" className="site-footer-contact-item">
+                  <Phone className="site-footer-contact-icon" aria-hidden="true" />
+                  <span>0483 2767077</span>
+                </a>
+                <a href="mailto:hmcmanjeri@gmail.com" className="site-footer-contact-item">
+                  <Mail className="site-footer-contact-icon" aria-hidden="true" />
+                  <span>hmcmanjeri@gmail.com</span>
+                </a>
+              </div>
+            </address>
+          </div>
+
+          <div>
+            <h3 className="site-footer-heading">Connect with us</h3>
+            <div className="site-footer-socials" aria-label="Connect with H.M. College">
+              <a
+                href="https://wa.me/918075611845"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-footer-social-btn"
+                aria-label="WhatsApp Admission Office"
+                title="WhatsApp Admission Office"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </a>
+              <a
+                href="tel:+918075611845"
+                className="site-footer-social-btn"
+                aria-label="Call Admission Office"
+                title="Call +91 80756 11845"
+              >
+                <Phone size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="mailto:hmcmanjeri@gmail.com"
+                className="site-footer-social-btn"
+                aria-label="Email H.M. College"
+                title="Email hmcmanjeri@gmail.com"
+              >
+                <Mail size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="/#apply"
+                className="site-footer-social-btn"
+                aria-label="Apply Now for 2026 Admissions"
+                title="Apply Now — 2026 Admissions"
+                onClick={(e) => { e.preventDefault(); openApplicationForm(); }}
+              >
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="site-footer-logo-wrap">
+              <div className="site-footer-logo-badge">
+                <img
+                  src="/logo.png"
+                  alt="H.M. College of Science and Technology, Manjeri Logo"
+                  loading="lazy"
+                  className="site-footer-logo-img"
+                />
+              </div>
+              <div className="site-footer-logo-text">
+                <strong>H.M. College</strong>
+                <span>Affiliated to University of Calicut</span>
               </div>
             </div>
           </div>
-          <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>
-            © {new Date().getFullYear()} H.M College. All rights reserved.
+        </div>
+
+        <div className="site-footer-bottom">
+          <div className="wrap site-footer-bottom-inner">
+            <span>H.M. College of Science and Technology, Manjeri</span>
+            <span>© 2026 H.M. College. All rights reserved.</span>
           </div>
         </div>
       </footer>
