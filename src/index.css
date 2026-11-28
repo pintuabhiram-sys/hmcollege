@@ -921,44 +921,41 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
 }
 
 .about-section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: #fff;
-  background: linear-gradient(125deg, #0d3d31 0%, #12503f 54%, #1a614a 100%);
+  padding: clamp(40px, 6vw, 72px) 0;
+  background: #f8fafc;
 }
 
-.about-section::after {
-  content: "”";
-  position: absolute;
-  z-index: -1;
-  right: 8%;
-  top: -0.38em;
-  color: rgba(242, 184, 75, 0.12);
-  font: 800 clamp(260px, 35vw, 560px)/1 Georgia, serif;
-  pointer-events: none;
+.about-section .pr {
+  background: #ffffff;
+  border: 2px solid #165338;
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 48px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
 }
 
 .about-section .face {
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
+  border: 4px solid #165338;
+  box-shadow: 0 12px 28px rgba(22, 83, 56, 0.12);
 }
 
 .about-section blockquote {
   position: relative;
   max-width: 48ch;
-  color: #fffdf8;
+  color: #0f172a;
 }
 
 .about-section blockquote::before {
   content: "“";
   display: block;
   height: 0.65em;
-  color: var(--gold);
+  color: #d97706;
   font: 800 1.65em/1 Georgia, serif;
 }
 
-.about-section .sig { color: rgba(255, 255, 255, 0.76); }
+.about-section .sig {
+  color: #165338;
+  font-weight: 600;
+}
 
 .quick {
   background: #fff;
