@@ -2065,7 +2065,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 
 .nav-dropdown-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(6px);
   min-width: 220px;
@@ -2085,7 +2085,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 .nav-dropdown-menu::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -8px;
   left: 0;
   right: 0;
   height: 10px;
@@ -2117,7 +2117,8 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 
 .nav-dropdown-item:hover,
 .nav-dropdown-item:focus-visible {
-  background: #eef7f0;
+  color: #12503f;
+  background: linear-gradient(90deg, #e9f5ef, #fff8e8);
 }
 
 .nav-dropdown-label {
@@ -2126,22 +2127,18 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   color: #111827;
 }
 
-.nav-dropdown-indicator {
-  font-size: 12px;
-  color: #6b7280;
-}
-
 /* Level-2 flyout lists */
 .nav-dropdown-flyout {
   position: absolute;
   top: 0;
-  left: 100%;
+  right: 100%;
+  margin-right: 4px;
   min-width: 240px;
-  max-height: 360px;
+  max-height: min(360px, calc(100vh - 140px));
   overflow-y: auto;
   background: #ffffff;
   border: 1px solid rgba(18, 80, 63, 0.14);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 16px 40px rgba(17, 24, 39, 0.14);
   padding: 6px;
   opacity: 0;
@@ -2152,19 +2149,9 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
 }
 
-.nav-dropdown-flyout::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: -6px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 6px 6px 6px 0;
-  border-color: transparent rgba(18, 80, 63, 0.14) transparent transparent;
-}
-
 .nav-dropdown-parent:hover .nav-dropdown-flyout,
+.nav-dropdown-parent:focus-within .nav-dropdown-flyout,
+.nav-dropdown-flyout:hover,
 .nav-dropdown-parent:focus-within .nav-dropdown-flyout {
   opacity: 1;
   visibility: visible;
@@ -2189,13 +2176,8 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 
 .nav-dropdown-course-item:hover,
 .nav-dropdown-course-item:focus-visible {
-  background: #eef7f0;
+  background: linear-gradient(90deg, #e9f5ef, #fff8e8);
   color: #12503f;
-}
-
-/* Mobile hamburger: hide hover dropdown */
-.nav-dropdown-menu {
-  display: none !important;
 }
 
 /* Mobile courses expandable panel */
@@ -2277,6 +2259,8 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 }
 
 @media (max-width: 1080px) {
+  .nav-dropdown { display: none; }
+  .nav-dropdown-menu { display: none; }
   .nav-mobile-courses-wrap {
     display: list-item;
   }

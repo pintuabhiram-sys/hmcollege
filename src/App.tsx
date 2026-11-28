@@ -948,7 +948,7 @@ export default function App() {
                   Home
                 </a>
               </li>
-<li className="nav-dropdown">
+              <li className="nav-dropdown">
                 <a
                   href="/#courses"
                   className={`nav-link ${activeNavItem === 'courses' ? 'active' : ''}`}
@@ -961,72 +961,39 @@ export default function App() {
                   Courses
                 </a>
                 <div className="nav-dropdown-menu" role="menu">
-                  <button
-                    type="button"
-                    className="nav-dropdown-item nav-dropdown-parent"
-                    onClick={() => {
-                      handleSelectCourseTab('UG');
-                      setMenuOpen(false);
-                      navigateTo('home', 'courses');
-                    }}
-                    onMouseEnter={() => setMobileCoursesExpanded(false)}
-                  >
-                    <span className="nav-dropdown-label">UG Courses</span>
-                    <span className="nav-dropdown-indicator" aria-hidden="true">
-                      &rsaquo;
-                    </span>
-                  </button>
-                  <div
-                    className="nav-dropdown-flyout nav-dropdown-flyout-ug"
-                    role="menu"
-                  >
-                    {ugCourses.map((course) => (
+                  {[
+                    { label: 'UG Courses', courses: ugCourses, tab: 'UG' as const },
+                    { label: 'PG Courses', courses: pgCourses, tab: 'PG' as const }
+                  ].map(({ label, courses, tab }) => (
+                    <div className="nav-dropdown-parent" key={label}>
                       <button
-                        key={course.id}
                         type="button"
-                        className="nav-dropdown-course-item"
+                        className="nav-dropdown-item"
+                        role="menuitem"
+                        aria-haspopup="true"
                         onClick={() => {
+                          handleSelectCourseTab(tab);
                           setMenuOpen(false);
-                          openCoursePage(course);
+                          navigateTo('home', 'courses');
                         }}
                       >
-                        {course.name}
+                        <span className="nav-dropdown-label">{label}</span>
                       </button>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    className="nav-dropdown-item nav-dropdown-parent"
-                    onClick={() => {
-                      handleSelectCourseTab('PG');
-                      setMenuOpen(false);
-                      navigateTo('home', 'courses');
-                    }}
-                    onMouseEnter={() => setMobileCoursesExpanded(false)}
-                  >
-                    <span className="nav-dropdown-label">PG Courses</span>
-                    <span className="nav-dropdown-indicator" aria-hidden="true">
-                      &rsaquo;
-                    </span>
-                  </button>
-                  <div
-                    className="nav-dropdown-flyout nav-dropdown-flyout-pg"
-                    role="menu"
-                  >
-                    {pgCourses.map((course) => (
-                      <button
-                        key={course.id}
-                        type="button"
-                        className="nav-dropdown-course-item"
-                        onClick={() => {
-                          setMenuOpen(false);
-                          openCoursePage(course);
-                        }}
-                      >
-                        {course.name}
-                      </button>
-                    ))}
-                  </div>
+                      <div className="nav-dropdown-flyout" role="menu" aria-label={label}>
+                        {courses.map((course) => (
+                          <button
+                            key={course.id}
+                            type="button"
+                            className="nav-dropdown-course-item"
+                            role="menuitem"
+                            onClick={() => openCoursePage(course)}
+                          >
+                            {course.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </li>
               <li className="nav-mobile-courses-wrap" style={{ display: menuOpen ? 'block' : 'none' }}>
