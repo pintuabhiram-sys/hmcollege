@@ -7,9 +7,6 @@ import {
   UserRound,
   Award,
   Bell,
-  GraduationCap,
-  BookOpen,
-  Building2,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
@@ -454,8 +451,6 @@ export default function App() {
       window.requestAnimationFrame(() => {
         if (page === 'academics' && (hash === '#academics-programmes' || hash === '#courses')) {
           document.getElementById('academics-programmes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (page === 'academics' && hash === '#academics-departments') {
-          document.getElementById('academics-departments')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -870,74 +865,6 @@ export default function App() {
       window.setTimeout(() => setHighlightedCourseId((current) => current === course.id ? null : current), 2400);
     }));
   };
-
-  const ACADEMIC_DEPARTMENTS: Array<{
-    name: string;
-    stream: string;
-    focus: string;
-    courseIds: string[];
-  }> = [
-    {
-      name: 'Computer Science & AI',
-      stream: 'Science',
-      focus: 'Artificial intelligence, machine learning, cloud systems, cybersecurity, and full-stack software engineering.',
-      courseIds: ['bsc-ai', 'bsc-it']
-    },
-    {
-      name: 'Psychology',
-      stream: 'Science',
-      focus: 'Cognitive science, clinical counselling, neuropsychology, and experimental psychometrics laboratory practice.',
-      courseIds: ['bsc-psy', 'msc-psy']
-    },
-    {
-      name: 'Commerce & Management',
-      stream: 'Commerce',
-      focus: 'Corporate finance, fintech tools, Tally ERP, CA/CMA professional alignment, and financial econometrics.',
-      courseIds: ['bcom-fin', 'bcom-ca', 'bcom-prof', 'mcom-fin']
-    },
-    {
-      name: 'Physics',
-      stream: 'Science',
-      focus: 'Quantum mechanics, condensed matter physics, advanced optics, computational modeling, and electronics labs.',
-      courseIds: ['bsc-phy', 'msc-phy']
-    },
-    {
-      name: 'Chemistry',
-      stream: 'Science',
-      focus: 'Organic synthesis, analytical instrumentation, polymer chemistry, and green chemical laboratory methods.',
-      courseIds: ['bsc-chem']
-    },
-    {
-      name: 'Mathematics',
-      stream: 'Science',
-      focus: 'Linear algebra, real analysis, data modeling, graph theory, and quantitative mathematical computing.',
-      courseIds: ['bsc-math']
-    },
-    {
-      name: 'Geography',
-      stream: 'Science',
-      focus: 'Geomorphology, cartography, satellite remote sensing, GIS spatial analytics, and environmental fieldwork.',
-      courseIds: ['bsc-geo', 'msc-geo']
-    },
-    {
-      name: 'Geology',
-      stream: 'Science',
-      focus: 'Mineralogy, petrology, structural geology, paleontology, and geoscience field training across Kerala terrain.',
-      courseIds: ['bsc-geology']
-    },
-    {
-      name: 'Life Sciences (Botany & Zoology)',
-      stream: 'Science',
-      focus: 'Plant tissue culture, phytochemistry, cell biology, genetics, ecology, and regional biodiversity field studies.',
-      courseIds: ['bsc-botany', 'bsc-zoology']
-    },
-    {
-      name: 'Social Work',
-      stream: 'Social Work',
-      focus: 'Disaster preparedness, psychosocial rehabilitation, community outreach, and humanitarian relief logistics.',
-      courseIds: ['msw-dm']
-    }
-  ];
 
   const revealDelay = (index: number) => (index % 4) * 80;
 
@@ -1515,200 +1442,13 @@ export default function App() {
           ===================================================================== */}
       {currentPage === 'academics' && (
         <main id="academics-page" className="academics-page">
-          <section className="academics-hero-band">
-            <div className="wrap">
-              <div className="academics-topbar">
-                <button
-                  type="button"
-                  onClick={() => navigateTo('home')}
-                  className="btn s course-detail-back"
-                >
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                  <span>Back to Home</span>
-                </button>
-                <nav className="academics-breadcrumb" aria-label="Breadcrumb">
-                  <a
-                    href="/#home"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateTo('home');
-                    }}
-                  >
-                    Home
-                  </a>
-                  <span aria-hidden="true">/</span>
-                  <span>Academics</span>
-                </nav>
-              </div>
-
-              <div className="academics-header-grid">
-                <div>
-                  <p className="academics-kicker">
-                    CUFGP 2024 Honours Scheme · Affiliated to University of Calicut · UGCAP Code: HMC
-                  </p>
-                  <h1 className="academics-title">Academics &amp; Programmes</h1>
-                  <p className="academics-lead">
-                    Structured four-year undergraduate honours and postgraduate master&apos;s degrees across Science,
-                    Commerce, Computing, and Social Work at H.M. College of Science and Technology, Manjeri.
-                  </p>
-                  <div className="academics-header-actions">
-                    <a
-                      href="#academics-programmes"
-                      className="btn p"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById('academics-programmes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }}
-                    >
-                      <span>Browse All Programmes</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                    <a
-                      href="#academics-departments"
-                      className="btn s"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById('academics-departments')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }}
-                    >
-                      <span>Explore Departments</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="academics-stats-grid" aria-label="Academic overview">
-                  <div className="academics-stat-card">
-                    <span className="academics-stat-value tabular-nums">{ugCourses.length}</span>
-                    <span className="academics-stat-label">4-Year UG Honours Programmes</span>
-                  </div>
-                  <div className="academics-stat-card">
-                    <span className="academics-stat-value tabular-nums">{pgCourses.length}</span>
-                    <span className="academics-stat-label">Postgraduate Master&apos;s Degrees</span>
-                  </div>
-                  <div className="academics-stat-card">
-                    <span className="academics-stat-value tabular-nums">{ACADEMIC_DEPARTMENTS.length}</span>
-                    <span className="academics-stat-label">Academic Departments</span>
-                  </div>
-                  <div className="academics-stat-card">
-                    <span className="academics-stat-value tabular-nums">4-Year</span>
-                    <span className="academics-stat-label">CUFGP Honours &amp; 3-Year Exit</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="academics-highlights" className="academics-section">
-            <div className="wrap">
-              <ScrollReveal delay={0}>
-              <div className="academics-section-head">
-                <div>
-                  <p className="academics-section-kicker">Academic Framework</p>
-                  <h2 className="sh">Curriculum Highlights</h2>
-                </div>
-                <p className="sub">
-                  Built on the University of Calicut CUFGP 2024 and PGCAP frameworks to unite core theory, laboratory practice, and research readiness.
-                </p>
-              </div>
-              </ScrollReveal>
-
-              <div className="academics-highlights-grid">
-                <ScrollReveal delay={0}>
-                <article className="academics-highlight-card">
-                  <div className="academics-highlight-icon">
-                    <GraduationCap className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3>01. Four-Year CUFGP Honours Pathway</h3>
-                  <p>
-                    All 13 undergraduate programmes follow the Calicut University Four-Year Undergraduate Programme (CUFGP 2024) with flexible 3-year Degree exit and 4-year Honours or Honours with Research tracks.
-                  </p>
-                </article>
-                </ScrollReveal>
-                <ScrollReveal delay={80}>
-                <article className="academics-highlight-card">
-                  <div className="academics-highlight-icon">
-                    <BookOpen className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3>02. Specialized Laboratories &amp; Fieldwork</h3>
-                  <p>
-                    Dedicated laboratories for AI &amp; Computing, Experimental Psychology, GIS &amp; Remote Sensing, Physics, Chemistry, Botany, and Zoology are paired with regional field surveys in Kerala terrain.
-                  </p>
-                </article>
-                </ScrollReveal>
-                <ScrollReveal delay={160}>
-                <article className="academics-highlight-card">
-                  <div className="academics-highlight-icon">
-                    <Award className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3>03. Postgraduate &amp; Career Pathways</h3>
-                  <p>
-                    Five PGCAP Master&apos;s programmes (M.Sc., M.Com., MSW), CA/CMA aligned Commerce honours, Tally ERP training, and state e-Grantz scholarship eligibility across every degree stream.
-                  </p>
-                </article>
-                </ScrollReveal>
-              </div>
-            </div>
-          </section>
-
-          <section id="academics-departments" className="academics-section academics-section-tinted">
-            <div className="wrap">
-              <ScrollReveal delay={0}>
-              <div className="academics-section-head">
-                <div>
-                  <p className="academics-section-kicker">Faculties &amp; Disciplines</p>
-                  <h2 className="sh">Academic Departments</h2>
-                </div>
-                <p className="sub">
-                  Select any programme inside a department to view detailed highlights, eligibility criteria, and admission options.
-                </p>
-              </div>
-              </ScrollReveal>
-
-              <div className="academics-departments-grid">
-                {ACADEMIC_DEPARTMENTS.map((dept, index) => {
-                  const deptCourses = dept.courseIds
-                    .map((id) => COURSES_SUMMARY.find((c) => c.id === id))
-                    .filter((c): c is CourseSummary => Boolean(c));
-
-                  return (
-                    <ScrollReveal key={dept.name} delay={revealDelay(index)}>
-                    <article className="academics-dept-card">
-                      <div className="academics-dept-meta">
-                        <Building2 className="w-4 h-4" aria-hidden="true" />
-                        <span>{dept.stream}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{deptCourses.length} {deptCourses.length === 1 ? 'Programme' : 'Programmes'}</span>
-                      </div>
-                      <h3>{dept.name}</h3>
-                      <p>{dept.focus}</p>
-                      <div className="academics-dept-links">
-                        {deptCourses.map((course) => (
-                          <button
-                            key={course.id}
-                            type="button"
-                            className="academics-dept-course-btn"
-                            onClick={() => openCoursePage(course)}
-                          >
-                            <span>{course.name}</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                        ))}
-                      </div>
-                    </article>
-                    </ScrollReveal>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
           <section id="academics-programmes" className="band academics-programmes-band">
             <div className="wrap">
               <ScrollReveal delay={0}>
               <div className="courses-header-bar">
                 <div>
                   <p className="academics-section-kicker">Course Catalogue</p>
-                  <h2 className="sh" style={{ margin: '4px 0 8px' }}>All Academic Programmes</h2>
+                  <h1 className="sh" style={{ margin: '4px 0 8px' }}>All Academic Programmes</h1>
                 </div>
 
                 <div className="course-search-wrap" role="search">
