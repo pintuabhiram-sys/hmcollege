@@ -990,6 +990,7 @@ export default function App() {
                   aria-current={activeNavItem === 'academics' ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
+                    handleSelectCourseTab('all');
                     navigateTo('academics');
                   }}
                 >
@@ -1446,10 +1447,7 @@ export default function App() {
             <div className="wrap">
               <ScrollReveal delay={0}>
               <div className="courses-header-bar">
-                <div>
-                  <p className="academics-section-kicker">Course Catalogue</p>
-                  <h1 className="sh" style={{ margin: '4px 0 8px' }}>All Academic Programmes</h1>
-                </div>
+                <h1 className="sh">All Academic Programmes</h1>
 
                 <div className="course-search-wrap" role="search">
                   <Search className="course-search-icon" aria-hidden="true" />
@@ -1474,49 +1472,6 @@ export default function App() {
                 </div>
               </div>
               </ScrollReveal>
-
-              <div className="academics-filter-tabs" role="tablist" aria-label="Filter academic programmes">
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('all')}
-                  className={`btn ${homeCourseTab === 'all' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  All Programmes ({COURSES_SUMMARY.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('FYUGP_Science')}
-                  className={`btn ${homeCourseTab === 'FYUGP_Science' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  CUFGP Science Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Science').length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('FYUGP_Commerce')}
-                  className={`btn ${homeCourseTab === 'FYUGP_Commerce' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  CUFGP Commerce Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Commerce').length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('UG')}
-                  className={`btn ${homeCourseTab === 'UG' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  UG Courses ({COURSES_SUMMARY.filter(c => c.degree === 'UG' || c.programType === 'FYUGP').length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('PG')}
-                  className={`btn ${homeCourseTab === 'PG' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  Postgraduate Master&apos;s ({COURSES_SUMMARY.filter(c => c.degree === 'PG').length})
-                </button>
-              </div>
 
               {normalizedCourseQuery && (
                 <p className="course-search-status" aria-live="polite">
