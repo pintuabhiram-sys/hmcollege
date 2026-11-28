@@ -938,19 +938,16 @@ footer.site-footer,
   transform: translateY(-2px);
 }
 
-.site-footer-maps-btn,
-.site-footer-maps-btn:hover,
-.site-footer-maps-btn:focus-visible {
-  background: #f59e0b;
-  border: 2px solid #ffffff;
-  color: #0f3d28;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.95), 0 6px 16px rgba(0, 0, 0, 0.3);
+.site-footer-instagram-btn {
+  border-color: #0b3528;
 }
 
-.site-footer-maps-btn:hover,
-.site-footer-maps-btn:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.95), 0 10px 22px rgba(0, 0, 0, 0.35);
+.site-footer-instagram-btn:hover,
+.site-footer-instagram-btn:focus-visible {
+  background: #d62976;
+  border-color: #f56040;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .site-footer-location-label {

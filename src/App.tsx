@@ -2340,14 +2340,18 @@ export default function App() {
                 <Mail size={16} aria-hidden="true" />
               </a>
               <a
-                href="https://maps.app.goo.gl/GBtVWg8jzjAc3us77"
+                href="https://www.instagram.com/hmcollege_official/?hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="site-footer-social-btn site-footer-maps-btn"
-                aria-label="View H.M. College on Google Maps"
-                title="Find us on Google Maps"
+                className="site-footer-social-btn site-footer-instagram-btn"
+                aria-label="Follow H.M. College on Instagram"
+                title="Follow H.M. College on Instagram"
               >
-                <MapPin size={16} aria-hidden="true" />
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
               </a>
             </div>
 
