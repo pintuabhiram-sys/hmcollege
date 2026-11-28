@@ -1137,6 +1137,34 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
 @media(max-width: 640px) {
   #gallery { padding: 0; }
 }
+
+@keyframes announcement-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.announcement-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: announcement-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.announcement-bar:hover .announcement-marquee-track,
+.announcement-bar:focus-within .announcement-marquee-track,
+.announcement-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-marquee-track {
+    animation: none;
+  }
+}
 #courses { background: #fff; }
 #notices { background: var(--stone); }
 #campus { background: #fff; }
@@ -1988,5 +2016,38 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
     width: 100%;
   }
 }
+
+@keyframes announcement-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.announcement-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: announcement-marquee 34s linear infinite;
+}
+
+.announcement-ticker:hover .announcement-ticker-track,
+.announcement-ticker:focus-within .announcement-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-ticker-track {
+    animation: none;
+    width: 100%;
+  }
+  .announcement-ticker-clone {
+    display: none;
+  }
+}
+
 
 

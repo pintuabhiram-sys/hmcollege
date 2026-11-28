@@ -1040,6 +1040,23 @@ export default function App() {
               onOpenLightbox={setActiveLightboxSlide}
               isLightboxOpen={Boolean(activeLightboxSlide)}
               autoplayIntervalMs={4500}
+              announcements={[
+                {
+                  label: 'UG Admissions',
+                  text: 'CUFGP 2026–27 Admissions Open (UGCAP Code: HMC) — B.Sc AI Honours, Sciences, B.Com & PGCAP Master’s',
+                  onClick: () => setActiveNotice(ADMISSION_NOTICE)
+                },
+                {
+                  label: 'Postgraduate',
+                  text: 'PGCAP 2026 Admissions Open — M.Sc Psychology, Geography, Physics, M.Com Finance & MSW Disaster Management',
+                  onClick: () => setActiveNotice(POSTGRADUATE_NOTICE)
+                },
+                {
+                  label: 'University Ranks',
+                  text: 'Calicut University Rank Holders 2024–25 — 1st & 7th Rank in B.Sc IT and 2nd Rank in B.Sc Zoology',
+                  onClick: () => setActiveLightboxSlide(OFFICIAL_SLIDES[1])
+                }
+              ]}
             />
 
             <div className="wrap">
