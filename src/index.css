@@ -921,16 +921,14 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
 }
 
 .about-section {
-  padding: clamp(40px, 6vw, 72px) 0;
-  background: #f8fafc;
+  padding: 0;
+  background: #ffffff;
+  border-top: 2px solid #165338;
+  border-bottom: 2px solid #165338;
 }
 
 .about-section .pr {
-  background: #ffffff;
-  border: 2px solid #165338;
-  border-radius: 20px;
-  padding: clamp(24px, 4vw, 48px);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  padding-block: clamp(40px, 6vw, 72px);
 }
 
 .about-section .face {
