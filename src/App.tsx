@@ -13,7 +13,8 @@ import {
   AlertTriangle,
   Search,
   Phone,
-  Mail
+  Mail,
+  MapPin
 } from 'lucide-react';
 import SemesterFeesModal from './components/SemesterFeesModal';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
@@ -2420,13 +2421,14 @@ export default function App() {
                 <Mail size={16} aria-hidden="true" />
               </a>
               <a
-                href="/#apply"
-                className="site-footer-social-btn"
-                aria-label="Apply Now for 2026 Admissions"
-                title="Apply Now — 2026 Admissions"
-                onClick={(e) => { e.preventDefault(); openApplicationForm(); }}
+                href="https://www.google.com/maps/search/?api=1&query=H.M.%20College%20of%20Science%20and%20Technology%2C%20Manjeri%2C%20Kerala%20676122"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-footer-social-btn site-footer-maps-btn"
+                aria-label="View H.M. College on Google Maps"
+                title="Find us on Google Maps"
               >
-                <ArrowRight size={16} aria-hidden="true" />
+                <MapPin size={16} aria-hidden="true" />
               </a>
             </div>
 

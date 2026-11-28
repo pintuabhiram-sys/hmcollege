@@ -934,6 +934,12 @@ footer.site-footer,
   transform: translateY(-2px);
 }
 
+.site-footer-maps-btn:hover,
+.site-footer-maps-btn:focus-visible {
+  background: #34a853;
+  border-color: #34a853;
+}
+
 .site-footer-logo-wrap {
   display: inline-flex;
   align-items: center;
