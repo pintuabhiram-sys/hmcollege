@@ -2371,21 +2371,6 @@ export default function App() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-
-            <div className="site-footer-logo-wrap">
-              <div className="site-footer-logo-badge">
-                <img
-                  src="/logo.png"
-                  alt="H.M. College of Science and Technology, Manjeri Logo"
-                  loading="lazy"
-                  className="site-footer-logo-img"
-                />
-              </div>
-              <div className="site-footer-logo-text">
-                <strong>H.M. College</strong>
-                <span>Affiliated to University of Calicut</span>
-              </div>
-            </div>
           </div>
         </div>
 

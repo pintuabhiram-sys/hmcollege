@@ -984,7 +984,7 @@ footer.site-footer,
 
 .site-footer-mini-map-card {
   width: 100%;
-  margin-bottom: 12px;
+  margin-bottom: 0;
   overflow: hidden;
   border: 1px solid rgba(245, 158, 11, 0.45);
   border-radius: 12px;
@@ -994,53 +994,6 @@ footer.site-footer,
 
 .site-footer-mini-map-card iframe {
   max-width: 100%;
-}
-
-.site-footer-logo-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.site-footer-logo-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 8px;
-  border-radius: 10px;
-  background: #ffffff;
-  flex-shrink: 0;
-}
-
-.site-footer-logo-img {
-  height: 52px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.site-footer-logo-text {
-  display: grid;
-  gap: 2px;
-}
-
-.site-footer-logo-text strong {
-  color: #ffffff;
-  font-family: "Bricolage Grotesque", Figtree, sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.site-footer-logo-text span {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 12px;
-  line-height: 1.35;
 }
 
 .site-footer-bottom {
