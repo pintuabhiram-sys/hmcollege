@@ -1210,7 +1210,7 @@ export default function App() {
                     lineHeight: 1.65
                   }}
                 >
-                  At H.M College, we believe higher education should combine scientific rigor with genuine mentorship. Here in Mariyad, Manjeri, our students work in real laboratories, learn in small classes, and graduate prepared for successful careers.
+                  Education at H.M College goes beyond textbooks—combining the CUFGP Honours curriculum, modern science and computing labs, and dedicated faculty mentorship to shape the next generation of thinkers, innovators, and leaders.
                 </blockquote>
                 <p
                   className="sig principal-attribution"
