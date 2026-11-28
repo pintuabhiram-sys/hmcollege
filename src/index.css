@@ -2178,10 +2178,12 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 
 .nav-dropdown-menu {
   position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  min-width: 220px;
+  top: calc(100% + 18px);
+  left: 0;
+  right: auto;
+  transform: none;
+  min-width: 175px;
+  width: max-content;
   background: #ffffff;
   border: 1px solid rgba(18, 80, 63, 0.14);
   border-radius: 12px;
@@ -2191,17 +2193,17 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   visibility: hidden;
   pointer-events: none;
   z-index: 40;
-  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+  transition: opacity 180ms ease, visibility 180ms ease;
   transition-delay: 200ms;
 }
 
 .nav-dropdown-menu::before {
   content: "";
   position: absolute;
-  top: -8px;
+  top: -20px;
   left: 0;
   right: 0;
-  height: 10px;
+  height: 20px;
 }
 
 .nav-dropdown:hover .nav-dropdown-menu,
@@ -2209,7 +2211,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
+  transform: none;
   transition-delay: 0ms;
 }
 
