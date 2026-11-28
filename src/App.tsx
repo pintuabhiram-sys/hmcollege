@@ -1267,13 +1267,16 @@ export default function App() {
                   fill="none"
                   aria-hidden="true"
                 >
+                  <g className="face-accent-top-right">
                   {/* Top-right diagonal straight lines */}
                   <line x1="237.9" y1="68.2" x2="263.3" y2="42.7" stroke="#12503f" strokeWidth="7" strokeLinecap="round" />
                   <line x1="246.4" y1="76.7" x2="278.9" y2="44.1" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" />
                   <line x1="254.9" y1="85.1" x2="283.1" y2="56.9" stroke="#12503f" strokeWidth="7" strokeLinecap="round" />
                   <line x1="263.3" y1="93.6" x2="294.4" y2="62.5" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" />
                   <line x1="271.8" y1="102.1" x2="294.4" y2="79.5" stroke="#12503f" strokeWidth="7" strokeLinecap="round" />
+                  </g>
 
+                  <g className="face-accent-bottom-left">
                   {/* Bottom-left diagonal straight lines */}
                   <line x1="65.3" y1="232.2" x2="32.8" y2="264.8" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" />
                   <line x1="73.8" y1="240.7" x2="35.6" y2="278.9" stroke="#12503f" strokeWidth="7" strokeLinecap="round" />
@@ -1281,8 +1284,9 @@ export default function App() {
                   <line x1="90.8" y1="257.7" x2="51.2" y2="297.3" stroke="#12503f" strokeWidth="7" strokeLinecap="round" />
                   <line x1="99.3" y1="266.2" x2="68.2" y2="297.3" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" />
                   <line x1="107.8" y1="274.7" x2="80.9" y2="301.5" stroke="#12503f" strokeWidth="7" strokeLinecap="round" />
+                  </g>
                 </svg>
-                <div className="face">
+                <div className="face" tabIndex={0}>
                   <img
                     src="/principal.png"
                     alt="Mrs. Shabana (M.A.), Principal of H.M. College of Science and Technology, Manjeri"
