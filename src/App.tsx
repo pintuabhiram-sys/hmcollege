@@ -7,6 +7,8 @@ import {
   Award,
   Bell,
   GraduationCap,
+  BookOpen,
+  Building2,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
@@ -306,11 +308,11 @@ const POSTGRADUATE_NOTICE: NoticeDetails = {
 };
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'course' | 'portal' | 'apply'>('home');
-  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'portal' | 'contact' | 'apply'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'academics' | 'course' | 'portal' | 'apply'>('home');
+  const [activeNavItem, setActiveNavItem] = useState<'home' | 'academics' | 'portal' | 'contact' | 'apply'>('home');
   const hasUnsentApplicationRef = useRef(false);
-  const currentPageRef = useRef<'home' | 'course' | 'portal' | 'apply'>('home');
-  const navigateToRef = useRef<(page: 'home' | 'portal' | 'apply', anchor?: string) => void>(() => {});
+  const currentPageRef = useRef<'home' | 'academics' | 'course' | 'portal' | 'apply'>('home');
+  const navigateToRef = useRef<(page: 'home' | 'academics' | 'portal' | 'apply', anchor?: string) => void>(() => {});
   const backGuardArmedRef = useRef(false);
   const [showLeaveApplyModal, setShowLeaveApplyModal] = useState(false);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
@@ -419,33 +421,45 @@ export default function App() {
         setSelectedCourseInfo(matched);
         currentPageRef.current = 'course';
         setCurrentPage('course');
-        setActiveNavItem('courses');
+        setActiveNavItem('academics');
         window.requestAnimationFrame(() => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
         return;
       }
     }
-    const routePages: Record<string, 'portal' | 'apply' | undefined> = {
+    const routePages: Record<string, 'home' | 'academics' | 'portal' | 'apply' | undefined> = {
+      '/academics': 'academics',
+      '/courses': 'academics',
       '/student-portal': 'portal',
       '/portal': 'portal',
       '/apply': 'apply',
+      '#home': 'home',
+      '#academics': 'academics',
+      '#academics-programmes': 'academics',
+      '#academics-departments': 'academics',
+      '#courses': 'academics',
       '#student-portal': 'portal',
       '#portal': 'portal',
       '#apply': 'apply'
     };
-    const page: 'home' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
+    const page: 'home' | 'academics' | 'portal' | 'apply' = routePages[hash] || routePages[path] || 'home';
     currentPageRef.current = page;
     setCurrentPage(page);
 
     if (page !== 'home') {
       setActiveNavItem(page);
       window.requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (page === 'academics' && (hash === '#academics-programmes' || hash === '#courses')) {
+          document.getElementById('academics-programmes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (page === 'academics' && hash === '#academics-departments') {
+          document.getElementById('academics-departments')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
     } else {
-      const sectionItems: Record<string, 'home' | 'courses' | 'contact'> = {
-        '#courses': 'courses',
+      const sectionItems: Record<string, 'home' | 'contact'> = {
         '#contact': 'contact'
       };
       setActiveNavItem(sectionItems[hash] || 'home');
@@ -476,18 +490,17 @@ export default function App() {
     };
   }, [syncNavigationFromUrl]);
 
-  // Observe the hero and the two primary destinations on the home page.
+  // Observe the hero and the footer contact anchor on the home page.
   useEffect(() => {
     if (currentPage !== 'home') return;
 
-    const sectionItems: Array<[string, 'home' | 'courses' | 'contact']> = [
+    const sectionItems: Array<[string, 'home' | 'contact']> = [
       ['home', 'home'],
-      ['courses', 'courses'],
       ['contact', 'contact']
     ];
     const observedSections = sectionItems
       .map(([id, item]) => ({ element: document.getElementById(id), item }))
-      .filter((section): section is { element: HTMLElement; item: 'home' | 'courses' | 'contact' } => Boolean(section.element));
+      .filter((section): section is { element: HTMLElement; item: 'home' | 'contact' } => Boolean(section.element));
 
     if (!('IntersectionObserver' in window) || observedSections.length === 0) return;
 
@@ -539,9 +552,10 @@ export default function App() {
     if (whatsappSent) backGuardArmedRef.current = false;
   }, [whatsappSent]);
 
-  const navigateTo = (page: 'home' | 'portal' | 'apply', anchor?: string) => {
+  const navigateTo = (page: 'home' | 'academics' | 'portal' | 'apply', anchor?: string) => {
     const performNavigation = () => {
-      const routeHashes: Record<'portal' | 'apply', string> = {
+      const routeHashes: Record<'academics' | 'portal' | 'apply', string> = {
+        academics: anchor ? `#${anchor.replace(/^#/, '')}` : '#academics',
         portal: '#student-portal',
         apply: '#apply'
       };
@@ -559,11 +573,13 @@ export default function App() {
 
       currentPageRef.current = page;
       setCurrentPage(page);
-      setActiveNavItem(page === 'home' ? (anchor === 'courses' ? 'courses' : anchor === 'contact' ? 'contact' : 'home') : page);
+      setActiveNavItem(page === 'home' ? (anchor === 'contact' ? 'contact' : 'home') : page);
       setMenuOpen(false);
       window.requestAnimationFrame(() => {
         if (page === 'home') {
           document.getElementById(anchor?.replace(/^#/, '') || 'home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (page === 'academics' && anchor) {
+          document.getElementById(anchor.replace(/^#/, ''))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -592,7 +608,7 @@ export default function App() {
     setSelectedCourseInfo(course);
     currentPageRef.current = 'course';
     setCurrentPage('course');
-    setActiveNavItem('courses');
+    setActiveNavItem('academics');
     setMenuOpen(false);
     window.requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -845,13 +861,81 @@ export default function App() {
     setHighlightedCourseId(course.id);
     setMenuOpen(false);
     setMobileCoursesExpanded(false);
-    navigateTo('home', 'courses');
+    navigateTo('academics', 'academics-programmes');
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
       const card = document.querySelector<HTMLElement>(`[data-course-id="${course.id}"]`);
-      (card || document.getElementById('courses'))?.scrollIntoView({ behavior: 'smooth', block: card ? 'center' : 'start' });
+      (card || document.getElementById('academics-programmes'))?.scrollIntoView({ behavior: 'smooth', block: card ? 'center' : 'start' });
       window.setTimeout(() => setHighlightedCourseId((current) => current === course.id ? null : current), 2400);
     }));
   };
+
+  const ACADEMIC_DEPARTMENTS: Array<{
+    name: string;
+    stream: string;
+    focus: string;
+    courseIds: string[];
+  }> = [
+    {
+      name: 'Computer Science & AI',
+      stream: 'Science',
+      focus: 'Artificial intelligence, machine learning, cloud systems, cybersecurity, and full-stack software engineering.',
+      courseIds: ['bsc-ai', 'bsc-it']
+    },
+    {
+      name: 'Psychology',
+      stream: 'Science',
+      focus: 'Cognitive science, clinical counselling, neuropsychology, and experimental psychometrics laboratory practice.',
+      courseIds: ['bsc-psy', 'msc-psy']
+    },
+    {
+      name: 'Commerce & Management',
+      stream: 'Commerce',
+      focus: 'Corporate finance, fintech tools, Tally ERP, CA/CMA professional alignment, and financial econometrics.',
+      courseIds: ['bcom-fin', 'bcom-ca', 'bcom-prof', 'mcom-fin']
+    },
+    {
+      name: 'Physics',
+      stream: 'Science',
+      focus: 'Quantum mechanics, condensed matter physics, advanced optics, computational modeling, and electronics labs.',
+      courseIds: ['bsc-phy', 'msc-phy']
+    },
+    {
+      name: 'Chemistry',
+      stream: 'Science',
+      focus: 'Organic synthesis, analytical instrumentation, polymer chemistry, and green chemical laboratory methods.',
+      courseIds: ['bsc-chem']
+    },
+    {
+      name: 'Mathematics',
+      stream: 'Science',
+      focus: 'Linear algebra, real analysis, data modeling, graph theory, and quantitative mathematical computing.',
+      courseIds: ['bsc-math']
+    },
+    {
+      name: 'Geography',
+      stream: 'Science',
+      focus: 'Geomorphology, cartography, satellite remote sensing, GIS spatial analytics, and environmental fieldwork.',
+      courseIds: ['bsc-geo', 'msc-geo']
+    },
+    {
+      name: 'Geology',
+      stream: 'Science',
+      focus: 'Mineralogy, petrology, structural geology, paleontology, and geoscience field training across Kerala terrain.',
+      courseIds: ['bsc-geology']
+    },
+    {
+      name: 'Life Sciences (Botany & Zoology)',
+      stream: 'Science',
+      focus: 'Plant tissue culture, phytochemistry, cell biology, genetics, ecology, and regional biodiversity field studies.',
+      courseIds: ['bsc-botany', 'bsc-zoology']
+    },
+    {
+      name: 'Social Work',
+      stream: 'Social Work',
+      focus: 'Disaster preparedness, psychosocial rehabilitation, community outreach, and humanitarian relief logistics.',
+      courseIds: ['msw-dm']
+    }
+  ];
 
   const toggleGroupExpanded = (groupKey: string) => {
     setExpandedGroups((prev) => ({ ...prev, [groupKey]: !prev[groupKey] }));
@@ -967,15 +1051,15 @@ export default function App() {
               </li>
               <li className="nav-dropdown">
                 <a
-                  href="/#courses"
-                  className={`nav-link ${activeNavItem === 'courses' ? 'active' : ''}`}
-                  aria-current={activeNavItem === 'courses' ? 'location' : undefined}
+                  href="/#academics"
+                  className={`nav-link ${activeNavItem === 'academics' ? 'active' : ''}`}
+                  aria-current={activeNavItem === 'academics' ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
-                    navigateTo('home', 'courses');
+                    navigateTo('academics');
                   }}
                 >
-                  Courses
+                  Academics
                 </a>
                 <div className="nav-dropdown-menu" role="menu">
                   {[
@@ -991,7 +1075,7 @@ export default function App() {
                         onClick={() => {
                           handleSelectCourseTab(tab);
                           setMenuOpen(false);
-                          navigateTo('home', 'courses');
+                          navigateTo('academics', 'academics-programmes');
                         }}
                       >
                         <span className="nav-dropdown-label">{label}</span>
@@ -1019,7 +1103,7 @@ export default function App() {
                   className="nav-mobile-courses-toggle"
                   onClick={() => setMobileCoursesExpanded(!mobileCoursesExpanded)}
                 >
-                  Courses
+                  Academics
                   <span className="nav-mobile-courses-arrow" aria-hidden="true">
                     {mobileCoursesExpanded ? '▲' : '▼'}
                   </span>
@@ -1030,10 +1114,21 @@ export default function App() {
                       type="button"
                       className="nav-mobile-category"
                       onClick={() => {
+                        setMenuOpen(false);
+                        setMobileCoursesExpanded(false);
+                        navigateTo('academics');
+                      }}
+                    >
+                      Academics Overview &amp; Departments
+                    </button>
+                    <button
+                      type="button"
+                      className="nav-mobile-category"
+                      onClick={() => {
                         handleSelectCourseTab('UG');
                         setMenuOpen(false);
                         setMobileCoursesExpanded(false);
-                        navigateTo('home', 'courses');
+                        navigateTo('academics', 'academics-programmes');
                       }}
                     >
                       UG Courses
@@ -1059,7 +1154,7 @@ export default function App() {
                         handleSelectCourseTab('PG');
                         setMenuOpen(false);
                         setMobileCoursesExpanded(false);
-                        navigateTo('home', 'courses');
+                        navigateTo('academics', 'academics-programmes');
                       }}
                     >
                       PG Courses
@@ -1279,144 +1374,6 @@ export default function App() {
           </section>
 
           {/* ---------------------------------------------------------------------
-              COURSES SECTION (CUFGP 2024 HONOURS & POSTGRADUATE PROGRAMMES)
-              --------------------------------------------------------------------- */}
-          <section id="courses" className="band">
-            <div className="wrap">
-              {/* Header with Affiliation Badges & Course Search Bar */}
-              <div className="courses-header-bar">
-                <div>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                    <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: '99px', background: '#d1fae5', color: '#065f46', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                      CUFGP 2024 Honours Scheme
-                    </span>
-                    <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: '99px', background: '#fef3c7', color: '#92400e', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                      Affiliated to University of Calicut
-                    </span>
-                  </div>
-                  <h2 className="sh" style={{ margin: '4px 0 8px' }}>Academic Programmes</h2>
-                </div>
-
-                <div className="course-search-wrap" role="search">
-                  <Search className="course-search-icon" aria-hidden="true" />
-                  <input
-                    type="search"
-                    value={courseSearchQuery}
-                    onChange={(e) => setCourseSearchQuery(e.target.value)}
-                    placeholder="Search by programme name or category..."
-                    aria-label="Search academic programmes by name or category"
-                    className="course-search-input"
-                  />
-                  {courseSearchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setCourseSearchQuery('')}
-                      className="course-search-clear"
-                      aria-label="Clear course search"
-                    >
-                      <X className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Filter Tabs Bar */}
-              <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '18px' }}>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('all')}
-                  className={`btn ${homeCourseTab === 'all' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  All Programmes ({COURSES_SUMMARY.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('FYUGP_Science')}
-                  className={`btn ${homeCourseTab === 'FYUGP_Science' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  CUFGP Science Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Science').length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('FYUGP_Commerce')}
-                  className={`btn ${homeCourseTab === 'FYUGP_Commerce' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  CUFGP Commerce Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Commerce').length})
-                </button>
-<button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('UG')}
-                  className={`btn ${homeCourseTab === 'UG' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  UG Courses ({COURSES_SUMMARY.filter(c => c.degree === 'UG' || c.programType === 'FYUGP').length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectCourseTab('PG')}
-                  className={`btn ${homeCourseTab === 'PG' ? 'p' : 's'}`}
-                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
-                >
-                  Postgraduate Master&apos;s ({COURSES_SUMMARY.filter(c => c.degree === 'PG').length})
-                </button>
-              </div>
-
-              {normalizedCourseQuery && (
-                <p className="course-search-status" aria-live="polite">
-                  Showing {visibleTabCourseCount} {visibleTabCourseCount === 1 ? 'programme' : 'programmes'} for &ldquo;{courseSearchQuery.trim()}&rdquo;
-                </p>
-              )}
-
-              {/* Full-width programme categories with responsive card grids */}
-              {visibleTabCourseCount > 0 ? (
-                <div className="programme-groups">
-                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Science' || homeCourseTab === 'UG') &&
-                    renderProgrammeGroup(
-                      'science',
-                      homeCourseTab === 'FYUGP_Science' ? 'CUFGP Science Honours' : 'Science Honours (4-Year CUFGP)',
-                      scienceCourses,
-                      normalizedCourseQuery ? undefined : 6
-                    )}
-                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Commerce' || homeCourseTab === 'UG') &&
-                    renderProgrammeGroup('commerce', 'Commerce Honours (4-Year CUFGP)', commerceCourses)}
-                  {(homeCourseTab === 'all' || homeCourseTab === 'PG') &&
-                    renderProgrammeGroup('pg', 'Postgraduate Master’s Degrees (M.Sc / M.Com / MSW)', postgraduateCourses)}
-                </div>
-              ) : (
-                <div className="panel course-search-empty">
-                  <p>
-                    No programmes matched &ldquo;{courseSearchQuery.trim()}&rdquo;
-                    {homeCourseTab !== 'all' ? ' in the selected category.' : '.'}
-                  </p>
-                  <div className="course-search-empty-actions">
-                    {homeCourseTab !== 'all' && filteredAllCourses.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => handleSelectCourseTab('all')}
-                        className="btn s"
-                        style={{ padding: '8px 18px', fontSize: '13.5px', minHeight: '38px' }}
-                      >
-                        Show all matching programmes ({filteredAllCourses.length})
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setCourseSearchQuery('')}
-                      className="btn p"
-                      style={{ padding: '8px 18px', fontSize: '13.5px', minHeight: '38px' }}
-                    >
-                      Clear search
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* ---------------------------------------------------------------------
               NOTICE BOARD
               --------------------------------------------------------------------- */}
           <section id="notices">
@@ -1518,6 +1475,334 @@ export default function App() {
             </div>
           </section>
 
+        </main>
+      )}
+
+      {/* =====================================================================
+          PAGE VIEW: DEDICATED ACADEMICS PAGE
+          ===================================================================== */}
+      {currentPage === 'academics' && (
+        <main id="academics-page" className="academics-page">
+          <section className="academics-hero-band">
+            <div className="wrap">
+              <div className="academics-topbar">
+                <button
+                  type="button"
+                  onClick={() => navigateTo('home')}
+                  className="btn s course-detail-back"
+                >
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                  <span>Back to Home</span>
+                </button>
+                <nav className="academics-breadcrumb" aria-label="Breadcrumb">
+                  <a
+                    href="/#home"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('home');
+                    }}
+                  >
+                    Home
+                  </a>
+                  <span aria-hidden="true">/</span>
+                  <span>Academics</span>
+                </nav>
+              </div>
+
+              <div className="academics-header-grid">
+                <div>
+                  <p className="academics-kicker">
+                    CUFGP 2024 Honours Scheme · Affiliated to University of Calicut · UGCAP Code: HMC
+                  </p>
+                  <h1 className="academics-title">Academics &amp; Programmes</h1>
+                  <p className="academics-lead">
+                    Structured four-year undergraduate honours and postgraduate master&apos;s degrees across Science,
+                    Commerce, Computing, and Social Work at H.M. College of Science and Technology, Manjeri.
+                  </p>
+                  <div className="academics-header-actions">
+                    <a
+                      href="#academics-programmes"
+                      className="btn p"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        document.getElementById('academics-programmes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                    >
+                      <span>Browse All Programmes</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                    <a
+                      href="#academics-departments"
+                      className="btn s"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        document.getElementById('academics-departments')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                    >
+                      <span>Explore Departments</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="academics-stats-grid" aria-label="Academic overview">
+                  <div className="academics-stat-card">
+                    <span className="academics-stat-value tabular-nums">{ugCourses.length}</span>
+                    <span className="academics-stat-label">4-Year UG Honours Programmes</span>
+                  </div>
+                  <div className="academics-stat-card">
+                    <span className="academics-stat-value tabular-nums">{pgCourses.length}</span>
+                    <span className="academics-stat-label">Postgraduate Master&apos;s Degrees</span>
+                  </div>
+                  <div className="academics-stat-card">
+                    <span className="academics-stat-value tabular-nums">{ACADEMIC_DEPARTMENTS.length}</span>
+                    <span className="academics-stat-label">Academic Departments</span>
+                  </div>
+                  <div className="academics-stat-card">
+                    <span className="academics-stat-value tabular-nums">4-Year</span>
+                    <span className="academics-stat-label">CUFGP Honours &amp; 3-Year Exit</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="academics-highlights" className="academics-section">
+            <div className="wrap">
+              <div className="academics-section-head">
+                <div>
+                  <p className="academics-section-kicker">Academic Framework</p>
+                  <h2 className="sh">Curriculum Highlights</h2>
+                </div>
+                <p className="sub">
+                  Built on the University of Calicut CUFGP 2024 and PGCAP frameworks to unite core theory, laboratory practice, and research readiness.
+                </p>
+              </div>
+
+              <div className="academics-highlights-grid">
+                <article className="academics-highlight-card">
+                  <div className="academics-highlight-icon">
+                    <GraduationCap className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3>01. Four-Year CUFGP Honours Pathway</h3>
+                  <p>
+                    All 13 undergraduate programmes follow the Calicut University Four-Year Undergraduate Programme (CUFGP 2024) with flexible 3-year Degree exit and 4-year Honours or Honours with Research tracks.
+                  </p>
+                </article>
+
+                <article className="academics-highlight-card">
+                  <div className="academics-highlight-icon">
+                    <BookOpen className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3>02. Specialized Laboratories &amp; Fieldwork</h3>
+                  <p>
+                    Dedicated laboratories for AI &amp; Computing, Experimental Psychology, GIS &amp; Remote Sensing, Physics, Chemistry, Botany, and Zoology are paired with regional field surveys in Kerala terrain.
+                  </p>
+                </article>
+
+                <article className="academics-highlight-card">
+                  <div className="academics-highlight-icon">
+                    <Award className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3>03. Postgraduate &amp; Career Pathways</h3>
+                  <p>
+                    Five PGCAP Master&apos;s programmes (M.Sc., M.Com., MSW), CA/CMA aligned Commerce honours, Tally ERP training, and state e-Grantz scholarship eligibility across every degree stream.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section id="academics-departments" className="academics-section academics-section-tinted">
+            <div className="wrap">
+              <div className="academics-section-head">
+                <div>
+                  <p className="academics-section-kicker">Faculties &amp; Disciplines</p>
+                  <h2 className="sh">Academic Departments</h2>
+                </div>
+                <p className="sub">
+                  Select any programme inside a department to view detailed highlights, eligibility criteria, and admission options.
+                </p>
+              </div>
+
+              <div className="academics-departments-grid">
+                {ACADEMIC_DEPARTMENTS.map((dept) => {
+                  const deptCourses = dept.courseIds
+                    .map((id) => COURSES_SUMMARY.find((c) => c.id === id))
+                    .filter((c): c is CourseSummary => Boolean(c));
+
+                  return (
+                    <article key={dept.name} className="academics-dept-card">
+                      <div className="academics-dept-meta">
+                        <Building2 className="w-4 h-4" aria-hidden="true" />
+                        <span>{dept.stream}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{deptCourses.length} {deptCourses.length === 1 ? 'Programme' : 'Programmes'}</span>
+                      </div>
+                      <h3>{dept.name}</h3>
+                      <p>{dept.focus}</p>
+                      <div className="academics-dept-links">
+                        {deptCourses.map((course) => (
+                          <button
+                            key={course.id}
+                            type="button"
+                            className="academics-dept-course-btn"
+                            onClick={() => openCoursePage(course)}
+                          >
+                            <span>{course.name}</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        ))}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section id="academics-programmes" className="band academics-programmes-band">
+            <div className="wrap">
+              <div className="courses-header-bar">
+                <div>
+                  <p className="academics-section-kicker">Course Catalogue</p>
+                  <h2 className="sh" style={{ margin: '4px 0 8px' }}>All Academic Programmes</h2>
+                </div>
+
+                <div className="course-search-wrap" role="search">
+                  <Search className="course-search-icon" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={courseSearchQuery}
+                    onChange={(e) => setCourseSearchQuery(e.target.value)}
+                    placeholder="Search by programme name or category..."
+                    aria-label="Search academic programmes by name or category"
+                    className="course-search-input"
+                  />
+                  {courseSearchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setCourseSearchQuery('')}
+                      className="course-search-clear"
+                      aria-label="Clear course search"
+                    >
+                      <X className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="academics-filter-tabs" role="tablist" aria-label="Filter academic programmes">
+                <button
+                  type="button"
+                  onClick={() => handleSelectCourseTab('all')}
+                  className={`btn ${homeCourseTab === 'all' ? 'p' : 's'}`}
+                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
+                >
+                  All Programmes ({COURSES_SUMMARY.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectCourseTab('FYUGP_Science')}
+                  className={`btn ${homeCourseTab === 'FYUGP_Science' ? 'p' : 's'}`}
+                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
+                >
+                  CUFGP Science Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Science').length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectCourseTab('FYUGP_Commerce')}
+                  className={`btn ${homeCourseTab === 'FYUGP_Commerce' ? 'p' : 's'}`}
+                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
+                >
+                  CUFGP Commerce Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Commerce').length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectCourseTab('UG')}
+                  className={`btn ${homeCourseTab === 'UG' ? 'p' : 's'}`}
+                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
+                >
+                  UG Courses ({COURSES_SUMMARY.filter(c => c.degree === 'UG' || c.programType === 'FYUGP').length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectCourseTab('PG')}
+                  className={`btn ${homeCourseTab === 'PG' ? 'p' : 's'}`}
+                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
+                >
+                  Postgraduate Master&apos;s ({COURSES_SUMMARY.filter(c => c.degree === 'PG').length})
+                </button>
+              </div>
+
+              {normalizedCourseQuery && (
+                <p className="course-search-status" aria-live="polite">
+                  Showing {visibleTabCourseCount} {visibleTabCourseCount === 1 ? 'programme' : 'programmes'} for &ldquo;{courseSearchQuery.trim()}&rdquo;
+                </p>
+              )}
+
+              {visibleTabCourseCount > 0 ? (
+                <div className="programme-groups">
+                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Science' || homeCourseTab === 'UG') &&
+                    renderProgrammeGroup(
+                      'science',
+                      homeCourseTab === 'FYUGP_Science' ? 'CUFGP Science Honours' : 'Science Honours (4-Year CUFGP)',
+                      scienceCourses,
+                      normalizedCourseQuery || homeCourseTab !== 'all' ? undefined : 6
+                    )}
+                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Commerce' || homeCourseTab === 'UG') &&
+                    renderProgrammeGroup('commerce', 'Commerce Honours (4-Year CUFGP)', commerceCourses)}
+                  {(homeCourseTab === 'all' || homeCourseTab === 'PG') &&
+                    renderProgrammeGroup('pg', 'Postgraduate Master’s Degrees (M.Sc / M.Com / MSW)', postgraduateCourses)}
+                </div>
+              ) : (
+                <div className="panel course-search-empty">
+                  <p>
+                    No programmes matched &ldquo;{courseSearchQuery.trim()}&rdquo;
+                    {homeCourseTab !== 'all' ? ' in the selected category.' : '.'}
+                  </p>
+                  <div className="course-search-empty-actions">
+                    {homeCourseTab !== 'all' && filteredAllCourses.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectCourseTab('all')}
+                        className="btn s"
+                        style={{ padding: '8px 18px', fontSize: '13.5px', minHeight: '38px' }}
+                      >
+                        Show all matching programmes ({filteredAllCourses.length})
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setCourseSearchQuery('')}
+                      className="btn p"
+                      style={{ padding: '8px 18px', fontSize: '13.5px', minHeight: '38px' }}
+                    >
+                      Clear search
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="academics-bottom-bar">
+                <button
+                  type="button"
+                  onClick={() => navigateTo('home')}
+                  className="btn s"
+                >
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                  <span>Back to Home</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openApplicationForm()}
+                  className="btn p"
+                >
+                  <span>Apply for 2026–27 Admissions</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </section>
         </main>
       )}
 
@@ -2090,11 +2375,11 @@ export default function App() {
           <div className="course-detail-topbar">
             <button
               type="button"
-              onClick={() => navigateTo('home', 'courses')}
+              onClick={() => navigateTo('academics', 'academics-programmes')}
               className="btn s course-detail-back"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back to Courses</span>
+              <span>Back to Academics</span>
             </button>
           </div>
 
@@ -2182,11 +2467,11 @@ export default function App() {
               </li>
               <li>
                 <a
-                  href="/#courses"
+                  href="/#academics"
                   className="site-footer-link"
-                  onClick={(e) => { e.preventDefault(); navigateTo('home', 'courses'); }}
+                  onClick={(e) => { e.preventDefault(); navigateTo('academics'); }}
                 >
-                  Academic Programmes
+                  Academics &amp; Programmes
                 </a>
               </li>
 <li>
@@ -2225,12 +2510,12 @@ export default function App() {
             <ul className="site-footer-list">
               <li>
                 <a
-                  href="/#courses"
+                  href="/#academics-programmes"
                   className="site-footer-link"
                   onClick={(e) => {
                     e.preventDefault();
                     handleSelectCourseTab('FYUGP_Science');
-                    navigateTo('home', 'courses');
+                    navigateTo('academics', 'academics-programmes');
                   }}
                 >
                   CUFGP Science Honours
@@ -2238,12 +2523,12 @@ export default function App() {
               </li>
               <li>
                 <a
-                  href="/#courses"
+                  href="/#academics-programmes"
                   className="site-footer-link"
                   onClick={(e) => {
                     e.preventDefault();
                     handleSelectCourseTab('FYUGP_Commerce');
-                    navigateTo('home', 'courses');
+                    navigateTo('academics', 'academics-programmes');
                   }}
                 >
                   CUFGP Commerce Honours
@@ -2251,12 +2536,12 @@ export default function App() {
               </li>
               <li>
                 <a
-                  href="/#courses"
+                  href="/#academics-programmes"
                   className="site-footer-link"
                   onClick={(e) => {
                     e.preventDefault();
                     handleSelectCourseTab('PG');
-                    navigateTo('home', 'courses');
+                    navigateTo('academics', 'academics-programmes');
                   }}
                 >
                   Postgraduate Master&apos;s
