@@ -2212,6 +2212,34 @@ export default function App() {
           FOOTER
           --------------------------------------------------------------------- */}
       <footer id="contact" className="site-footer">
+        <div className="wrap site-footer-map-card">
+          <div className="site-footer-map-header">
+            <div className="site-footer-map-heading">
+              <span className="site-footer-map-eyebrow">Campus Location &amp; Directions</span>
+              <h2 className="site-footer-map-title">Campus Location — Alukkal, Mariyad, Manjeri</h2>
+            </div>
+            <a
+              href="https://maps.app.goo.gl/GBtVWg8jzjAc3us77"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer-map-cta"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
+          <div className="site-footer-map-frame">
+            <iframe
+              title="Interactive Google Map showing H.M. College of Science and Technology, Alukkal, Mariyad, Manjeri"
+              src="https://maps.google.com/maps?q=H.M.%20College%20of%20Science%20and%20Technology%2C%20Alukkal%2C%20Mariyad%2C%20Manjeri%2C%20Kerala%20676122&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="260"
+              style={{ border: 0, display: 'block' }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+
         <div className="wrap site-footer-grid">
           <div>
             <h3 className="site-footer-heading">Quick Links</h3>
@@ -2421,7 +2449,7 @@ export default function App() {
                 <Mail size={16} aria-hidden="true" />
               </a>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=H.M.%20College%20of%20Science%20and%20Technology%2C%20Manjeri%2C%20Kerala%20676122"
+                href="https://maps.app.goo.gl/GBtVWg8jzjAc3us77"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="site-footer-social-btn site-footer-maps-btn"
@@ -2431,6 +2459,15 @@ export default function App() {
                 <MapPin size={16} aria-hidden="true" />
               </a>
             </div>
+
+            <a
+              href="https://maps.app.goo.gl/GBtVWg8jzjAc3us77"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer-location-pill"
+            >
+              📍 View Campus Location
+            </a>
 
             <div className="site-footer-logo-wrap">
               <div className="site-footer-logo-badge">
