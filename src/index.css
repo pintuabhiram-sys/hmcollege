@@ -578,16 +578,12 @@ section {
   overflow: visible;
 }
 
-.face-accent-top-right,
-.face-accent-bottom-left {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .face-accent-top-right line,
 .face-accent-bottom-left line {
-  transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: view-box;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
 }
 
 .face img {
@@ -1347,14 +1343,11 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
 }
 
-.about-section .face-frame:hover .face-accent-top-right,
-.about-section .face-frame:focus-within .face-accent-top-right {
-  transform: translate(22px, -22px);
-}
-
-.about-section .face-frame:hover .face-accent-bottom-left,
-.about-section .face-frame:focus-within .face-accent-bottom-left {
-  transform: translate(-22px, 22px);
+.about-section .face-frame:hover .face-accent-top-right line,
+.about-section .face-frame:focus-within .face-accent-top-right line,
+.about-section .face-frame:hover .face-accent-bottom-left line,
+.about-section .face-frame:focus-within .face-accent-bottom-left line {
+  transform: rotate(-45deg) scaleX(1.25) rotate(45deg);
 }
 
 .about-section .face-frame:hover .face-accent-top-right line[stroke="#12503f"],
