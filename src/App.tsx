@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
+  Menu as MenuIcon,
   X,
   CheckCircle2,
   Printer,
@@ -1216,11 +1217,18 @@ export default function App() {
             </button>
             <button
               id="mb"
+              type="button"
+              className="nav-menu-toggle"
+              aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
               aria-controls="menu"
               onClick={() => setMenuOpen(!menuOpen)}
             >
-              {menuOpen ? 'Close' : 'Menu'}
+              {menuOpen ? (
+                <X className="nav-menu-toggle-icon" aria-hidden="true" />
+              ) : (
+                <MenuIcon className="nav-menu-toggle-icon" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
