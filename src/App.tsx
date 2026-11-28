@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
 import GreenTouchEffect from './components/GreenTouchEffect';
+import ScrollReveal from './components/ScrollReveal';
 import { COURSES_SUMMARY, CourseSummary } from './data/feeStructure';
 
 export type GallerySlide = CarouselSlide;
@@ -938,40 +939,43 @@ export default function App() {
     }
   ];
 
+  const revealDelay = (index: number) => (index % 4) * 80;
+
   const toggleGroupExpanded = (groupKey: string) => {
     setExpandedGroups((prev) => ({ ...prev, [groupKey]: !prev[groupKey] }));
   };
 
   const renderProgrammeCards = (courses: CourseSummary[]) => (
     <div className="course-card-grid">
-      {courses.map((course) => (
-        <button
-          key={course.id}
-          type="button"
-          className={`course-card${highlightedCourseId === course.id ? ' course-card-highlighted' : ''}`}
-          data-course-id={course.id}
-          onClick={() => openCoursePage(course)}
-          title="Click to view course specifications and fee details"
-        >
-          <div className="course-card-media">
-            <img
-              src={course.image}
-              alt={course.name}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-          <div className="course-card-top">
-            <span className="course-card-name">{course.name}</span>
-          </div>
-          <div className="course-card-tags">
-            <span className={`dept-tag dept-${course.category.toLowerCase().replace(/\s+/g, '-')}`}>
-              {course.category}
-            </span>
-          </div>
-          <p className="course-description line-clamp-2">{course.highlights}</p>
-          <span className="course-seats">{course.seats}</span>
-        </button>
+      {courses.map((course, index) => (
+        <ScrollReveal key={course.id} delay={revealDelay(index)}>
+          <button
+            type="button"
+            className={`course-card${highlightedCourseId === course.id ? ' course-card-highlighted' : ''}`}
+            data-course-id={course.id}
+            onClick={() => openCoursePage(course)}
+            title="Click to view course specifications and fee details"
+          >
+            <div className="course-card-media">
+              <img
+                src={course.image}
+                alt={course.name}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="course-card-top">
+              <span className="course-card-name">{course.name}</span>
+            </div>
+            <div className="course-card-tags">
+              <span className={`dept-tag dept-${course.category.toLowerCase().replace(/\s+/g, '-')}`}>
+                {course.category}
+              </span>
+            </div>
+            <p className="course-description line-clamp-2">{course.highlights}</p>
+            <span className="course-seats">{course.seats}</span>
+          </button>
+        </ScrollReveal>
       ))}
     </div>
   );
@@ -984,7 +988,9 @@ export default function App() {
 
     return (
       <div className="programme-group">
-        <h3>{title}</h3>
+        <ScrollReveal delay={0}>
+          <h3>{title}</h3>
+        </ScrollReveal>
         {renderProgrammeCards(visibleCourses)}
         {hasMore && (
           <div className="programme-more-wrap">
@@ -1323,6 +1329,7 @@ export default function App() {
               --------------------------------------------------------------------- */}
           <section id="about" className="about-section">
             <div className="wrap pr">
+              <ScrollReveal delay={0}>
               <div className="face-frame">
                 <svg
                   className="face-accent-lines"
@@ -1353,6 +1360,8 @@ export default function App() {
                   />
                 </div>
               </div>
+              </ScrollReveal>
+              <ScrollReveal delay={80}>
               <div>
                 <blockquote
                   className="principal-quote"
@@ -1378,6 +1387,7 @@ export default function App() {
                   Mrs. SHABANA (M.A.), Principal
                 </p>
               </div>
+              </ScrollReveal>
             </div>
           </section>
 
@@ -1386,9 +1396,12 @@ export default function App() {
               --------------------------------------------------------------------- */}
           <section id="notices">
             <div className="wrap">
+              <ScrollReveal delay={0}>
               <h2 className="sh">On the notice board</h2>
               <p className="sub">Pinned updates, newest first.</p>
+              </ScrollReveal>
               <div className="board">
+                <ScrollReveal delay={0}>
                 <div
                   className="note"
                   role="button"
@@ -1403,6 +1416,8 @@ export default function App() {
                   <br />
                   <small>UGCAP Code: HMC (2026-27)</small>
                 </div>
+                </ScrollReveal>
+                <ScrollReveal delay={80}>
                 <div
                   className="note"
                   role="button"
@@ -1419,6 +1434,8 @@ export default function App() {
                   <br />
                   <small>Click to view modules</small>
                 </div>
+                </ScrollReveal>
+                <ScrollReveal delay={160}>
                 <div
                   className="note"
                   role="button"
@@ -1433,6 +1450,8 @@ export default function App() {
                   <br />
                   <small>Office of Admissions</small>
                 </div>
+                </ScrollReveal>
+                <ScrollReveal delay={240}>
                 <div className="note" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[2]); } }} onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[2])}>
                   <span className="note-category">Achievements</span>
                   <b>Rank Holders 2024-25</b>
@@ -1440,6 +1459,7 @@ export default function App() {
                   <br />
                   <small>Click to view honours</small>
                 </div>
+                </ScrollReveal>
               </div>
             </div>
           </section>
@@ -1449,6 +1469,7 @@ export default function App() {
               --------------------------------------------------------------------- */}
           <section id="campus" className="band">
             <div className="wrap campus">
+              <ScrollReveal delay={0}>
               <div>
                 <h2 className="sh">Life on campus</h2>
                 <p className="sub">Everything a student needs is within the same grounds.</p>
@@ -1463,6 +1484,8 @@ export default function App() {
                   <li>High-speed Optical Wi-Fi</li>
                 </ul>
               </div>
+              </ScrollReveal>
+              <ScrollReveal delay={80}>
               <div
                 className="big"
                 role="button"
@@ -1480,6 +1503,7 @@ export default function App() {
                 />
                 <span>Alukkal, Mariyad Campus Facilities (Click to enlarge)</span>
               </div>
+              </ScrollReveal>
             </div>
           </section>
 
@@ -1576,6 +1600,7 @@ export default function App() {
 
           <section id="academics-highlights" className="academics-section">
             <div className="wrap">
+              <ScrollReveal delay={0}>
               <div className="academics-section-head">
                 <div>
                   <p className="academics-section-kicker">Academic Framework</p>
@@ -1585,8 +1610,10 @@ export default function App() {
                   Built on the University of Calicut CUFGP 2024 and PGCAP frameworks to unite core theory, laboratory practice, and research readiness.
                 </p>
               </div>
+              </ScrollReveal>
 
               <div className="academics-highlights-grid">
+                <ScrollReveal delay={0}>
                 <article className="academics-highlight-card">
                   <div className="academics-highlight-icon">
                     <GraduationCap className="w-5 h-5" aria-hidden="true" />
@@ -1596,7 +1623,8 @@ export default function App() {
                     All 13 undergraduate programmes follow the Calicut University Four-Year Undergraduate Programme (CUFGP 2024) with flexible 3-year Degree exit and 4-year Honours or Honours with Research tracks.
                   </p>
                 </article>
-
+                </ScrollReveal>
+                <ScrollReveal delay={80}>
                 <article className="academics-highlight-card">
                   <div className="academics-highlight-icon">
                     <BookOpen className="w-5 h-5" aria-hidden="true" />
@@ -1606,7 +1634,8 @@ export default function App() {
                     Dedicated laboratories for AI &amp; Computing, Experimental Psychology, GIS &amp; Remote Sensing, Physics, Chemistry, Botany, and Zoology are paired with regional field surveys in Kerala terrain.
                   </p>
                 </article>
-
+                </ScrollReveal>
+                <ScrollReveal delay={160}>
                 <article className="academics-highlight-card">
                   <div className="academics-highlight-icon">
                     <Award className="w-5 h-5" aria-hidden="true" />
@@ -1616,12 +1645,14 @@ export default function App() {
                     Five PGCAP Master&apos;s programmes (M.Sc., M.Com., MSW), CA/CMA aligned Commerce honours, Tally ERP training, and state e-Grantz scholarship eligibility across every degree stream.
                   </p>
                 </article>
+                </ScrollReveal>
               </div>
             </div>
           </section>
 
           <section id="academics-departments" className="academics-section academics-section-tinted">
             <div className="wrap">
+              <ScrollReveal delay={0}>
               <div className="academics-section-head">
                 <div>
                   <p className="academics-section-kicker">Faculties &amp; Disciplines</p>
@@ -1631,15 +1662,17 @@ export default function App() {
                   Select any programme inside a department to view detailed highlights, eligibility criteria, and admission options.
                 </p>
               </div>
+              </ScrollReveal>
 
               <div className="academics-departments-grid">
-                {ACADEMIC_DEPARTMENTS.map((dept) => {
+                {ACADEMIC_DEPARTMENTS.map((dept, index) => {
                   const deptCourses = dept.courseIds
                     .map((id) => COURSES_SUMMARY.find((c) => c.id === id))
                     .filter((c): c is CourseSummary => Boolean(c));
 
                   return (
-                    <article key={dept.name} className="academics-dept-card">
+                    <ScrollReveal key={dept.name} delay={revealDelay(index)}>
+                    <article className="academics-dept-card">
                       <div className="academics-dept-meta">
                         <Building2 className="w-4 h-4" aria-hidden="true" />
                         <span>{dept.stream}</span>
@@ -1662,6 +1695,7 @@ export default function App() {
                         ))}
                       </div>
                     </article>
+                    </ScrollReveal>
                   );
                 })}
               </div>
@@ -1670,6 +1704,7 @@ export default function App() {
 
           <section id="academics-programmes" className="band academics-programmes-band">
             <div className="wrap">
+              <ScrollReveal delay={0}>
               <div className="courses-header-bar">
                 <div>
                   <p className="academics-section-kicker">Course Catalogue</p>
@@ -1698,6 +1733,7 @@ export default function App() {
                   )}
                 </div>
               </div>
+              </ScrollReveal>
 
               <div className="academics-filter-tabs" role="tablist" aria-label="Filter academic programmes">
                 <button
@@ -2452,6 +2488,7 @@ export default function App() {
           --------------------------------------------------------------------- */}
       <footer id="contact" className="site-footer">
         <div className="wrap site-footer-grid">
+          <ScrollReveal delay={0}>
           <div>
             <h3 className="site-footer-heading">Quick Links</h3>
             <ul className="site-footer-list">
@@ -2512,7 +2549,8 @@ export default function App() {
               </li>
             </ul>
           </div>
-
+          </ScrollReveal>
+          <ScrollReveal delay={80}>
           <div>
             <h3 className="site-footer-heading">Explore</h3>
             <ul className="site-footer-list">
@@ -2584,7 +2622,8 @@ export default function App() {
               </li>
             </ul>
           </div>
-
+          </ScrollReveal>
+          <ScrollReveal delay={160}>
           <div>
             <h3 className="site-footer-heading">Contact Us</h3>
             <address className="site-footer-contact">
@@ -2609,7 +2648,8 @@ export default function App() {
               </div>
             </address>
           </div>
-
+          </ScrollReveal>
+          <ScrollReveal delay={240}>
           <div>
             <h3 className="site-footer-heading">Connect with us</h3>
             <div className="site-footer-socials" aria-label="Connect with H.M. College">
@@ -2680,6 +2720,7 @@ export default function App() {
               />
             </div>
           </div>
+          </ScrollReveal>
         </div>
 
         <div className="site-footer-bottom">

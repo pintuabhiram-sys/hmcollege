@@ -1672,6 +1672,16 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   height: 100%;
 }
 
+.academics-highlights-grid > .scroll-reveal,
+.academics-departments-grid > .scroll-reveal {
+  display: flex;
+  height: 100%;
+}
+
+.site-footer-grid > .scroll-reveal {
+  min-width: 0;
+}
+
 .course-card {
   width: 100%;
   min-width: 0;
@@ -2131,13 +2141,13 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .scroll-reveal.scroll-reveal-pending {
   opacity: 0;
-  transform: translate3d(0, 15px, 0);
+  transform: translate3d(0, 22px, 0);
   will-change: opacity, transform;
 }
 

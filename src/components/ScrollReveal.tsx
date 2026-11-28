@@ -4,8 +4,14 @@ interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
-  delayMs?: number;
+  /** Stagger delay in milliseconds: 0, 80, 160, or 240. */
+  delay?: number;
 }
+
+const OBSERVER_OPTIONS: IntersectionObserverInit = {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px',
+};
 
 const supportsRevealAnimation = (): boolean => {
   if (typeof window === 'undefined') return false;
@@ -18,13 +24,14 @@ export default function ScrollReveal({
   children,
   className = '',
   style,
-  delayMs = 0,
+  delay = 0,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [revealState, setRevealState] = useState<'visible' | 'pending' | 'revealed'>(() =>
     supportsRevealAnimation() ? 'pending' : 'visible'
   );
 
+  // Reveal immediately when the element is already inside the viewport on load.
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || revealState !== 'pending') return;
@@ -34,8 +41,7 @@ export default function ScrollReveal({
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.94) {
+    if (el.getBoundingClientRect().top <= window.innerHeight - 40) {
       setRevealState('revealed');
     }
   }, [revealState]);
@@ -52,17 +58,14 @@ export default function ScrollReveal({
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.94) {
+          if (entry.isIntersecting) {
             setRevealState('revealed');
             observer.unobserve(el);
             break;
           }
         }
       },
-      {
-        threshold: 0.01,
-        rootMargin: '0px 0px -24px 0px',
-      }
+      OBSERVER_OPTIONS
     );
 
     observer.observe(el);
@@ -90,8 +93,8 @@ export default function ScrollReveal({
         : '';
 
   const mergedStyle: React.CSSProperties | undefined =
-    delayMs > 0 && revealState !== 'visible'
-      ? { ...style, transitionDelay: `${delayMs}ms` }
+    delay > 0 && revealState !== 'visible'
+      ? { ...style, transitionDelay: `${delay}ms` }
       : style;
 
   return (
