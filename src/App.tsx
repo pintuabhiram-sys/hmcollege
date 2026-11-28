@@ -30,12 +30,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     title: 'HIMICON 2026 International Conference',
     subtitle: 'Celebrating Academic Excellence & Global Engagement at H.M College, Manjeri',
     alt: 'Illustrated auditorium stage at H.M. College during HIMICON 2026 International Conference, showing emerald curtains, a mountain-landscape presentation screen, and four speakers seated before the stage.',
-    imageFit: 'cover',
-    sceneLabels: [
-      { text: 'Campus', positionClass: 'left-[7%] top-[16%]' },
-      { text: 'Learning', positionClass: 'left-1/2 -translate-x-1/2 top-[15%]' },
-      { text: 'Student Life', positionClass: 'right-[7%] top-[16%]' }
-    ]
+    imageFit: 'cover'
   },
   {
     id: 2,
@@ -52,12 +47,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     title: 'Illustrated Campus View & Western Ghats',
     subtitle: 'A local illustration of the green landscape around H.M. College at Alukkal, Mariyad',
     alt: 'Illustrated aerial view of H.M. College at Alukkal, Mariyad, Manjeri, depicting the terracotta-roofed main academic building nestled among green Western Ghats hills, coconut palms, and a curved campus road.',
-    imageFit: 'cover',
-    sceneLabels: [
-      { text: 'Campus', positionClass: 'left-[9%] top-[15%]' },
-      { text: 'Learning', positionClass: 'left-1/2 -translate-x-1/2 top-[12%]' },
-      { text: 'Student Life', positionClass: 'right-[9%] top-[15%]' }
-    ]
+    imageFit: 'cover'
   },
   {
     id: 4,
@@ -65,12 +55,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     title: 'Academic Life, Laboratories & Central Library',
     subtitle: 'State-of-the-art science labs, central library, and student quadrangle.',
     alt: 'Illustrated science laboratory and learning space at H.M. College with tall sunlit windows, laboratory workbenches holding glass flasks, and student study tables.',
-    imageFit: 'cover',
-    sceneLabels: [
-      { text: 'Campus', positionClass: 'left-[9%] top-[15%]' },
-      { text: 'Learning', positionClass: 'left-1/2 -translate-x-1/2 top-[15%]' },
-      { text: 'Student Life', positionClass: 'right-[9%] top-[15%]' }
-    ]
+    imageFit: 'cover'
   },
   {
     id: 5,
@@ -78,12 +63,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     title: 'Sports Facilities & Campus Drive',
     subtitle: 'Multi-purpose Basketball Court, Campus Entrance Gate, and tree-lined campus road',
     alt: 'Illustrated campus sports grounds at H.M. College showing an outdoor green basketball court, basketball hoop, palm trees, and surrounding hills under a bright sky.',
-    imageFit: 'cover',
-    sceneLabels: [
-      { text: 'Campus', positionClass: 'left-[10%] top-[15%]' },
-      { text: 'Learning', positionClass: 'left-[45%] top-[20%]' },
-      { text: 'Student Life', positionClass: 'right-[12%] top-[34%]' }
-    ]
+    imageFit: 'cover'
   }
 ];
 

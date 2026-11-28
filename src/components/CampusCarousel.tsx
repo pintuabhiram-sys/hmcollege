@@ -1,11 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { ImageOff, Maximize2 } from 'lucide-react';
 
-export interface SceneLabel {
-  text: string;
-  positionClass: string;
-}
-
 export interface CarouselSlide {
   id: number;
   src: string;
@@ -14,7 +9,6 @@ export interface CarouselSlide {
   alt: string;
   imageFit?: 'cover' | 'contain';
   frameClassName?: string;
-  sceneLabels?: SceneLabel[];
 }
 
 interface CampusCarouselProps {
@@ -260,21 +254,6 @@ export default function CampusCarousel({
                           onError={() => handleImageError(slide.id)}
                           className={`w-full h-full ${fitClass} object-center block transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                         />
-                      )}
-
-                      {/* Subtle integrated scene labels inside the illustration */}
-                      {slide.sceneLabels && slide.sceneLabels.length > 0 && (
-                        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-                          {slide.sceneLabels.map((label) => (
-                            <span
-                              key={label.text}
-                              className={`absolute select-none inline-block px-2.5 py-1 rounded-md bg-[#faf9f6]/88 backdrop-blur-[2px] border border-[#12503f]/15 text-[#0d3d31] text-[11px] sm:text-[13px] font-semibold tracking-[0.02em] shadow-[0_2px_8px_rgba(13,61,49,0.08)] whitespace-nowrap ${label.positionClass}`}
-                              style={{ fontFamily: '"Bricolage Grotesque", Figtree, sans-serif' }}
-                            >
-                              {label.text}
-                            </span>
-                          ))}
-                        </div>
                       )}
                     </div>
 
