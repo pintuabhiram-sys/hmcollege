@@ -356,7 +356,14 @@ export default function CampusCarousel({
             aria-label="Previous slide"
             onClick={goToPrev}
           >
-            <ChevronLeft className="carousel-nav-icon" aria-hidden="true" />
+            <ChevronLeft
+              className="carousel-nav-icon"
+              aria-hidden="true"
+              stroke="#ffffff"
+              strokeWidth={2.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </button>
           <button
             type="button"
@@ -364,7 +371,14 @@ export default function CampusCarousel({
             aria-label="Next slide"
             onClick={goToNext}
           >
-            <ChevronRight className="carousel-nav-icon" aria-hidden="true" />
+            <ChevronRight
+              className="carousel-nav-icon"
+              aria-hidden="true"
+              stroke="#ffffff"
+              strokeWidth={2.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </button>
         </div>
       </div>

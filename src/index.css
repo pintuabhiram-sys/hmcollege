@@ -395,47 +395,56 @@ nav a:hover, nav button:hover {
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: rgba(15, 23, 42, 0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
   color: #ffffff;
   cursor: pointer;
   z-index: 25;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
-  transition: background-color 180ms ease, transform 180ms ease,
-    box-shadow 180ms ease, border-color 180ms ease;
+  box-shadow: none;
+  transition: transform 180ms ease;
 }
 
 .carousel-nav-btn:hover,
 .carousel-nav-btn:focus-visible {
-  background: #0f5132;
-  border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-50%) scale(1.06);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.32);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: translateY(-50%) scale(1.15);
 }
 
 .carousel-nav-prev {
-  left: 18px;
+  left: 16px;
 }
 
 .carousel-nav-next {
-  right: 18px;
+  right: 16px;
 }
 
 .carousel-nav-icon {
-  width: 20px;
-  height: 20px;
-  stroke-width: 2.4;
+  display: block;
+  width: 30px;
+  height: 30px;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9))
+    drop-shadow(0 0 3px rgba(0, 0, 0, 0.65));
+  transition: filter 180ms ease;
+}
+
+.carousel-nav-btn:hover .carousel-nav-icon,
+.carousel-nav-btn:focus-visible .carousel-nav-icon {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9))
+    drop-shadow(0 0 3px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 8px rgba(242, 184, 75, 0.95))
+    drop-shadow(0 0 14px rgba(255, 255, 255, 0.55));
 }
 
 @media (max-width: 640px) {
-  .carousel-nav-btn {
-    width: 36px;
-    height: 36px;
-  }
-
   .carousel-nav-prev {
     left: 10px;
   }
@@ -445,8 +454,8 @@ nav a:hover, nav button:hover {
   }
 
   .carousel-nav-icon {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
   }
 }
 
