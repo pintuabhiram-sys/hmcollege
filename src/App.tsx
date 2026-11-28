@@ -317,6 +317,7 @@ export default function App() {
   const [activeNotice, setActiveNotice] = useState<NoticeDetails | null>(null);
   const noticeModalRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileCoursesExpanded, setMobileCoursesExpanded] = useState(false);
   const [selectedCourseInfo, setSelectedCourseInfo] = useState<CourseSummary | null>(null);
   const [homeCourseTab, setHomeCourseTab] = useState<'all' | 'UG' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG'>('all');
   const [courseSearchQuery, setCourseSearchQuery] = useState('');
@@ -815,6 +816,11 @@ export default function App() {
     (course) => course.degree === 'UG' || course.programType === 'FYUGP'
   );
 
+  const ugCourses = COURSES_SUMMARY.filter(
+    (course) => course.degree === 'UG' || course.programType === 'FYUGP'
+  );
+  const pgCourses = COURSES_SUMMARY.filter((course) => course.degree === 'PG');
+
   const visibleTabCourseCount =
     homeCourseTab === 'UG'
       ? scienceCourses.length + commerceCourses.length
@@ -953,74 +959,145 @@ export default function App() {
                   }}
                 >
                   Courses
-                  <ChevronDown className="nav-dropdown-caret" aria-hidden="true" />
                 </a>
                 <div className="nav-dropdown-menu" role="menu">
                   <button
                     type="button"
-                    className="nav-dropdown-item"
+                    className="nav-dropdown-item nav-dropdown-parent"
                     onClick={() => {
                       handleSelectCourseTab('UG');
                       setMenuOpen(false);
                       navigateTo('home', 'courses');
                     }}
+                    onMouseEnter={() => setMobileCoursesExpanded(false)}
                   >
-                    <span className="nav-dropdown-icon" aria-hidden="true">
-                      <GraduationCap className="w-4 h-4" />
-                    </span>
-                    <span className="nav-dropdown-copy">
-                      <strong>UG Courses</strong>
-                      <small>4-Year CUFGP Honours (B.Sc. &amp; B.Com. Programmes)</small>
+                    <span className="nav-dropdown-label">UG Courses</span>
+                    <span className="nav-dropdown-indicator" aria-hidden="true">
+                      &rsaquo;
                     </span>
                   </button>
+                  <div
+                    className="nav-dropdown-flyout nav-dropdown-flyout-ug"
+                    role="menu"
+                  >
+                    {ugCourses.map((course) => (
+                      <button
+                        key={course.id}
+                        type="button"
+                        className="nav-dropdown-course-item"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          openCoursePage(course);
+                        }}
+                      >
+                        {course.name}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
-                    className="nav-dropdown-item"
+                    className="nav-dropdown-item nav-dropdown-parent"
                     onClick={() => {
                       handleSelectCourseTab('PG');
                       setMenuOpen(false);
                       navigateTo('home', 'courses');
                     }}
+                    onMouseEnter={() => setMobileCoursesExpanded(false)}
                   >
-                    <span className="nav-dropdown-icon" aria-hidden="true">
-                      <Award className="w-4 h-4" />
-                    </span>
-                    <span className="nav-dropdown-copy">
-                      <strong>PG Courses</strong>
-                      <small>Postgraduate Master&apos;s (M.Sc., M.Com. &amp; MSW)</small>
+                    <span className="nav-dropdown-label">PG Courses</span>
+                    <span className="nav-dropdown-indicator" aria-hidden="true">
+                      &rsaquo;
                     </span>
                   </button>
+                  <div
+                    className="nav-dropdown-flyout nav-dropdown-flyout-pg"
+                    role="menu"
+                  >
+                    {pgCourses.map((course) => (
+                      <button
+                        key={course.id}
+                        type="button"
+                        className="nav-dropdown-course-item"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          openCoursePage(course);
+                        }}
+                      >
+                        {course.name}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </li>
-              <li className="nav-sublink">
-                <a
-                  href="/#courses"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSelectCourseTab('UG');
-                    setMenuOpen(false);
-                    navigateTo('home', 'courses');
-                  }}
+              <li className="nav-mobile-courses-wrap" style={{ display: menuOpen ? 'block' : 'none' }}>
+                <button
+                  type="button"
+                  className="nav-mobile-courses-toggle"
+                  onClick={() => setMobileCoursesExpanded(!mobileCoursesExpanded)}
                 >
-                  UG Courses
-                </a>
+                  Courses
+                  <span className="nav-mobile-courses-arrow" aria-hidden="true">
+                    {mobileCoursesExpanded ? '▲' : '▼'}
+                  </span>
+                </button>
+                {mobileCoursesExpanded && (
+                  <div className="nav-mobile-courses-panel">
+                    <button
+                      type="button"
+                      className="nav-mobile-category"
+                      onClick={() => {
+                        handleSelectCourseTab('UG');
+                        setMenuOpen(false);
+                        setMobileCoursesExpanded(false);
+                        navigateTo('home', 'courses');
+                      }}
+                    >
+                      UG Courses
+                    </button>
+                    {mobileCoursesExpanded && ugCourses.map((course) => (
+                      <button
+                        key={course.id}
+                        type="button"
+                        className="nav-mobile-course"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          setMobileCoursesExpanded(false);
+                          openCoursePage(course);
+                        }}
+                      >
+                        {course.name}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className="nav-mobile-category"
+                      onClick={() => {
+                        handleSelectCourseTab('PG');
+                        setMenuOpen(false);
+                        setMobileCoursesExpanded(false);
+                        navigateTo('home', 'courses');
+                      }}
+                    >
+                      PG Courses
+                    </button>
+                    {mobileCoursesExpanded && pgCourses.map((course) => (
+                      <button
+                        key={course.id}
+                        type="button"
+                        className="nav-mobile-course"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          setMobileCoursesExpanded(false);
+                          openCoursePage(course);
+                        }}
+                      >
+                        {course.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </li>
-              <li className="nav-sublink">
-                <a
-                  href="/#courses"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSelectCourseTab('PG');
-                    setMenuOpen(false);
-                    navigateTo('home', 'courses');
-                  }}
-                >
-                  PG Courses
-                </a>
-              </li>
-<li>
+              <li>
                 <a
                   href="/#student-portal"
                   className={`nav-link ${activeNavItem === 'portal' ? 'active' : ''}`}

@@ -2063,30 +2063,17 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   list-style: none;
 }
 
-.nav-dropdown-caret {
-  width: 16px;
-  height: 16px;
-  margin-left: 4px;
-  vertical-align: middle;
-  transition: transform 180ms ease;
-}
-
-.nav-dropdown:hover .nav-dropdown-caret,
-.nav-dropdown:focus-within .nav-dropdown-caret {
-  transform: rotate(180deg);
-}
-
 .nav-dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%) translateY(6px);
-  min-width: 270px;
+  min-width: 220px;
   background: #ffffff;
   border: 1px solid rgba(18, 80, 63, 0.14);
   border-radius: 12px;
   box-shadow: 0 18px 44px rgba(17, 24, 39, 0.14);
-  padding: 8px;
+  padding: 6px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -2117,8 +2104,9 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   width: 100%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: none;
   background: transparent;
   border-radius: 8px;
@@ -2132,64 +2120,164 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   background: #eef7f0;
 }
 
-.nav-dropdown-icon {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: #e7f1eb;
+.nav-dropdown-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nav-dropdown-indicator {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Level-2 flyout lists */
+.nav-dropdown-flyout {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  min-width: 240px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid rgba(18, 80, 63, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(17, 24, 39, 0.14);
+  padding: 6px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 50;
+  transform: translateX(8px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+}
+
+.nav-dropdown-flyout::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 6px 6px 0;
+  border-color: transparent rgba(18, 80, 63, 0.14) transparent transparent;
+}
+
+.nav-dropdown-parent:hover .nav-dropdown-flyout,
+.nav-dropdown-parent:focus-within .nav-dropdown-flyout {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition-delay: 0ms;
+}
+
+.nav-dropdown-course-item {
+  width: 100%;
+  display: block;
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13.5px;
+  color: #374151;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-dropdown-course-item:hover,
+.nav-dropdown-course-item:focus-visible {
+  background: #eef7f0;
   color: #12503f;
-  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.nav-dropdown-item:hover .nav-dropdown-icon,
-.nav-dropdown-item:focus-visible .nav-dropdown-icon {
-  background: #12503f;
-  color: #ffffff;
+/* Mobile hamburger: hide hover dropdown */
+.nav-dropdown-menu {
+  display: none !important;
 }
 
-.nav-dropdown-copy {
+/* Mobile courses expandable panel */
+.nav-mobile-courses-wrap {
+  display: none;
+  list-style: none;
+}
+
+.nav-mobile-courses-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  transition: background-color 160ms ease;
+}
+
+.nav-mobile-courses-toggle:hover {
+  background: #f3f4f6;
+}
+
+.nav-mobile-courses-arrow {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.nav-mobile-courses-panel {
+  padding: 0 8px 12px;
   display: grid;
   gap: 2px;
-  min-width: 0;
 }
 
-.nav-dropdown-copy strong {
-  font-size: 14.5px;
-  font-weight: 700;
+.nav-mobile-category {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border: none;
+  background: #f9fafb;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
   color: #111827;
-  line-height: 1.2;
+  transition: background-color 160ms ease;
 }
 
-.nav-dropdown-copy small {
-  font-size: 12px;
-  font-weight: 500;
-  color: #6b7280;
-  line-height: 1.35;
+.nav-mobile-category:hover {
+  background: #eef7f0;
 }
 
-.nav-dropdown-item:hover .nav-dropdown-copy strong {
+.nav-mobile-course {
+  width: 100%;
+  display: block;
+  padding: 7px 16px 7px 32px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-mobile-course:hover {
+  background: #eef7f0;
   color: #12503f;
-}
-
-.nav-sublink {
-  display: none;
 }
 
 @media (max-width: 1080px) {
-  .nav-sublink {
+  .nav-mobile-courses-wrap {
     display: list-item;
-  }
-
-  .nav-sublink a {
-    padding-left: 28px !important;
-    font-size: 15px;
-    color: #4b5563;
-  }
-
-  .nav-dropdown-menu {
-    display: none !important;
   }
 }
