@@ -322,6 +322,7 @@ export default function App() {
   const [homeCourseTab, setHomeCourseTab] = useState<'all' | 'UG' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG'>('all');
   const [courseSearchQuery, setCourseSearchQuery] = useState('');
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+  const [highlightedCourseId, setHighlightedCourseId] = useState<string | null>(null);
 
   // Gallery slider state
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
@@ -837,6 +838,21 @@ export default function App() {
     setExpandedGroups({});
   };
 
+  const selectNavCourse = (course: CourseSummary) => {
+    setCourseSearchQuery('');
+    setHomeCourseTab(course.degree === 'PG' ? 'PG' : 'UG');
+    setExpandedGroups({ science: true, commerce: true, pg: true });
+    setHighlightedCourseId(course.id);
+    setMenuOpen(false);
+    setMobileCoursesExpanded(false);
+    navigateTo('home', 'courses');
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const card = document.querySelector<HTMLElement>(`[data-course-id="${course.id}"]`);
+      (card || document.getElementById('courses'))?.scrollIntoView({ behavior: 'smooth', block: card ? 'center' : 'start' });
+      window.setTimeout(() => setHighlightedCourseId((current) => current === course.id ? null : current), 2400);
+    }));
+  };
+
   const toggleGroupExpanded = (groupKey: string) => {
     setExpandedGroups((prev) => ({ ...prev, [groupKey]: !prev[groupKey] }));
   };
@@ -847,7 +863,8 @@ export default function App() {
         <button
           key={course.id}
           type="button"
-          className="course-card"
+          className={`course-card${highlightedCourseId === course.id ? ' course-card-highlighted' : ''}`}
+          data-course-id={course.id}
           onClick={() => openCoursePage(course)}
           title="Click to view course specifications and fee details"
         >
@@ -986,7 +1003,7 @@ export default function App() {
                             type="button"
                             className="nav-dropdown-course-item"
                             role="menuitem"
-                            onClick={() => openCoursePage(course)}
+                            onClick={() => selectNavCourse(course)}
                           >
                             {course.name}
                           </button>

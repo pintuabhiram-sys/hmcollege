@@ -2153,7 +2153,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   pointer-events: none;
   z-index: 40;
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
-  transition-delay: 150ms;
+  transition-delay: 200ms;
 }
 
 .nav-dropdown-menu::before {
@@ -2205,10 +2205,10 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 .nav-dropdown-flyout {
   position: absolute;
   top: 0;
-  right: 100%;
-  margin-right: 4px;
-  min-width: 240px;
-  max-height: min(360px, calc(100vh - 140px));
+  left: 100%;
+  min-width: 290px;
+  max-width: min(310px, calc(100vw - 24px));
+  max-height: 70vh;
   overflow-y: auto;
   background: #ffffff;
   border: 1px solid rgba(18, 80, 63, 0.14);
@@ -2221,16 +2221,37 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   z-index: 50;
   transform: translateX(8px);
   transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+  transition-delay: 200ms;
+}
+
+.nav-dropdown-parent {
+  position: relative;
+}
+
+.nav-dropdown-flyout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: 10px;
+  height: 100%;
+  background: transparent;
+  pointer-events: auto;
 }
 
 .nav-dropdown-parent:hover .nav-dropdown-flyout,
 .nav-dropdown-parent:focus-within .nav-dropdown-flyout,
-.nav-dropdown-flyout:hover,
-.nav-dropdown-parent:focus-within .nav-dropdown-flyout {
+.nav-dropdown-flyout:hover {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateX(0);
+  transition-delay: 0ms;
+}
+
+.nav-dropdown-parent:hover .nav-dropdown-flyout,
+.nav-dropdown-parent:focus-within .nav-dropdown-flyout,
+.nav-dropdown-flyout:hover {
   transition-delay: 0ms;
 }
 
@@ -2250,8 +2271,13 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 
 .nav-dropdown-course-item:hover,
 .nav-dropdown-course-item:focus-visible {
-  background: linear-gradient(90deg, #e9f5ef, #fff8e8);
+  background: linear-gradient(90deg, #dff3e9, #fff1cd);
   color: #12503f;
+}
+
+.course-card-highlighted {
+  border-color: #c99a27;
+  box-shadow: 0 0 0 3px rgba(201, 154, 39, .25), 0 14px 28px rgba(17, 24, 39, .11);
 }
 
 /* Mobile courses expandable panel */
