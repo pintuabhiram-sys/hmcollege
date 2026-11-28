@@ -1262,9 +1262,9 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
   50% { transform: translateY(-5px) rotate(3deg); }
 }
 
-#gallery { background: var(--stone) !important; padding: 36px 0; }
+#gallery { background: var(--stone) !important; padding: 0; }
 @media(max-width: 640px) {
-  #gallery { padding: 28px 0; }
+  #gallery { padding: 0; }
 }
 #courses { background: #fff; }
 #notices { background: var(--stone); }
