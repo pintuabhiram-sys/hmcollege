@@ -323,7 +323,6 @@ export default function App() {
   const [homeCourseTab, setHomeCourseTab] = useState<'all' | 'UG' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG'>('all');
   const [courseSearchQuery, setCourseSearchQuery] = useState('');
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
-  const [highlightedCourseId, setHighlightedCourseId] = useState<string | null>(null);
 
   // Gallery slider state
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
@@ -598,18 +597,36 @@ export default function App() {
   navigateToRef.current = navigateTo;
 
   const openCoursePage = (course: CourseSummary) => {
-    const destination = `/#course-${course.id}`;
-    const currentUrl = `${window.location.pathname}${window.location.hash}`;
-    if (currentUrl !== destination) window.history.pushState({}, '', destination);
+    const performOpenCourse = () => {
+      const destination = `/#course-${course.id}`;
+      const currentUrl = `${window.location.pathname}${window.location.hash}`;
+      if (currentUrl !== destination) window.history.pushState({}, '', destination);
 
-    setSelectedCourseInfo(course);
-    currentPageRef.current = 'course';
-    setCurrentPage('course');
-    setActiveNavItem('academics');
-    setMenuOpen(false);
-    window.requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+      setSelectedCourseInfo(course);
+      currentPageRef.current = 'course';
+      setCurrentPage('course');
+      setActiveNavItem('academics');
+      setMenuOpen(false);
+      setMobileCoursesExpanded(false);
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    };
+
+    if (hasUnsentApplicationRef.current && currentPageRef.current === 'apply') {
+      setPendingNavAction(() => () => {
+        backGuardArmedRef.current = false;
+        setShowLeaveApplyModal(false);
+        performOpenCourse();
+      });
+      setShowLeaveApplyModal(true);
+      return;
+    }
+
+    performOpenCourse();
   };
 
   const openApplicationForm = (programmeId?: string) => {
@@ -851,21 +868,6 @@ export default function App() {
     setExpandedGroups({});
   };
 
-  const selectNavCourse = (course: CourseSummary) => {
-    setCourseSearchQuery('');
-    setHomeCourseTab(course.degree === 'PG' ? 'PG' : 'UG');
-    setExpandedGroups({ science: true, commerce: true, pg: true });
-    setHighlightedCourseId(course.id);
-    setMenuOpen(false);
-    setMobileCoursesExpanded(false);
-    navigateTo('academics', 'academics-programmes');
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
-      const card = document.querySelector<HTMLElement>(`[data-course-id="${course.id}"]`);
-      (card || document.getElementById('academics-programmes'))?.scrollIntoView({ behavior: 'smooth', block: card ? 'center' : 'start' });
-      window.setTimeout(() => setHighlightedCourseId((current) => current === course.id ? null : current), 2400);
-    }));
-  };
-
   const revealDelay = (index: number) => (index % 4) * 80;
 
   const toggleGroupExpanded = (groupKey: string) => {
@@ -878,7 +880,7 @@ export default function App() {
         <ScrollReveal key={course.id} delay={revealDelay(index)}>
           <button
             type="button"
-            className={`course-card${highlightedCourseId === course.id ? ' course-card-highlighted' : ''}`}
+            className="course-card"
             data-course-id={course.id}
             onClick={() => openCoursePage(course)}
             title="Click to view course specifications and fee details"
@@ -1022,7 +1024,7 @@ export default function App() {
                             type="button"
                             className="nav-dropdown-course-item"
                             role="menuitem"
-                            onClick={() => selectNavCourse(course)}
+                            onClick={() => openCoursePage(course)}
                           >
                             {course.name}
                           </button>
