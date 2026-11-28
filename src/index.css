@@ -563,11 +563,6 @@ section {
   padding: 0;
   overflow: hidden;
   cursor: pointer;
-  will-change: transform;
-  transform: translateY(0) scale(1);
-  transition:
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 12px 28px rgba(18, 80, 63, 0.16);
   border: 3px solid var(--green);
 }
@@ -587,7 +582,12 @@ section {
 .face-accent-bottom-left {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.face-accent-top-right line,
+.face-accent-bottom-left line {
+  transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .face img {
@@ -598,7 +598,6 @@ section {
   object-position: 55% 18%;
   border-radius: 50%;
   transform: scale(1.14);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 blockquote {
@@ -1348,28 +1347,28 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
 }
 
-.about-section .face-frame:hover .face,
-.about-section .face-frame:focus-within .face {
-  z-index: 10;
-  transform: translateY(-8px) scale(1.09);
-  box-shadow:
-    0 24px 44px -10px rgba(15, 23, 42, 0.28),
-    0 10px 20px -6px rgba(15, 81, 50, 0.2);
-}
-
-.about-section .face-frame:hover .face img,
-.about-section .face-frame:focus-within .face img {
-  transform: scale(1.18);
-}
-
 .about-section .face-frame:hover .face-accent-top-right,
 .about-section .face-frame:focus-within .face-accent-top-right {
-  transform: translate(12px, -12px) scale(1.24);
+  transform: translate(22px, -22px);
 }
 
 .about-section .face-frame:hover .face-accent-bottom-left,
 .about-section .face-frame:focus-within .face-accent-bottom-left {
-  transform: translate(-12px, 12px) scale(1.24);
+  transform: translate(-22px, 22px);
+}
+
+.about-section .face-frame:hover .face-accent-top-right line[stroke="#12503f"],
+.about-section .face-frame:focus-within .face-accent-top-right line[stroke="#12503f"],
+.about-section .face-frame:hover .face-accent-bottom-left line[stroke="#12503f"],
+.about-section .face-frame:focus-within .face-accent-bottom-left line[stroke="#12503f"] {
+  filter: brightness(1.18) drop-shadow(0 0 8px rgba(16, 185, 129, 0.75));
+}
+
+.about-section .face-frame:hover .face-accent-top-right line[stroke="#f2b84b"],
+.about-section .face-frame:focus-within .face-accent-top-right line[stroke="#f2b84b"],
+.about-section .face-frame:hover .face-accent-bottom-left line[stroke="#f2b84b"],
+.about-section .face-frame:focus-within .face-accent-bottom-left line[stroke="#f2b84b"] {
+  filter: brightness(1.2) drop-shadow(0 0 8px rgba(245, 158, 11, 0.8));
 }
 
 .about-section blockquote,
