@@ -26,6 +26,15 @@ export type GallerySlide = CarouselSlide;
 export const OFFICIAL_SLIDES: GallerySlide[] = [
   {
     id: 1,
+    src: '/campus-entrance.png',
+    title: 'H.M. College of Science and Technology, Manjeri',
+    subtitle: 'Main Academic Block & Campus Entrance — Alukkal, Mariyad, Manjeri',
+    alt: 'Main entrance and academic building of H.M. College of Science and Technology, Manjeri',
+    imageFit: 'cover',
+    imagePosition: 'center 45%'
+  },
+  {
+    id: 2,
     src: '/images/gallery-conference.svg',
     title: 'HIMICON 2026 International Conference',
     subtitle: 'Celebrating Academic Excellence & Global Engagement at H.M College, Manjeri',
@@ -33,7 +42,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     imageFit: 'cover'
   },
   {
-    id: 2,
+    id: 3,
     src: '/images/University Rank Holders.png',
     title: 'University of Calicut Rank Holders 2024-25',
     subtitle: 'Liya Fathima (1st Rank, BSc IT) • Haneen (2nd Rank, BSc Zoology) • Mahir (7th Rank, BSc IT)',
@@ -42,7 +51,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     frameClassName: 'bg-[radial-gradient(ellipse_at_center,#082752_0%,#031530_100%)]'
   },
   {
-    id: 3,
+    id: 4,
     src: '/images/campus-aerial.svg',
     title: 'Illustrated Campus View & Western Ghats',
     subtitle: 'A local illustration of the green landscape around H.M. College at Alukkal, Mariyad',
@@ -50,7 +59,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     imageFit: 'cover'
   },
   {
-    id: 4,
+    id: 5,
     src: '/images/campus-lab.svg',
     title: 'Academic Life, Laboratories & Central Library',
     subtitle: 'State-of-the-art science labs, central library, and student quadrangle.',
@@ -58,7 +67,7 @@ export const OFFICIAL_SLIDES: GallerySlide[] = [
     imageFit: 'cover'
   },
   {
-    id: 5,
+    id: 6,
     src: '/images/campus-sports.svg',
     title: 'Sports Facilities & Campus Drive',
     subtitle: 'Multi-purpose Basketball Court, Campus Entrance Gate, and tree-lined campus road',
@@ -1329,7 +1338,7 @@ export default function App() {
                   <br />
                   <small>Office of Admissions</small>
                 </div>
-                <div className="note" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[1]); } }} onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[1])}>
+                <div className="note" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[2]); } }} onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[2])}>
                   <span className="note-category">Achievements</span>
                   <b>Rank Holders 2024-25</b>
                   <span>Celebrating 1st &amp; 7th Rank in BSc IT and 2nd Rank in BSc Zoology under Calicut University.</span>
@@ -1364,8 +1373,8 @@ export default function App() {
                 role="button"
                 tabIndex={0}
                 aria-label="Enlarge campus facilities photo"
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[3]); } }}
-                onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[3])}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[4]); } }}
+                onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[4])}
                 style={{ cursor: 'pointer' }}
                 title="Click to expand campus photos"
               >

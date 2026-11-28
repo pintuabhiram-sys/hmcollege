@@ -355,6 +355,12 @@ nav a:hover, nav button:hover {
   }
 }
 
+/* hero carousel slide images */
+.hero-slide-image {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
 /* quick links */
 .quick {
   width: 100vw;

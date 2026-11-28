@@ -8,6 +8,7 @@ export interface CarouselSlide {
   subtitle: string;
   alt: string;
   imageFit?: 'cover' | 'contain';
+  imagePosition?: string;
   frameClassName?: string;
 }
 
@@ -252,7 +253,8 @@ export default function CampusCarousel({
                           referrerPolicy="no-referrer"
                           loading={idx === 0 ? 'eager' : 'lazy'}
                           onError={() => handleImageError(slide.id)}
-                          className={`w-full h-full ${fitClass} object-center block transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+                          className={`hero-slide-image w-full h-full ${fitClass} block transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+                          style={{ objectPosition: slide.imagePosition ?? (slide.imageFit === 'contain' ? 'center' : 'center 45%') }}
                         />
                       )}
                     </div>
