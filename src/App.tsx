@@ -6,6 +6,7 @@ import {
   UserRound,
   Award,
   Bell,
+  GraduationCap,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
@@ -317,7 +318,7 @@ export default function App() {
   const noticeModalRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedCourseInfo, setSelectedCourseInfo] = useState<CourseSummary | null>(null);
-  const [homeCourseTab, setHomeCourseTab] = useState<'all' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG'>('all');
+  const [homeCourseTab, setHomeCourseTab] = useState<'all' | 'UG' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG'>('all');
   const [courseSearchQuery, setCourseSearchQuery] = useState('');
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
@@ -815,7 +816,9 @@ export default function App() {
   );
 
   const visibleTabCourseCount =
-    homeCourseTab === 'FYUGP_Science'
+    homeCourseTab === 'UG'
+      ? scienceCourses.length + commerceCourses.length
+      : homeCourseTab === 'FYUGP_Science'
       ? scienceCourses.length
       : homeCourseTab === 'FYUGP_Commerce'
         ? commerceCourses.length
@@ -823,7 +826,7 @@ export default function App() {
           ? postgraduateCourses.length
           : filteredAllCourses.length;
 
-  const handleSelectCourseTab = (tab: 'all' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG') => {
+  const handleSelectCourseTab = (tab: 'all' | 'UG' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG') => {
     setHomeCourseTab(tab);
     setExpandedGroups({});
   };
@@ -939,7 +942,7 @@ export default function App() {
                   Home
                 </a>
               </li>
-              <li>
+<li className="nav-dropdown">
                 <a
                   href="/#courses"
                   className={`nav-link ${activeNavItem === 'courses' ? 'active' : ''}`}
@@ -950,6 +953,71 @@ export default function App() {
                   }}
                 >
                   Courses
+                  <ChevronDown className="nav-dropdown-caret" aria-hidden="true" />
+                </a>
+                <div className="nav-dropdown-menu" role="menu">
+                  <button
+                    type="button"
+                    className="nav-dropdown-item"
+                    onClick={() => {
+                      handleSelectCourseTab('UG');
+                      setMenuOpen(false);
+                      navigateTo('home', 'courses');
+                    }}
+                  >
+                    <span className="nav-dropdown-icon" aria-hidden="true">
+                      <GraduationCap className="w-4 h-4" />
+                    </span>
+                    <span className="nav-dropdown-copy">
+                      <strong>UG Courses</strong>
+                      <small>4-Year CUFGP Honours (B.Sc. &amp; B.Com. Programmes)</small>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="nav-dropdown-item"
+                    onClick={() => {
+                      handleSelectCourseTab('PG');
+                      setMenuOpen(false);
+                      navigateTo('home', 'courses');
+                    }}
+                  >
+                    <span className="nav-dropdown-icon" aria-hidden="true">
+                      <Award className="w-4 h-4" />
+                    </span>
+                    <span className="nav-dropdown-copy">
+                      <strong>PG Courses</strong>
+                      <small>Postgraduate Master&apos;s (M.Sc., M.Com. &amp; MSW)</small>
+                    </span>
+                  </button>
+                </div>
+              </li>
+              <li className="nav-sublink">
+                <a
+                  href="/#courses"
+                  className="nav-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectCourseTab('UG');
+                    setMenuOpen(false);
+                    navigateTo('home', 'courses');
+                  }}
+                >
+                  UG Courses
+                </a>
+              </li>
+              <li className="nav-sublink">
+                <a
+                  href="/#courses"
+                  className="nav-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectCourseTab('PG');
+                    setMenuOpen(false);
+                    navigateTo('home', 'courses');
+                  }}
+                >
+                  PG Courses
                 </a>
               </li>
 <li>
@@ -1194,6 +1262,14 @@ export default function App() {
                 >
                   CUFGP Commerce Honours ({COURSES_SUMMARY.filter(c => (c.degree === 'UG' || c.programType === 'FYUGP') && c.category === 'Commerce').length})
                 </button>
+<button
+                  type="button"
+                  onClick={() => handleSelectCourseTab('UG')}
+                  className={`btn ${homeCourseTab === 'UG' ? 'p' : 's'}`}
+                  style={{ padding: '7px 16px', fontSize: '13px', minHeight: '36px', whiteSpace: 'nowrap' }}
+                >
+                  UG Courses ({COURSES_SUMMARY.filter(c => c.degree === 'UG' || c.programType === 'FYUGP').length})
+                </button>
                 <button
                   type="button"
                   onClick={() => handleSelectCourseTab('PG')}
@@ -1213,14 +1289,14 @@ export default function App() {
               {/* Full-width programme categories with responsive card grids */}
               {visibleTabCourseCount > 0 ? (
                 <div className="programme-groups">
-                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Science') &&
+                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Science' || homeCourseTab === 'UG') &&
                     renderProgrammeGroup(
                       'science',
                       homeCourseTab === 'FYUGP_Science' ? 'CUFGP Science Honours' : 'Science Honours (4-Year CUFGP)',
                       scienceCourses,
                       normalizedCourseQuery ? undefined : 6
                     )}
-                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Commerce') &&
+                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Commerce' || homeCourseTab === 'UG') &&
                     renderProgrammeGroup('commerce', 'Commerce Honours (4-Year CUFGP)', commerceCourses)}
                   {(homeCourseTab === 'all' || homeCourseTab === 'PG') &&
                     renderProgrammeGroup('pg', 'Postgraduate Master’s Degrees (M.Sc / M.Com / MSW)', postgraduateCourses)}
