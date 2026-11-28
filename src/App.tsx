@@ -16,10 +16,9 @@ import {
   Mail,
   MapPin
 } from 'lucide-react';
-import SemesterFeesModal from './components/SemesterFeesModal';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
 import GreenTouchEffect from './components/GreenTouchEffect';
-import { DETAILED_COURSES, OFFICIAL_BANK_DETAILS, BANK_LABELS, COURSES_SUMMARY, CourseSummary } from './data/feeStructure';
+import { COURSES_SUMMARY, CourseSummary } from './data/feeStructure';
 
 export type GallerySlide = CarouselSlide;
 
@@ -306,20 +305,17 @@ const POSTGRADUATE_NOTICE: NoticeDetails = {
 };
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
-  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'fees' | 'portal' | 'contact' | 'apply'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'course' | 'portal' | 'apply'>('home');
+  const [activeNavItem, setActiveNavItem] = useState<'home' | 'courses' | 'portal' | 'contact' | 'apply'>('home');
   const hasUnsentApplicationRef = useRef(false);
-  const currentPageRef = useRef<'home' | 'fees' | 'course' | 'portal' | 'apply'>('home');
-  const navigateToRef = useRef<(page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => void>(() => {});
+  const currentPageRef = useRef<'home' | 'course' | 'portal' | 'apply'>('home');
+  const navigateToRef = useRef<(page: 'home' | 'portal' | 'apply', anchor?: string) => void>(() => {});
   const backGuardArmedRef = useRef(false);
   const [showLeaveApplyModal, setShowLeaveApplyModal] = useState(false);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
   const [activeNotice, setActiveNotice] = useState<NoticeDetails | null>(null);
   const noticeModalRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isFeesModalOpen, setIsFeesModalOpen] = useState(false);
-  const [selectedFeeCourseId, setSelectedFeeCourseId] = useState(DETAILED_COURSES[0].id);
-  const [feesModalTab, setFeesModalTab] = useState<'breakdown' | 'allCourses' | 'payOnline'>('breakdown');
   const [selectedCourseInfo, setSelectedCourseInfo] = useState<CourseSummary | null>(null);
   const [homeCourseTab, setHomeCourseTab] = useState<'all' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG'>('all');
   const [courseSearchQuery, setCourseSearchQuery] = useState('');
@@ -328,9 +324,6 @@ export default function App() {
   // Gallery slider state
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [activeLightboxSlide, setActiveLightboxSlide] = useState<GallerySlide | null>(null);
-
-  // Fees page state
-  const [feesSelectedCourseId, setFeesSelectedCourseId] = useState<string>(DETAILED_COURSES[0].id);
 
   // Student admission application state
   const [storedDraft] = useState<AdmissionDraft | null>(() => readAdmissionDraft());
@@ -430,17 +423,15 @@ export default function App() {
         return;
       }
     }
-    const routePages: Record<string, 'fees' | 'portal' | 'apply' | undefined> = {
-      '/fees': 'fees',
+    const routePages: Record<string, 'portal' | 'apply' | undefined> = {
       '/student-portal': 'portal',
       '/portal': 'portal',
       '/apply': 'apply',
-      '#fees': 'fees',
       '#student-portal': 'portal',
       '#portal': 'portal',
       '#apply': 'apply'
     };
-    const page: 'home' | 'fees' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
+    const page: 'home' | 'portal' | 'apply' = routePages[path] || routePages[hash] || 'home';
     currentPageRef.current = page;
     setCurrentPage(page);
 
@@ -545,10 +536,9 @@ export default function App() {
     if (whatsappSent) backGuardArmedRef.current = false;
   }, [whatsappSent]);
 
-  const navigateTo = (page: 'home' | 'fees' | 'portal' | 'apply', anchor?: string) => {
+  const navigateTo = (page: 'home' | 'portal' | 'apply', anchor?: string) => {
     const performNavigation = () => {
-      const routeHashes: Record<'fees' | 'portal' | 'apply', string> = {
-        fees: '#fees',
+      const routeHashes: Record<'portal' | 'apply', string> = {
         portal: '#student-portal',
         apply: '#apply'
       };
@@ -604,12 +594,6 @@ export default function App() {
     window.requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  };
-
-  const openFeesModal = (courseId: string, tab: 'breakdown' | 'allCourses' | 'payOnline' = 'breakdown') => {
-    setSelectedFeeCourseId(courseId);
-    setFeesModalTab(tab);
-    setIsFeesModalOpen(true);
   };
 
   const openApplicationForm = (programmeId?: string) => {
@@ -726,8 +710,6 @@ export default function App() {
       previouslyFocused?.focus();
     };
   }, [activeNotice]);
-
-  const currentDetailedCourse = DETAILED_COURSES.find((c) => c.id === feesSelectedCourseId) || DETAILED_COURSES[0];
 
   const createApplicationSummary = (form: AdmissionApplication): StoredApplicationSummary => {
     const programme = COURSES_SUMMARY.find((course) => course.id === form.programmeId);
@@ -970,20 +952,7 @@ export default function App() {
                   Courses
                 </a>
               </li>
-              <li>
-                <a
-                  href="/#fees"
-                  className={`nav-link ${activeNavItem === 'fees' ? 'active' : ''}`}
-                  aria-current={activeNavItem === 'fees' ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateTo('fees');
-                  }}
-                >
-                  Fees
-                </a>
-              </li>
-              <li>
+<li>
                 <a
                   href="/#student-portal"
                   className={`nav-link ${activeNavItem === 'portal' ? 'active' : ''}`}
@@ -1389,118 +1358,6 @@ export default function App() {
             </div>
           </section>
 
-        </main>
-      )}
-
-      {/* =====================================================================
-          PAGE VIEW: FEES STRUCTURE
-          ===================================================================== */}
-      {currentPage === 'fees' && (
-        <main className="wrap">
-          <div className="ph1">
-            <h1>Fee structure</h1>
-            <p>Pick a programme to see the semester-wise fees.</p>
-          </div>
-
-          <div className="panel">
-            <label className="f" style={{ maxWidth: '420px' }}>
-              Programme
-              <select
-                id="c"
-                value={feesSelectedCourseId}
-                onChange={(e) => setFeesSelectedCourseId(e.target.value)}
-              >
-                {DETAILED_COURSES.map((course) => (
-                  <option key={course.id} value={course.id}>
-                    {course.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <div className="panel">
-            <div className="row">
-              <div>
-                <b id="nm" style={{ fontSize: '20px', color: '#111827' }}>
-                  {currentDetailedCourse.name}
-                </b>
-                <div id="du" style={{ color: 'var(--muted)', marginTop: '4px', fontSize: '14.5px' }}>
-                  {currentDetailedCourse.duration}
-                </div>
-              </div>
-              <span className={`tag ${currentDetailedCourse.eGrantzEligible ? '' : 'not-eg'}`}>
-                {currentDetailedCourse.eGrantzEligible ? 'e-Grantz eligible' : 'Not e-Grantz eligible'}
-              </span>
-            </div>
-
-            <div className="tw" style={{ marginTop: '20px' }}>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Semester</th>
-                    <th>Tuition</th>
-                    <th>Lab</th>
-                    <th>Special</th>
-                    <th>Exam</th>
-                    <th>Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {currentDetailedCourse.semesters.map((sem) => (
-                    <tr key={sem.semester}>
-                      <td>Semester {sem.semester}</td>
-                      <td>₹ {sem.tuitionFee.toLocaleString('en-IN')}</td>
-                      <td>₹ {sem.labFee.toLocaleString('en-IN')}</td>
-                      <td>₹ {sem.specialFee.toLocaleString('en-IN')}</td>
-                      <td>₹ {sem.examFee.toLocaleString('en-IN')}</td>
-                      <td>
-                        <b>₹ {sem.total.toLocaleString('en-IN')}</b>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <td colSpan={5}>Total course fee</td>
-                    <td style={{ color: 'var(--coral)', fontSize: '18px' }}>
-                      ₹ {currentDetailedCourse.totalCourseFee.toLocaleString('en-IN')}
-                    </td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-
-            <p style={{ margin: '22px 0 0', display: 'flex', gap: '12px' }}>
-              <button
-                type="button"
-                className="btn s"
-                onClick={() => openFeesModal(currentDetailedCourse.id, 'breakdown')}
-              >
-                View Full Bursar Breakdown
-              </button>
-            </p>
-          </div>
-
-          <div className="panel">
-            <h3 style={{ marginBottom: '14px', fontSize: '20px' }}>Pay by bank transfer</h3>
-            <div className="tw">
-              <table style={{ minWidth: 0 }}>
-                <tbody>
-                  {Object.keys(BANK_LABELS).map((k) => (
-                    <tr key={k}>
-                      <td style={{ fontWeight: 600, color: 'var(--muted)', width: '220px' }}>
-                        {BANK_LABELS[k]}
-                      </td>
-                      <td style={{ fontWeight: 600, color: '#111827' }}>
-                        {(OFFICIAL_BANK_DETAILS as Record<string, string>)[k]}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </main>
       )}
 
@@ -2172,25 +2029,7 @@ export default function App() {
                   Academic Programmes
                 </a>
               </li>
-              <li>
-                <a
-                  href="/#fees"
-                  className="site-footer-link"
-                  onClick={(e) => { e.preventDefault(); navigateTo('fees'); }}
-                >
-                  Fee Structure
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#fees"
-                  className="site-footer-link"
-                  onClick={(e) => { e.preventDefault(); openFeesModal(DETAILED_COURSES[0].id, 'payOnline'); }}
-                >
-                  Pay Fees Online
-                </a>
-              </li>
-              <li>
+<li>
                 <a
                   href="/#student-portal"
                   className="site-footer-link"
@@ -2649,15 +2488,6 @@ export default function App() {
         </div>
       )}
 
-      {/* ---------------------------------------------------------------------
-          SEMESTER FEES & PAYMENT MODAL
-          --------------------------------------------------------------------- */}
-      <SemesterFeesModal
-        isOpen={isFeesModalOpen}
-        onClose={() => setIsFeesModalOpen(false)}
-        defaultCourseId={selectedFeeCourseId}
-        initialTab={feesModalTab}
-      />
-    </>
+</>
   );
 }
