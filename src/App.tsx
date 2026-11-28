@@ -1244,8 +1244,8 @@ export default function App() {
                 </svg>
                 <div className="face">
                   <img
-                    src="/images/principal-portrait.svg"
-                    alt="Illustrated portrait representing the Principal"
+                    src="/principal.png"
+                    alt="Mrs. Shabana (M.A.), Principal of H.M. College of Science and Technology, Manjeri"
                     loading="lazy"
                   />
                 </div>
