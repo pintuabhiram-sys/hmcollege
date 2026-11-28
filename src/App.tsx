@@ -2351,15 +2351,10 @@ export default function App() {
               </a>
             </div>
 
-            <a
-              href="https://maps.app.goo.gl/GBtVWg8jzjAc3us77"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-footer-location-link"
-            >
+            <span className="site-footer-location-label">
               <MapPin size={15} aria-hidden="true" />
-              <span>View Campus Location</span>
-            </a>
+              <span>Campus Location</span>
+            </span>
 
             <div className="site-footer-mini-map-card">
               <iframe

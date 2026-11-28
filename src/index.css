@@ -953,7 +953,7 @@ footer.site-footer,
   box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.95), 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 
-.site-footer-location-link {
+.site-footer-location-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -961,20 +961,11 @@ footer.site-footer,
   max-width: 100%;
   margin: 0 0 12px;
   padding: 0;
-  border: none;
-  background: transparent;
   color: #facc15;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.2;
-  text-decoration: none;
-  transition: color 0.16s ease;
-}
-
-.site-footer-location-link:hover,
-.site-footer-location-link:focus-visible {
-  color: #fde047;
-  text-decoration: underline;
+  cursor: default;
 }
 
 .site-footer-mini-map-card {
