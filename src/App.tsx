@@ -1566,25 +1566,6 @@ export default function App() {
                   </div>
                 </div>
               )}
-
-              <div className="academics-bottom-bar">
-                <button
-                  type="button"
-                  onClick={() => navigateTo('home')}
-                  className="btn s"
-                >
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                  <span>Back to Home</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openApplicationForm()}
-                  className="btn p"
-                >
-                  <span>Apply for 2026–27 Admissions</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
             </div>
           </section>
         </main>
