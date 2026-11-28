@@ -1049,10 +1049,27 @@ export default function App() {
               onOpenLightbox={setActiveLightboxSlide}
               isLightboxOpen={Boolean(activeLightboxSlide)}
               autoplayIntervalMs={4500}
+              announcements={[
+                {
+                  label: 'UG Admissions',
+                  text: 'CUFGP 2026–27 Admissions Open (UGCAP Code: HMC) — B.Sc AI Honours, Sciences, B.Com & PGCAP Master’s',
+                  onClick: () => setActiveNotice(ADMISSION_NOTICE)
+                },
+                {
+                  label: 'Postgraduate',
+                  text: 'PGCAP 2026 Admissions Open — M.Sc Psychology, Geography, Physics, M.Com Finance & MSW Disaster Management',
+                  onClick: () => setActiveNotice(POSTGRADUATE_NOTICE)
+                },
+                {
+                  label: 'University Ranks',
+                  text: 'Calicut University Rank Holders 2024–25 — 1st & 7th Rank in B.Sc IT and 2nd Rank in B.Sc Zoology',
+                  onClick: () => setActiveLightboxSlide(OFFICIAL_SLIDES[1])
+                }
+              ]}
             />
 
-            <div className="wrap">
-              {showUnsentApplicationReminder && (
+            {showUnsentApplicationReminder && (
+              <div className="wrap">
                 <div
                   style={{
                     display: 'flex',
@@ -1096,24 +1113,8 @@ export default function App() {
                     <X style={{ width: '16px', height: '16px' }} aria-hidden="true" />
                   </button>
                 </div>
-              )}
-
-              {/* Quick Links */}
-              <div className="quick">
-                <button type="button" onClick={() => openApplicationForm()}>
-                  <CheckCircle2 className="quick-icon" aria-hidden="true" /><span className="quick-copy">Apply Now<span>2026 Admissions</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => navigateTo('portal')}>
-                  <UserRound className="quick-icon" aria-hidden="true" /><span className="quick-copy">Student login<span>Marks, attendance</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </button>
-                <a href="https://results.uoc.ac.in/" target="_blank" rel="noopener noreferrer">
-                  <Award className="quick-icon" aria-hidden="true" /><span className="quick-copy">Results<span>University of Calicut</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </a>
-                <a href="#notices" onClick={(e) => { e.preventDefault(); navigateTo('home', 'notices'); }}>
-                  <Bell className="quick-icon" aria-hidden="true" /><span className="quick-copy">Notices<span>Latest updates</span></span><ArrowRight className="quick-arrow" aria-hidden="true" />
-                </a>
               </div>
-            </div>
+            )}
           </div>
 
           {/* ---------------------------------------------------------------------
