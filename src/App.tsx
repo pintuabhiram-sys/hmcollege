@@ -1200,10 +1200,29 @@ export default function App() {
                 />
               </div>
               <div>
-                <blockquote>
+                <blockquote
+                  className="principal-quote"
+                  style={{
+                    color: '#0f172a',
+                    opacity: 1,
+                    fontWeight: 600,
+                    fontSize: 'clamp(1.15rem, 2vw, 1.45rem)',
+                    lineHeight: 1.65
+                  }}
+                >
                   At H.M College, we believe higher education should combine scientific rigor with genuine mentorship. Here in Mariyad, Manjeri, our students work in real laboratories, learn in small classes, and graduate prepared for successful careers.
                 </blockquote>
-                <p className="sig">Mrs. SHABANA (M.A.), Principal</p>
+                <p
+                  className="sig principal-attribution"
+                  style={{
+                    color: '#165338',
+                    opacity: 1,
+                    fontSize: '1.05rem',
+                    fontWeight: 700
+                  }}
+                >
+                  Mrs. SHABANA (M.A.), Principal
+                </p>
               </div>
             </div>
           </section>

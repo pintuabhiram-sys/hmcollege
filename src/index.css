@@ -1159,10 +1159,17 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
 }
 
-.about-section blockquote {
+.about-section blockquote,
+.about-section .principal-quote,
+.about-section blockquote p,
+.about-section .principal-quote p {
   position: relative;
   max-width: 48ch;
-  color: #fffdf8;
+  color: #0f172a !important;
+  opacity: 1 !important;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.65;
 }
 
 .about-section blockquote::before {
@@ -1173,7 +1180,14 @@ tfoot td { font-weight: 700; border-bottom: 0; color: #111827; font-size: 16px; 
   font: 800 1.65em/1 Georgia, serif;
 }
 
-.about-section .sig { color: rgba(255, 255, 255, 0.76); }
+.about-section .sig,
+.about-section .principal-attribution {
+  margin-top: 18px;
+  color: #165338 !important;
+  opacity: 1 !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
 
 .quick {
   background: #fff;
