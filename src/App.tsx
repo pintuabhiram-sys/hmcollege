@@ -10,7 +10,8 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  AlertTriangle
+  AlertTriangle,
+  Search
 } from 'lucide-react';
 import SemesterFeesModal from './components/SemesterFeesModal';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
@@ -303,6 +304,7 @@ export default function App() {
   const [feesModalTab, setFeesModalTab] = useState<'breakdown' | 'allCourses' | 'payOnline'>('breakdown');
   const [selectedCourseInfo, setSelectedCourseInfo] = useState<CourseSummary | null>(null);
   const [homeCourseTab, setHomeCourseTab] = useState<'all' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG'>('all');
+  const [courseSearchQuery, setCourseSearchQuery] = useState('');
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
   // Gallery slider state
@@ -799,16 +801,44 @@ export default function App() {
     setIsLoggedInStudent(true);
   };
 
-  const scienceCourses = COURSES_SUMMARY.filter(
+  const normalizeCourseSearch = (value: string) =>
+    value.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+
+  const normalizedCourseQuery = normalizeCourseSearch(courseSearchQuery);
+
+  const matchesCourseQuery = (course: CourseSummary) => {
+    if (!normalizedCourseQuery) return true;
+    const degreeKeywords =
+      course.degree === 'PG'
+        ? 'pg postgraduate masters'
+        : 'ug undergraduate fyugp cufgp honours';
+    const searchableText = normalizeCourseSearch(
+      `${course.name} ${course.category} ${course.programType} ${degreeKeywords}`
+    );
+    return searchableText.includes(normalizedCourseQuery);
+  };
+
+  const filteredAllCourses = COURSES_SUMMARY.filter(matchesCourseQuery);
+
+  const scienceCourses = filteredAllCourses.filter(
     (course) => (course.degree === 'UG' || course.programType === 'FYUGP') && course.category === 'Science'
   );
-  const commerceCourses = COURSES_SUMMARY.filter(
+  const commerceCourses = filteredAllCourses.filter(
     (course) => (course.degree === 'UG' || course.programType === 'FYUGP') && course.category === 'Commerce'
   );
-  const postgraduateCourses = COURSES_SUMMARY.filter((course) => course.degree === 'PG');
+  const postgraduateCourses = filteredAllCourses.filter((course) => course.degree === 'PG');
   const applicationUndergraduateCourses = COURSES_SUMMARY.filter(
     (course) => course.degree === 'UG' || course.programType === 'FYUGP'
   );
+
+  const visibleTabCourseCount =
+    homeCourseTab === 'FYUGP_Science'
+      ? scienceCourses.length
+      : homeCourseTab === 'FYUGP_Commerce'
+        ? commerceCourses.length
+        : homeCourseTab === 'PG'
+          ? postgraduateCourses.length
+          : filteredAllCourses.length;
 
   const handleSelectCourseTab = (tab: 'all' | 'FYUGP_Science' | 'FYUGP_Commerce' | 'PG') => {
     setHomeCourseTab(tab);
@@ -904,7 +934,7 @@ export default function App() {
               src="/logo.png"
               alt="H.M College Logo"
               loading="eager"
-              className="h-12 w-auto object-contain mix-blend-multiply"
+              className="h-14 w-auto object-contain mix-blend-multiply"
             />
             <div>
               H.M College<small>of Science and Technology, Manjeri</small>
@@ -981,12 +1011,12 @@ export default function App() {
             </ul>
           </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <button
               type="button"
               onClick={() => openApplicationForm()}
               className="btn p"
-              style={{ padding: '8px 18px', minHeight: '38px', fontSize: '14px' }}
+              style={{ padding: '12px 26px', minHeight: '48px', fontSize: '16px' }}
             >
               Apply Now
             </button>
@@ -1198,8 +1228,8 @@ export default function App() {
               --------------------------------------------------------------------- */}
           <section id="courses" className="band">
             <div className="wrap">
-              {/* Header with Affiliation Badges */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '16px' }}>
+              {/* Header with Affiliation Badges & Course Search Bar */}
+              <div className="courses-header-bar">
                 <div>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
                     <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: '99px', background: '#d1fae5', color: '#065f46', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
@@ -1211,33 +1241,28 @@ export default function App() {
                   </div>
                   <h2 className="sh" style={{ margin: '4px 0 8px' }}>Academic Programmes</h2>
                 </div>
-              </div>
 
-              {/* CUFGP Architecture & AI Banner */}
-              <div className="flagship-card">
-                <div style={{ maxWidth: '68ch' }}>
-                  <div className="flagship-kicker" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#059669', display: 'inline-block' }}></span>
-                    Latest Programme
-                  </div>
-                  <h3 className="flagship-title" style={{ fontSize: '20px', fontWeight: 800, margin: '2px 0 6px' }}>
-                    B.Sc. Artificial Intelligence (AI) Honours — 4-Year CUFGP
-                  </h3>
-                  <p className="flagship-copy" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.5 }}>
-                    Comprehensive curriculum covering <strong>Machine Learning, Robotics, Deep Learning, Natural Language Processing, Generative AI &amp; Blockchain Technology</strong> with dedicated computing laboratories.
-                  </p>
+                <div className="course-search-wrap" role="search">
+                  <Search className="course-search-icon" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={courseSearchQuery}
+                    onChange={(e) => setCourseSearchQuery(e.target.value)}
+                    placeholder="Search by programme name or category..."
+                    aria-label="Search academic programmes by name or category"
+                    className="course-search-input"
+                  />
+                  {courseSearchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setCourseSearchQuery('')}
+                      className="course-search-clear"
+                      aria-label="Clear course search"
+                    >
+                      <X className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const aiCourse = COURSES_SUMMARY.find(c => c.id === 'bsc-ai');
-                    if (aiCourse) openCoursePage(aiCourse);
-                  }}
-                  className="btn p flagship-button"
-                  style={{ background: '#047857', fontSize: '13px', padding: '9px 18px', flexShrink: 0 }}
-                >
-                  Inspect B.Sc AI Curriculum
-                </button>
               </div>
 
               {/* Filter Tabs Bar */}
@@ -1276,20 +1301,55 @@ export default function App() {
                 </button>
               </div>
 
+              {normalizedCourseQuery && (
+                <p className="course-search-status" aria-live="polite">
+                  Showing {visibleTabCourseCount} {visibleTabCourseCount === 1 ? 'programme' : 'programmes'} for &ldquo;{courseSearchQuery.trim()}&rdquo;
+                </p>
+              )}
+
               {/* Full-width programme categories with responsive card grids */}
-              <div className="programme-groups">
-                {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Science') &&
-                  renderProgrammeGroup(
-                    'science',
-                    homeCourseTab === 'FYUGP_Science' ? 'CUFGP Science Honours' : 'Science Honours (4-Year CUFGP)',
-                    scienceCourses,
-                    6
-                  )}
-                {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Commerce') &&
-                  renderProgrammeGroup('commerce', 'Commerce Honours (4-Year CUFGP)', commerceCourses)}
-                {(homeCourseTab === 'all' || homeCourseTab === 'PG') &&
-                  renderProgrammeGroup('pg', 'Postgraduate Master’s Degrees (M.Sc / M.Com / MSW)', postgraduateCourses)}
-              </div>
+              {visibleTabCourseCount > 0 ? (
+                <div className="programme-groups">
+                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Science') &&
+                    renderProgrammeGroup(
+                      'science',
+                      homeCourseTab === 'FYUGP_Science' ? 'CUFGP Science Honours' : 'Science Honours (4-Year CUFGP)',
+                      scienceCourses,
+                      normalizedCourseQuery ? undefined : 6
+                    )}
+                  {(homeCourseTab === 'all' || homeCourseTab === 'FYUGP_Commerce') &&
+                    renderProgrammeGroup('commerce', 'Commerce Honours (4-Year CUFGP)', commerceCourses)}
+                  {(homeCourseTab === 'all' || homeCourseTab === 'PG') &&
+                    renderProgrammeGroup('pg', 'Postgraduate Master’s Degrees (M.Sc / M.Com / MSW)', postgraduateCourses)}
+                </div>
+              ) : (
+                <div className="panel course-search-empty">
+                  <p>
+                    No programmes matched &ldquo;{courseSearchQuery.trim()}&rdquo;
+                    {homeCourseTab !== 'all' ? ' in the selected category.' : '.'}
+                  </p>
+                  <div className="course-search-empty-actions">
+                    {homeCourseTab !== 'all' && filteredAllCourses.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectCourseTab('all')}
+                        className="btn s"
+                        style={{ padding: '8px 18px', fontSize: '13.5px', minHeight: '38px' }}
+                      >
+                        Show all matching programmes ({filteredAllCourses.length})
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setCourseSearchQuery('')}
+                      className="btn p"
+                      style={{ padding: '8px 18px', fontSize: '13.5px', minHeight: '38px' }}
+                    >
+                      Clear search
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
 
