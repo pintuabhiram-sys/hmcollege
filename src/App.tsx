@@ -2355,9 +2355,10 @@ export default function App() {
               href="https://maps.app.goo.gl/GBtVWg8jzjAc3us77"
               target="_blank"
               rel="noopener noreferrer"
-              className="site-footer-location-pill"
+              className="site-footer-location-link"
             >
-              📍 View Campus Location
+              <MapPin size={15} aria-hidden="true" />
+              <span>View Campus Location</span>
             </a>
 
             <div className="site-footer-mini-map-card">
