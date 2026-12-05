@@ -15,7 +15,15 @@ import {
   Search,
   Phone,
   Mail,
-  MapPin
+  MapPin,
+  BookOpen,
+  FlaskConical,
+  Monitor,
+  Building2,
+  Utensils,
+  Home,
+  Trophy,
+  Wifi
 } from 'lucide-react';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
 import GreenTouchEffect from './components/GreenTouchEffect';
@@ -304,6 +312,80 @@ const POSTGRADUATE_NOTICE: NoticeDetails = {
   details:
     'PGCAP Admissions 2026: Calicut University Centralised PG Allotment for M.Sc, M.Com, and MSW Disaster Management open.',
   footnote: 'Office of Admissions'
+};
+
+const getCourseDepartmentMeta = (course: CourseSummary) => {
+  const id = course.id.toLowerCase();
+  if (id === 'bsc-ai' || id === 'bsc-it') {
+    return {
+      departmentName: 'Department of Computer Science & AI',
+      qualification: 'M.Sc. / M.Tech., NET (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-psy' || id === 'msc-psy') {
+    return {
+      departmentName: 'Department of Psychology',
+      qualification: 'M.Sc., M.Phil. / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-phy' || id === 'msc-phy') {
+    return {
+      departmentName: 'Department of Physics',
+      qualification: 'M.Sc., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-chem') {
+    return {
+      departmentName: 'Department of Chemistry',
+      qualification: 'M.Sc., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-math') {
+    return {
+      departmentName: 'Department of Mathematics',
+      qualification: 'M.Sc., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-geo' || id === 'msc-geo') {
+    return {
+      departmentName: 'Department of Geography',
+      qualification: 'M.Sc., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-geology') {
+    return {
+      departmentName: 'Department of Geology',
+      qualification: 'M.Sc., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-zoology') {
+    return {
+      departmentName: 'Department of Zoology',
+      qualification: 'M.Sc., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (id === 'bsc-botany') {
+    return {
+      departmentName: 'Department of Botany',
+      qualification: 'M.Sc., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (course.category === 'Commerce') {
+    return {
+      departmentName: 'Department of Commerce & Management',
+      qualification: 'M.Com., NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  if (course.category === 'Social Work') {
+    return {
+      departmentName: 'Department of Social Work',
+      qualification: 'MSW, NET / Ph.D. (Academic Qualification)'
+    };
+  }
+  return {
+    departmentName: `Department of ${course.category}`,
+    qualification: 'Postgraduate / Ph.D. (Academic Qualification)'
+  };
 };
 
 export default function App() {
@@ -1255,72 +1337,64 @@ export default function App() {
           </div>
 
           {/* ---------------------------------------------------------------------
-              ABOUT SECTION (With Mrs. Shabana, Principal)
+              ABOUT SECTION (Minimal Editorial: Principal & Manager's Thought)
               --------------------------------------------------------------------- */}
-          <section id="about" className="about-section">
-            <div className="wrap pr">
+          <section id="about" className="bg-white border-t border-gray-200 py-20">
+            <div className="wrap">
               <ScrollReveal delay={0}>
-              <div className="face-frame">
-                <svg
-                  className="face-accent-lines"
-                  viewBox="0 0 340 340"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <g className="face-accent-top-right">
-                  {/* Top-right diagonal straight lines */}
-                  <line x1="237.9" y1="68.2" x2="263.3" y2="42.7" stroke="#12503f" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '237.9px 68.2px' }} />
-                  <line x1="246.4" y1="76.7" x2="278.9" y2="44.1" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '246.4px 76.7px' }} />
-                  <line x1="254.9" y1="85.1" x2="283.1" y2="56.9" stroke="#12503f" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '254.9px 85.1px' }} />
-                  <line x1="263.3" y1="93.6" x2="294.4" y2="62.5" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '263.3px 93.6px' }} />
-                  <line x1="271.8" y1="102.1" x2="294.4" y2="79.5" stroke="#12503f" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '271.8px 102.1px' }} />
-                  </g>
-
-                  <g className="face-accent-bottom-left">
-                  {/* Bottom-left diagonal straight lines */}
-                  <line x1="65.3" y1="232.2" x2="32.8" y2="264.8" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '65.3px 232.2px' }} />
-                  <line x1="73.8" y1="240.7" x2="35.6" y2="278.9" stroke="#12503f" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '73.8px 240.7px' }} />
-                  <line x1="82.3" y1="249.2" x2="48.4" y2="283.1" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '82.3px 249.2px' }} />
-                  <line x1="90.8" y1="257.7" x2="51.2" y2="297.3" stroke="#12503f" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '90.8px 257.7px' }} />
-                  <line x1="99.3" y1="266.2" x2="68.2" y2="297.3" stroke="#f2b84b" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '99.3px 266.2px' }} />
-                  <line x1="107.8" y1="274.7" x2="80.9" y2="301.5" stroke="#12503f" strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: '107.8px 274.7px' }} />
-                  </g>
-                </svg>
-                <div className="face" tabIndex={0}>
-                  <img
-                    src="/principal.png"
-                    alt="Mrs. Shabana (M.A.), Principal of H.M. College of Science and Technology, Manjeri"
-                    loading="lazy"
-                  />
+                <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+                  <div
+                    aria-hidden="true"
+                    className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-[#F9FAFB] border border-gray-200 flex flex-col items-center justify-center shrink-0 text-center px-3"
+                  >
+                    <UserRound className="w-8 h-8 text-[#065F46]" strokeWidth={1.5} />
+                    <span className="mt-2 text-[10px] font-medium uppercase tracking-widest text-[#475569]">
+                      Principal
+                    </span>
+                  </div>
+                  <div className="border-l-2 border-[#065F46] pl-6 max-w-2xl">
+                    <span className="block text-xs font-semibold uppercase tracking-widest text-[#065F46] mb-3">
+                      Principal&apos;s Message
+                    </span>
+                    <blockquote className="font-[Figtree,sans-serif] text-lg md:text-xl font-normal leading-relaxed text-[#0F172A] tracking-normal m-0">
+                      Education at H.M College goes beyond textbooks—combining the CUFGP Honours curriculum, modern science and computing labs, and dedicated faculty mentorship to shape the next generation of thinkers, innovators, and leaders.
+                    </blockquote>
+                    <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                      <strong className="font-semibold text-[#0F172A]">Mrs. Shabana (M.A.)</strong>
+                      <span className="text-[#475569]">Principal, H.M. College of Science and Technology</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
               </ScrollReveal>
+
+              <hr className="border-0 border-t border-gray-200 my-14" />
+
               <ScrollReveal delay={80}>
-              <div>
-                <blockquote
-                  className="principal-quote"
-                  style={{
-                    color: '#0f172a',
-                    opacity: 1,
-                    fontWeight: 600,
-                    fontSize: 'clamp(1.15rem, 2vw, 1.45rem)',
-                    lineHeight: 1.65
-                  }}
-                >
-                  Education at H.M College goes beyond textbooks—combining the CUFGP Honours curriculum, modern science and computing labs, and dedicated faculty mentorship to shape the next generation of thinkers, innovators, and leaders.
-                </blockquote>
-                <p
-                  className="sig principal-attribution"
-                  style={{
-                    color: '#165338',
-                    opacity: 1,
-                    fontSize: '1.05rem',
-                    fontWeight: 700
-                  }}
-                >
-                  Mrs. SHABANA (M.A.), Principal
-                </p>
-              </div>
+                <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+                  <div
+                    aria-hidden="true"
+                    className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-[#F9FAFB] border border-gray-200 flex flex-col items-center justify-center shrink-0 text-center px-3"
+                  >
+                    <span className="font-['Bricolage_Grotesque',Figtree,sans-serif] text-2xl font-bold tracking-wide text-[#065F46] leading-none">
+                      AB
+                    </span>
+                    <span className="mt-1.5 text-[10px] font-medium uppercase tracking-widest text-[#475569]">
+                      Founding Member
+                    </span>
+                  </div>
+                  <div className="border-l-2 border-[#065F46] pl-6 max-w-2xl">
+                    <span className="block text-xs font-semibold uppercase tracking-widest text-[#065F46] mb-3">
+                      Manager&apos;s Thought
+                    </span>
+                    <blockquote className="font-[Figtree,sans-serif] text-lg md:text-xl font-normal leading-relaxed text-[#0F172A] tracking-normal m-0">
+                      True progress is achieved when scientific inquiry is united with humanistic values. Our vision is to nurture a vibrant academic space where innovative, future-ready disciplines empower students and teachers to create meaningful solutions for society.
+                    </blockquote>
+                    <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                      <strong className="font-semibold text-[#0F172A]">Abdul Basheer K.P.</strong>
+                      <span className="text-[#475569]">Manager, H.M. College of Science and Technology, Manjeri</span>
+                    </p>
+                  </div>
+                </div>
               </ScrollReveal>
             </div>
           </section>
@@ -1399,44 +1473,98 @@ export default function App() {
           </section>
 
           {/* ---------------------------------------------------------------------
-              CAMPUS SECTION
+              CAMPUS SECTION (Spacious 2-Column Grid + Clean Campus Photo Below)
               --------------------------------------------------------------------- */}
-          <section id="campus" className="band">
-            <div className="wrap campus">
+          <section id="campus" className="bg-white border-t border-gray-200 py-20">
+            <div className="wrap">
               <ScrollReveal delay={0}>
-              <div>
-                <h2 className="sh">Life on campus</h2>
-                <p className="sub">Everything a student needs is within the same grounds.</p>
-                <ul className="fac">
-                  <li>Central Library</li>
-                  <li>Science laboratories</li>
-                  <li>Computer lab</li>
-                  <li>Auditorium (Abdurahiman Hall)</li>
-                  <li>Cafeteria</li>
-                  <li>Girls&apos; hostel</li>
-                  <li>Multi-purpose basketball court</li>
-                  <li>High-speed Optical Wi-Fi</li>
-                </ul>
-              </div>
+                <div className="max-w-2xl">
+                  <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#0F172A]">
+                    Life on campus
+                  </h2>
+                  <p className="mt-2 text-base text-[#475569]">
+                    Everything a student needs is within the same grounds.
+                  </p>
+                </div>
               </ScrollReveal>
-              <ScrollReveal delay={80}>
-              <div
-                className="big"
-                role="button"
-                tabIndex={0}
-                aria-label="Enlarge campus facilities photo"
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[4]); } }}
-                onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[4])}
-                style={{ cursor: 'pointer' }}
-                title="Click to expand campus photos"
-              >
-                <img
-                  src="/images/campus-lab.svg"
-                  alt="Illustration of college science laboratories and learning spaces"
-                  loading="lazy"
-                />
-                <span>Alukkal, Mariyad Campus Facilities (Click to enlarge)</span>
-              </div>
+
+              <ScrollReveal delay={60}>
+                <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+                  {[
+                    {
+                      icon: BookOpen,
+                      title: 'Central Library',
+                      description: 'Academic volumes, reference journals, and quiet reading rooms.'
+                    },
+                    {
+                      icon: FlaskConical,
+                      title: 'Science Laboratories',
+                      description: 'Dedicated physics, chemistry, botany, zoology, and psychology labs.'
+                    },
+                    {
+                      icon: Monitor,
+                      title: 'Computer Lab',
+                      description: 'Modern workstations configured for AI, data science, and programming.'
+                    },
+                    {
+                      icon: Building2,
+                      title: 'Auditorium (Abdurahiman Hall)',
+                      description: 'Main venue for conferences, seminars, and cultural gatherings.'
+                    },
+                    {
+                      icon: Utensils,
+                      title: 'Cafeteria',
+                      description: 'Clean, welcoming campus dining and refreshments throughout the day.'
+                    },
+                    {
+                      icon: Home,
+                      title: "Girls' Hostel",
+                      description: 'Safe, supervised residential accommodation within campus grounds.'
+                    },
+                    {
+                      icon: Trophy,
+                      title: 'Multi-Purpose Basketball Court',
+                      description: 'Outdoor court supporting athletics, tournaments, and student fitness.'
+                    },
+                    {
+                      icon: Wifi,
+                      title: 'High-Speed Optical Wi-Fi',
+                      description: 'Campus-wide fiber connectivity for research and digital learning.'
+                    }
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.title} className="flex items-start gap-4 pb-6 border-b border-gray-200">
+                        <Icon className="w-5 h-5 text-[#065F46] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                        <div className="min-w-0">
+                          <h3 className="text-base font-semibold text-[#0F172A]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-sm text-[#475569] leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={120}>
+                <button
+                  type="button"
+                  aria-label="Enlarge campus entrance photograph"
+                  onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[0])}
+                  className="mt-14 block w-full rounded-2xl overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#065F46] focus-visible:ring-offset-4"
+                >
+                  <img
+                    src="/campus-entrance.png"
+                    alt="Main academic block and campus entrance of H.M. College of Science and Technology, Manjeri"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-[260px] sm:h-[380px] lg:h-[480px] object-cover object-[center_45%] block"
+                  />
+                </button>
               </ScrollReveal>
             </div>
           </section>
@@ -2152,16 +2280,33 @@ export default function App() {
             </div>
           </section>
 
-          <div className="course-detail-actions">
-            <button
-              type="button"
-              onClick={() => openApplicationForm(selectedCourseInfo.id)}
-              className="btn p"
-            >
-              <span>Apply for this Programme</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
+          {(() => {
+            const deptMeta = getCourseDepartmentMeta(selectedCourseInfo);
+            return (
+              <div className="panel course-hod-card flex flex-col sm:flex-row sm:items-center gap-5 text-left">
+                <div
+                  aria-hidden="true"
+                  className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0"
+                >
+                  <UserRound className="w-7 h-7 text-[#065F46]" strokeWidth={1.5} />
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#065F46]">
+                    HEAD OF DEPARTMENT
+                  </span>
+                  <h2 className="mt-1 text-lg font-bold text-[#0F172A] mb-0">
+                    Prof. [HOD Name]
+                  </h2>
+                  <p className="mt-0.5 text-sm font-medium text-[#475569]">
+                    {deptMeta.qualification}
+                  </p>
+                  <p className="mt-1 text-sm text-[#475569]">
+                    {deptMeta.departmentName} · Academic Office: 0483 2767077 · hmcmanjeri@gmail.com
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
         </main>
       )}
 
@@ -2299,7 +2444,7 @@ export default function App() {
                   className="site-footer-link"
                   onClick={(e) => { e.preventDefault(); navigateTo('home', 'about'); }}
                 >
-                  Principal&apos;s Message
+                  Principal &amp; Manager
                 </a>
               </li>
             </ul>
