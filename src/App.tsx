@@ -23,7 +23,8 @@ import {
   Utensils,
   Home,
   Trophy,
-  Wifi
+  Wifi,
+  Image as ImageIcon
 } from 'lucide-react';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
 import GreenTouchEffect from './components/GreenTouchEffect';
@@ -1551,20 +1552,15 @@ export default function App() {
               </ScrollReveal>
 
               <ScrollReveal delay={120}>
-                <button
-                  type="button"
-                  aria-label="Enlarge campus entrance photograph"
-                  onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[0])}
-                  className="mt-14 block w-full rounded-2xl overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#065F46] focus-visible:ring-offset-4"
+                <div
+                  aria-label="Campus photograph placeholder"
+                  className="mt-14 w-full h-[220px] sm:h-[280px] rounded-2xl bg-[#F9FAFB] border border-emerald-200/60 shadow-[0_8px_30px_rgba(16,185,129,0.12)] flex flex-col items-center justify-center gap-2.5 text-center px-6"
                 >
-                  <img
-                    src="/campus-entrance.png"
-                    alt="Main academic block and campus entrance of H.M. College of Science and Technology, Manjeri"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-[260px] sm:h-[380px] lg:h-[480px] object-cover object-[center_45%] block"
-                  />
-                </button>
+                  <ImageIcon className="w-8 h-8 text-[#065F46]" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#475569]">
+                    Campus Photograph
+                  </span>
+                </div>
               </ScrollReveal>
             </div>
           </section>
