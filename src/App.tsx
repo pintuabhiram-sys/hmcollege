@@ -5,8 +5,6 @@ import {
   CheckCircle2,
   Printer,
   UserRound,
-  Award,
-  Bell,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
@@ -24,7 +22,8 @@ import {
   Home,
   Trophy,
   Wifi,
-  Image as ImageIcon
+  Compass,
+  Lightbulb
 } from 'lucide-react';
 import CampusCarousel, { CarouselSlide } from './components/CampusCarousel';
 import GreenTouchEffect from './components/GreenTouchEffect';
@@ -184,15 +183,18 @@ const readAdmissionDraft = (): AdmissionDraft | null => {
         }
       : null;
 
+    const resolvedDateOfBirth = readString(parsed.dateOfBirth) ||
+      (readString(parsed.dobDay) && readString(parsed.dobMonth) && readString(parsed.dobYear)
+        ? `${readString(parsed.dobDay)}/${readString(parsed.dobMonth)}/${readString(parsed.dobYear)}`
+        : summary?.dateOfBirth || '');
+    const dobParts = resolvedDateOfBirth.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
     return {
       fullName: readString(parsed.fullName),
-      dobDay: readString(parsed.dobDay),
-      dobMonth: readString(parsed.dobMonth),
-      dobYear: readString(parsed.dobYear),
-      dateOfBirth: readString(parsed.dateOfBirth) ||
-        (readString(parsed.dobDay) && readString(parsed.dobMonth) && readString(parsed.dobYear)
-          ? `${readString(parsed.dobDay)}/${readString(parsed.dobMonth)}/${readString(parsed.dobYear)}`
-          : summary?.dateOfBirth || ''),
+      dobDay: readString(parsed.dobDay) || dobParts?.[1] || '',
+      dobMonth: readString(parsed.dobMonth) || dobParts?.[2] || '',
+      dobYear: readString(parsed.dobYear) || dobParts?.[3] || '',
+      dateOfBirth: resolvedDateOfBirth,
       gender: readString(parsed.gender),
       mobile: readString(parsed.mobile),
       admissionQuota: readString(parsed.admissionQuota),
@@ -391,7 +393,7 @@ const getCourseDepartmentMeta = (course: CourseSummary) => {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'academics' | 'course' | 'portal' | 'apply'>('home');
-  const [activeNavItem, setActiveNavItem] = useState<'home' | 'academics' | 'portal' | 'contact' | 'apply'>('home');
+  const [activeNavItem, setActiveNavItem] = useState<'home' | 'about' | 'academics' | 'portal' | 'contact' | 'apply'>('home');
   const hasUnsentApplicationRef = useRef(false);
   const currentPageRef = useRef<'home' | 'academics' | 'course' | 'portal' | 'apply'>('home');
   const navigateToRef = useRef<(page: 'home' | 'academics' | 'portal' | 'apply', anchor?: string) => void>(() => {});
@@ -478,6 +480,10 @@ export default function App() {
       hasUnsentApplicationRef.current &&
       (event?.type === 'popstate' || window.location.hash.toLowerCase() !== '#apply')
     ) {
+      const targetUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      const isLeavingToOtherUrl =
+        window.location.hash.toLowerCase() !== '#apply' &&
+        window.location.pathname.replace(/\/+$/, '') !== '/apply';
       window.history.pushState({ applyTrap: true }, '', '/#apply');
       currentPageRef.current = 'apply';
       setCurrentPage('apply');
@@ -486,7 +492,12 @@ export default function App() {
         hasUnsentApplicationRef.current = false;
         backGuardArmedRef.current = false;
         setShowLeaveApplyModal(false);
-        navigateToRef.current('home');
+        if (isLeavingToOtherUrl) {
+          window.history.replaceState({}, '', targetUrl);
+          syncNavigationFromUrl();
+        } else {
+          navigateToRef.current('home');
+        }
       });
       setShowLeaveApplyModal(true);
       return;
@@ -538,7 +549,8 @@ export default function App() {
         }
       });
     } else {
-      const sectionItems: Record<string, 'home' | 'contact'> = {
+      const sectionItems: Record<string, 'home' | 'about' | 'contact'> = {
+        '#about': 'about',
         '#contact': 'contact'
       };
       setActiveNavItem(sectionItems[hash] || 'home');
@@ -573,13 +585,14 @@ export default function App() {
   useEffect(() => {
     if (currentPage !== 'home') return;
 
-    const sectionItems: Array<[string, 'home' | 'contact']> = [
+    const sectionItems: Array<[string, 'home' | 'about' | 'contact']> = [
       ['home', 'home'],
+      ['about', 'about'],
       ['contact', 'contact']
     ];
     const observedSections = sectionItems
       .map(([id, item]) => ({ element: document.getElementById(id), item }))
-      .filter((section): section is { element: HTMLElement; item: 'home' | 'contact' } => Boolean(section.element));
+      .filter((section): section is { element: HTMLElement; item: 'home' | 'about' | 'contact' } => Boolean(section.element));
 
     if (!('IntersectionObserver' in window) || observedSections.length === 0) return;
 
@@ -652,7 +665,7 @@ export default function App() {
 
       currentPageRef.current = page;
       setCurrentPage(page);
-      setActiveNavItem(page === 'home' ? (anchor === 'contact' ? 'contact' : 'home') : page);
+      setActiveNavItem(page === 'home' ? (anchor === 'contact' ? 'contact' : anchor === 'about' ? 'about' : 'home') : page);
       setMenuOpen(false);
       window.requestAnimationFrame(() => {
         if (page === 'home') {
@@ -926,9 +939,6 @@ export default function App() {
     (course) => (course.degree === 'UG' || course.programType === 'FYUGP') && course.category === 'Commerce'
   );
   const postgraduateCourses = filteredAllCourses.filter((course) => course.degree === 'PG');
-  const applicationUndergraduateCourses = COURSES_SUMMARY.filter(
-    (course) => course.degree === 'UG' || course.programType === 'FYUGP'
-  );
 
   const ugCourses = COURSES_SUMMARY.filter(
     (course) => course.degree === 'UG' || course.programType === 'FYUGP'
@@ -984,7 +994,7 @@ export default function App() {
                 {course.category}
               </span>
             </div>
-            <p className="course-description line-clamp-2">{course.highlights}</p>
+            <p className="course-description line-clamp-2">{course.summary}</p>
             <span className="course-seats">{course.seats}</span>
           </button>
         </ScrollReveal>
@@ -1068,6 +1078,20 @@ export default function App() {
                   Home
                 </a>
               </li>
+              <li>
+                <a
+                  href="/#about"
+                  className={`nav-link ${activeNavItem === 'about' ? 'active' : ''}`}
+                  aria-current={activeNavItem === 'about' ? 'page' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('home', 'about');
+                    setMenuOpen(false);
+                  }}
+                >
+                  About Us
+                </a>
+              </li>
               <li className="nav-dropdown">
                 <a
                   href="/#academics"
@@ -1117,7 +1141,7 @@ export default function App() {
                   ))}
                 </div>
               </li>
-              <li className="nav-mobile-courses-wrap" style={{ display: menuOpen ? 'block' : 'none' }}>
+              <li className="nav-mobile-courses-wrap">
                 <button
                   type="button"
                   className="nav-mobile-courses-toggle"
@@ -1227,14 +1251,6 @@ export default function App() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <button
-              type="button"
-              onClick={() => openApplicationForm()}
-              className="btn p"
-              style={{ padding: '12px 26px', minHeight: '48px', fontSize: '16px' }}
-            >
-              Apply Now
-            </button>
-            <button
               id="mb"
               type="button"
               className="nav-menu-toggle"
@@ -1263,29 +1279,12 @@ export default function App() {
               ----------------------------------------------------------------- */}
           <div id="home" className="hero-wrapper relative overflow-hidden">
             <CampusCarousel
-              slides={OFFICIAL_SLIDES}
+              slides={OFFICIAL_SLIDES.slice(0, 1)}
               activeIndex={activeSlideIndex}
               onChangeIndex={setActiveSlideIndex}
               onOpenLightbox={setActiveLightboxSlide}
               isLightboxOpen={Boolean(activeLightboxSlide)}
               autoplayIntervalMs={4500}
-              announcements={[
-                {
-                  label: 'UG Admissions',
-                  text: 'CUFGP 2026–27 Admissions Open (UGCAP Code: HMC) — B.Sc AI Honours, Sciences, B.Com & PGCAP Master’s',
-                  onClick: () => setActiveNotice(ADMISSION_NOTICE)
-                },
-                {
-                  label: 'Postgraduate',
-                  text: 'PGCAP 2026 Admissions Open — M.Sc Psychology, Geography, Physics, M.Com Finance & MSW Disaster Management',
-                  onClick: () => setActiveNotice(POSTGRADUATE_NOTICE)
-                },
-                {
-                  label: 'University Ranks',
-                  text: 'Calicut University Rank Holders 2024–25 — 1st & 7th Rank in B.Sc IT and 2nd Rank in B.Sc Zoology',
-                  onClick: () => setActiveLightboxSlide(OFFICIAL_SLIDES[1])
-                }
-              ]}
             />
 
             {showUnsentApplicationReminder && (
@@ -1337,13 +1336,42 @@ export default function App() {
             )}
           </div>
 
+          <section aria-label="Academic programme highlights" className="course-count-strip">
+            <div className="wrap">
+              <ScrollReveal className="course-count-reveal">
+              <div className="course-count-panel">
+                <div className="course-count-heading">
+                  <span className="course-count-eyebrow">Find your path</span>
+                  <h2>Programmes for every ambition</h2>
+                </div>
+                <div className="course-count-items">
+                  <div className="course-count-item"><strong>{ugCourses.length}</strong><span>Undergraduate<br />programmes</span></div>
+                  <div className="course-count-item"><strong>{pgCourses.length}</strong><span>Postgraduate<br />programmes</span></div>
+                  <div className="course-count-item"><strong>{COURSES_SUMMARY.length}</strong><span>Programmes<br />to explore</span></div>
+                </div>
+                <button type="button" className="course-count-link" onClick={() => navigateTo('academics', 'academics-programmes')}>
+                  Explore courses <ArrowRight aria-hidden="true" size={17} />
+                </button>
+              </div>
+              </ScrollReveal>
+            </div>
+          </section>
+
           {/* ---------------------------------------------------------------------
               ABOUT SECTION (Minimal Editorial: Principal & Manager's Thought)
               --------------------------------------------------------------------- */}
           <section id="about" className="bg-white border-t border-gray-200 py-20">
             <div className="wrap">
               <ScrollReveal delay={0}>
-                <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+                <div className="mb-8 text-center">
+                  <span className="inline-flex items-center rounded-full bg-[#E8F5EE] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#065F46]">Leadership</span>
+                  <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0F172A] md:text-4xl">Thoughts</h2>
+                </div>
+              </ScrollReveal>
+              <div className="grid gap-8 lg:grid-cols-2">
+              <ScrollReveal delay={0} className="leadership-left-reveal">
+                <article className="leadership-message-card h-full rounded-2xl border border-gray-200 bg-white p-7 shadow-sm md:p-9">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-6 md:gap-8">
                   <div
                     aria-hidden="true"
                     className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-[#F9FAFB] border border-gray-200 flex flex-col items-center justify-center shrink-0 text-center px-3"
@@ -1353,12 +1381,12 @@ export default function App() {
                       Principal
                     </span>
                   </div>
-                  <div className="border-l-2 border-[#065F46] pl-6 max-w-2xl">
+                  <div className="border-l-2 border-[#065F46] pl-6">
                     <span className="block text-xs font-semibold uppercase tracking-widest text-[#065F46] mb-3">
-                      Principal&apos;s Message
+                      Principal&apos;s Thought
                     </span>
                     <blockquote className="font-[Figtree,sans-serif] text-lg md:text-xl font-normal leading-relaxed text-[#0F172A] tracking-normal m-0">
-                      Education at H.M College goes beyond textbooks—combining the CUFGP Honours curriculum, modern science and computing labs, and dedicated faculty mentorship to shape the next generation of thinkers, innovators, and leaders.
+                      We are committed to quality education, practical learning, and personal guidance. Our goal is to help every student grow in knowledge, confidence, and character.
                     </blockquote>
                     <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
                       <strong className="font-semibold text-[#0F172A]">Mrs. Shabana (M.A.)</strong>
@@ -1366,12 +1394,12 @@ export default function App() {
                     </p>
                   </div>
                 </div>
+                </article>
               </ScrollReveal>
 
-              <hr className="border-0 border-t border-gray-200 my-14" />
-
-              <ScrollReveal delay={80}>
-                <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+              <ScrollReveal delay={80} className="leadership-right-reveal">
+                <article className="leadership-message-card h-full rounded-2xl border border-gray-200 bg-white p-7 shadow-sm md:p-9">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-6 md:gap-8">
                   <div
                     aria-hidden="true"
                     className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-[#F9FAFB] border border-gray-200 flex flex-col items-center justify-center shrink-0 text-center px-3"
@@ -1383,17 +1411,77 @@ export default function App() {
                       Founding Member
                     </span>
                   </div>
-                  <div className="border-l-2 border-[#065F46] pl-6 max-w-2xl">
+                  <div className="border-l-2 border-[#065F46] pl-6">
                     <span className="block text-xs font-semibold uppercase tracking-widest text-[#065F46] mb-3">
                       Manager&apos;s Thought
                     </span>
                     <blockquote className="font-[Figtree,sans-serif] text-lg md:text-xl font-normal leading-relaxed text-[#0F172A] tracking-normal m-0">
-                      True progress is achieved when scientific inquiry is united with humanistic values. Our vision is to nurture a vibrant academic space where innovative, future-ready disciplines empower students and teachers to create meaningful solutions for society.
+                      We aim to provide a supportive learning environment where students can build strong skills, explore their interests, and prepare for meaningful careers and service to society.
                     </blockquote>
                     <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
                       <strong className="font-semibold text-[#0F172A]">Abdul Basheer K.P.</strong>
                       <span className="text-[#475569]">Manager, H.M. College of Science and Technology, Manjeri</span>
                     </p>
+                  </div>
+                </div>
+                </article>
+              </ScrollReveal>
+              </div>
+            </div>
+          </section>
+
+          <section id="vision-mission" className="bg-[#F8FAF9] border-t border-gray-200 py-16 md:py-20">
+            <div className="wrap">
+              <ScrollReveal delay={0}>
+                <div className="vision-feature-card relative overflow-hidden rounded-3xl border border-[#D7E8E0] bg-white p-7 shadow-[0_18px_55px_rgba(6,95,70,0.12)] md:p-10">
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#DDF3E8] opacity-70 blur-3xl" />
+                  <div className="relative">
+                    <div className="mb-8 text-center">
+                      <span className="inline-flex items-center rounded-full bg-[#E8F5EE] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#065F46]">Our direction</span>
+                      <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0F172A] md:text-4xl">Vision &amp; Mission</h2>
+                      <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#475569]">The purpose that guides learning, discovery, and service at H.M. College.</p>
+                    </div>
+                    <div className="grid gap-5 md:grid-cols-2">
+                      <article className="vision-mission-card rounded-2xl border border-[#DCEBE3] bg-[#F8FCF9] p-6 md:p-7">
+                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#E2F2E9] text-[#065F46]"><Compass aria-hidden="true" className="h-6 w-6" /></div>
+                        <h3 className="mb-3 text-xl font-bold text-[#065F46]">Our Vision</h3>
+                        <p className="m-0 leading-relaxed text-[#334155]">To nurture a vibrant academic community where scientific inquiry, humanistic values, and future-ready learning empower students to become thoughtful, innovative contributors to society.</p>
+                      </article>
+                      <article className="vision-mission-card rounded-2xl border border-[#DCEBE3] bg-[#F8FCF9] p-6 md:p-7">
+                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#E2F2E9] text-[#065F46]"><Lightbulb aria-hidden="true" className="h-6 w-6" /></div>
+                        <h3 className="mb-3 text-xl font-bold text-[#065F46]">Our Mission</h3>
+                        <p className="m-0 leading-relaxed text-[#334155]">To provide inclusive, high-quality education through dedicated teaching, modern learning facilities, and meaningful mentorship—helping every student build knowledge, confidence, and a commitment to serve.</p>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
+          </section>
+
+          <section id="goals-objectives" className="bg-white border-t border-gray-200 py-16 md:py-20">
+            <div className="wrap">
+              <ScrollReveal delay={0}>
+                <div className="goals-objectives-panel rounded-3xl border border-[#D7E8E0] bg-[#F8FCF9] p-7 md:p-10">
+                  <div className="mb-8 text-center">
+                    <span className="inline-flex items-center rounded-full bg-[#E8F5EE] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#065F46]">Our commitment</span>
+                    <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0F172A] md:text-4xl">Goals &amp; Objectives</h2>
+                    <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#475569]">What we work toward every day to help students learn, grow, and contribute.</p>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {[
+                      'Deliver accessible, high-quality education grounded in strong academic foundations.',
+                      'Build practical, digital, and critical-thinking skills for further study and meaningful work.',
+                      'Encourage curiosity, research, creativity, and lifelong learning.',
+                      'Support students through inclusive teaching, mentoring, and a safe campus community.',
+                      'Promote integrity, respect, environmental responsibility, and service to society.',
+                      'Strengthen links with families, communities, and the wider world of learning and work.'
+                    ].map((objective, index) => (
+                      <article key={objective} className="goal-objective-card rounded-2xl border border-[#DCEBE3] bg-white p-5">
+                        <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#E8F5EE] text-sm font-bold text-[#065F46]">{String(index + 1).padStart(2, '0')}</span>
+                        <p className="m-0 leading-relaxed text-[#334155]">{objective}</p>
+                      </article>
+                    ))}
                   </div>
                 </div>
               </ScrollReveal>
@@ -1431,6 +1519,7 @@ export default function App() {
                   className="note"
                   role="button"
                   tabIndex={0}
+                  aria-label="View B.Sc. AI Honours programme details"
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const aiCourse = COURSES_SUMMARY.find(c => c.id === 'bsc-ai'); if (aiCourse) openCoursePage(aiCourse); } }}
                   onClick={() => {
                     const aiCourse = COURSES_SUMMARY.find(c => c.id === 'bsc-ai');
@@ -1461,7 +1550,7 @@ export default function App() {
                 </div>
                 </ScrollReveal>
                 <ScrollReveal delay={240}>
-                <div className="note" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[2]); } }} onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[2])}>
+                <div className="note" role="button" tabIndex={0} aria-label="View University of Calicut Rank Holders 2024-25" onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxSlide(OFFICIAL_SLIDES[2]); } }} onClick={() => setActiveLightboxSlide(OFFICIAL_SLIDES[2])}>
                   <span className="note-category">Achievements</span>
                   <b>Rank Holders 2024-25</b>
                   <span>Celebrating 1st &amp; 7th Rank in BSc IT and 2nd Rank in BSc Zoology under Calicut University.</span>
@@ -1489,8 +1578,8 @@ export default function App() {
                 </div>
               </ScrollReveal>
 
-              <ScrollReveal delay={60}>
-                <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+              <ScrollReveal delay={60} className="campus-facilities-reveal">
+                <div className="campus-facilities-card mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3">
                   {[
                     {
                       icon: BookOpen,
@@ -1535,7 +1624,7 @@ export default function App() {
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
-                      <div key={item.title} className="flex items-start gap-4 pb-6 border-b border-gray-200">
+                      <div key={item.title} className="campus-facility-item flex items-start gap-4 pb-5 border-b">
                         <Icon className="w-5 h-5 text-[#065F46] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                         <div className="min-w-0">
                           <h3 className="text-base font-semibold text-[#0F172A]">
@@ -1552,15 +1641,12 @@ export default function App() {
               </ScrollReveal>
 
               <ScrollReveal delay={120}>
-                <div
-                  aria-label="Campus photograph placeholder"
-                  className="mt-14 w-full h-[220px] sm:h-[280px] rounded-2xl bg-[#F9FAFB] border border-emerald-200/60 shadow-[0_8px_30px_rgba(16,185,129,0.12)] flex flex-col items-center justify-center gap-2.5 text-center px-6"
-                >
-                  <ImageIcon className="w-8 h-8 text-[#065F46]" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#475569]">
-                    Campus Photograph
-                  </span>
-                </div>
+                <img
+                  src="/images/campus-aerial.svg"
+                  alt="Illustrated view of H.M. College campus among the green hills around Manjeri"
+                  loading="lazy"
+                  className="mt-14 block h-[220px] w-full rounded-2xl border border-emerald-200/60 object-cover shadow-[0_8px_30px_rgba(16,185,129,0.12)] sm:h-[280px]"
+                />
               </ScrollReveal>
             </div>
           </section>
@@ -1824,14 +1910,14 @@ export default function App() {
                   >
                     <option value="">Select a programme</option>
                     <optgroup label="CUFYUGP 4-Year Honours">
-                      {applicationUndergraduateCourses.map((course) => (
+                      {ugCourses.map((course) => (
                         <option key={course.id} value={course.id}>
                           {course.name}
                         </option>
                       ))}
                     </optgroup>
                     <optgroup label="Postgraduate Master's">
-                      {postgraduateCourses.map((course) => (
+                      {pgCourses.map((course) => (
                         <option key={course.id} value={course.id}>
                           {course.name}
                         </option>
@@ -2249,19 +2335,40 @@ export default function App() {
                 </div>
               </div>
 
-              <h1 className="course-detail-title">{selectedCourseInfo.name}</h1>
+              <h1 className={`course-detail-title ${selectedCourseInfo.id === 'bsc-ai' ? 'course-detail-title-ai' : ''}`}>{selectedCourseInfo.name}</h1>
               {selectedCourseInfo.summary && (
                 <p className="course-detail-summary">{selectedCourseInfo.summary}</p>
               )}
             </div>
 
             <div className="course-detail-media">
-              <img
-                src={selectedCourseInfo.image}
-                alt={selectedCourseInfo.name}
-                loading="eager"
-                referrerPolicy="no-referrer"
-              />
+              <button
+                type="button"
+                className="course-detail-image-button"
+                aria-label={`Enlarge ${selectedCourseInfo.name} image`}
+                onPointerDown={(e) => {
+                  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+                  e.currentTarget.animate(
+                    [{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
+                    { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }
+                  );
+                }}
+                onClick={() => setActiveLightboxSlide({
+                  id: 1000 + COURSES_SUMMARY.findIndex((course) => course.id === selectedCourseInfo.id),
+                  src: selectedCourseInfo.image,
+                  title: selectedCourseInfo.name,
+                  subtitle: selectedCourseInfo.summary,
+                  alt: `${selectedCourseInfo.name} course illustration`,
+                  imageFit: 'contain'
+                })}
+              >
+                <img
+                  src={selectedCourseInfo.image}
+                  alt={selectedCourseInfo.name}
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                />
+              </button>
             </div>
           </section>
 
@@ -2291,13 +2398,13 @@ export default function App() {
                     HEAD OF DEPARTMENT
                   </span>
                   <h2 className="mt-1 text-lg font-bold text-[#0F172A] mb-0">
-                    Prof. [HOD Name]
+                    {deptMeta.departmentName}
                   </h2>
                   <p className="mt-0.5 text-sm font-medium text-[#475569]">
                     {deptMeta.qualification}
                   </p>
                   <p className="mt-1 text-sm text-[#475569]">
-                    {deptMeta.departmentName} · Academic Office: 0483 2767077 · hmcmanjeri@gmail.com
+                    Academic Office: 0483 2767077 · hmcmanjeri@gmail.com
                   </p>
                 </div>
               </div>
@@ -2322,15 +2429,6 @@ export default function App() {
                   onClick={(e) => { e.preventDefault(); navigateTo('home'); }}
                 >
                   Home
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#apply"
-                  className="site-footer-link"
-                  onClick={(e) => { e.preventDefault(); openApplicationForm(); }}
-                >
-                  2026 Admissions
                 </a>
               </li>
               <li>
@@ -2789,16 +2887,6 @@ export default function App() {
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: '24px' }}>
               <button type="button" className="btn s" onClick={() => setActiveNotice(null)}>
                 Close
-              </button>
-              <button
-                type="button"
-                className="btn p"
-                onClick={() => {
-                  setActiveNotice(null);
-                  openApplicationForm();
-                }}
-              >
-                Apply Now — 2026 Admissions
               </button>
             </div>
           </div>

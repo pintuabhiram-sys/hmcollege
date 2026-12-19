@@ -187,10 +187,6 @@ export default function CampusCarousel({
       aria-labelledby={headingId}
       className="w-full bg-[#f6f7f5]"
     >
-      <h1 id={headingId} className="sr-only">
-        H.M. College of Science and Technology, Manjeri — Campus &amp; Academic Highlights
-      </h1>
-
       <div
         className="outline-none w-full"
         onMouseEnter={() => setIsHovered(true)}
@@ -297,21 +293,22 @@ export default function CampusCarousel({
                       }`}
                     >
                       {isBroken ? (
-                        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-gradient-to-br from-[#eef5f0] to-[#dce9e0] text-[#12503f]">
+                        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-white text-[#12503f]">
                           <ImageOff className="w-10 h-10 opacity-70" aria-hidden="true" />
-                          <p className="m-0 font-bold text-base">{slide.title}</p>
-                          <p className="m-0 text-sm text-gray-600 max-w-md">{slide.subtitle}</p>
                         </div>
                       ) : (
-                        <img
-                          src={slide.src}
-                          alt={slide.alt}
-                          referrerPolicy="no-referrer"
-                          loading={idx === 0 ? 'eager' : 'lazy'}
-                          onError={() => handleImageError(slide.id)}
-                          className={`hero-slide-image w-full h-full ${fitClass} block transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
-                          style={{ objectPosition: slide.imagePosition ?? (slide.imageFit === 'contain' ? 'center' : 'center 45%') }}
-                        />
+                        <>
+                          <img
+                            src={slide.src}
+                            alt={slide.alt}
+                            referrerPolicy="no-referrer"
+                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            onError={() => handleImageError(slide.id)}
+                            className={`hero-slide-image w-full h-full ${fitClass} block transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+                            style={{ objectPosition: slide.imagePosition ?? (slide.imageFit === 'contain' ? 'center' : 'center 45%') }}
+                          />
+                          <div className="hero-image-bottom-glow" aria-hidden="true" />
+                        </>
                       )}
 
                       {/* Subtle integrated scene labels inside the illustration */}
@@ -330,56 +327,64 @@ export default function CampusCarousel({
                       )}
                     </div>
 
-                    {/* Responsive Caption: stacked below image on small phones, overlaid with scrim on sm+ */}
-                    <div className="sm:absolute sm:inset-x-0 sm:bottom-0 px-4 py-3 sm:px-8 sm:pt-10 sm:pb-4 bg-gray-900 sm:bg-transparent sm:bg-gradient-to-t sm:from-gray-950/85 sm:via-gray-950/45 sm:to-transparent text-white">
-                      <div className="min-w-0">
-                        <strong
-                          className="block text-base sm:text-lg font-bold text-white leading-snug"
-                          style={{ fontFamily: '"Bricolage Grotesque", Figtree, sans-serif' }}
-                        >
-                          {slide.title}
-                        </strong>
-                        <span className="block text-xs sm:text-sm text-gray-200 mt-0.5 line-clamp-2">
-                          {slide.subtitle}
-                        </span>
-                      </div>
-                    </div>
+                    {/* Intentionally no visible caption: keep the hero image clear. */}
                   </button>
                 </div>
               );
             })}
           </div>
 
-          <button
-            type="button"
-            className="carousel-nav-btn carousel-nav-prev"
-            aria-label="Previous slide"
-            onClick={goToPrev}
-          >
-            <ChevronLeft
-              className="carousel-nav-icon"
-              aria-hidden="true"
-              stroke="#ffffff"
-              strokeWidth={2.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </button>
-          <button
-            type="button"
-            className="carousel-nav-btn carousel-nav-next"
-            aria-label="Next slide"
-            onClick={goToNext}
-          >
-            <ChevronRight
-              className="carousel-nav-icon"
-              aria-hidden="true"
-              stroke="#ffffff"
-              strokeWidth={2.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </button>
+          <div className="hero-copy-overlay pointer-events-none absolute inset-0 z-10 flex items-end">
+            <div className="hero-copy-inner">
+              <span className="hero-copy-eyebrow">H.M. College of Science &amp; Technology · Manjeri</span>
+              <h1 id={headingId}>
+                <span className="hero-word">A</span>{' '}
+                <span className="hero-word">better</span>{' '}
+                <span className="hero-word">place</span>{' '}
+                <span className="hero-word">to</span>{' '}
+                <span className="hero-word">learn,</span><br className="hidden sm:block" />{' '}
+                <span className="hero-word">grow,</span>{' '}
+                <span className="hero-word">and</span>{' '}
+                <span className="hero-word">succeed.</span>
+              </h1>
+              <p>Build knowledge, discover your strengths, and prepare for what’s next.</p>
+            </div>
+          </div>
+
+          {slides.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="carousel-nav-btn carousel-nav-prev"
+                aria-label="Previous slide"
+                onClick={goToPrev}
+              >
+                <ChevronLeft
+                  className="carousel-nav-icon"
+                  aria-hidden="true"
+                  stroke="#ffffff"
+                  strokeWidth={2.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </button>
+              <button
+                type="button"
+                className="carousel-nav-btn carousel-nav-next"
+                aria-label="Next slide"
+                onClick={goToNext}
+              >
+                <ChevronRight
+                  className="carousel-nav-icon"
+                  aria-hidden="true"
+                  stroke="#ffffff"
+                  strokeWidth={2.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </button>
+            </>
+          )}
         </div>
       </div>
     </section>

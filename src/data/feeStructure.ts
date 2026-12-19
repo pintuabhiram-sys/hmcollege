@@ -437,7 +437,7 @@ export interface CourseSummary {
   feePerSem: number;
   eligibility: string;
   highlights: string;
-  summary?: string;
+  summary: string;
   image: string;
 }
 
@@ -456,7 +456,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 24000,
     eligibility: 'Pass in Higher Secondary (+2) with Mathematics / Computer Science / Informatics Practices or recognized equivalent under Calicut University UGCAP.',
     highlights: 'Machine Learning, Robotics, Deep Learning, NLP, Generative AI & Blockchain Technology under CUFGP 2024 Regulations.',
-    summary: 'Explore the future of technology with the B.Sc. Artificial Intelligence (AI) Honours programme. This four-year degree introduces you to machine learning, robotics, deep learning, natural language processing, and generative AI through a curriculum designed to connect essential concepts with practical applications. Build the knowledge and skills to understand intelligent technologies and prepare for opportunities in a rapidly evolving digital world.',
+    summary: 'Study artificial intelligence, machine learning, robotics, and data-driven technologies. Build practical skills for further study and careers in the digital sector.',
     image: '/images/courses/bsc-ai.svg'
   },
   {
@@ -470,7 +470,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 21500,
     eligibility: 'Pass in +2 with Mathematics or Computer Science as a subject.',
     highlights: 'Full-stack software engineering, Cloud systems, Cybersecurity, and hands-on coding laboratories.',
-    summary: 'Build practical technology skills with the B.Sc. Information Technology Honours programme. Explore full-stack software engineering, cloud systems, and cybersecurity, supported by hands-on coding laboratories. Develop the knowledge to create, secure, and maintain the digital systems used across today’s connected world.',
+    summary: 'Learn software development, cloud computing, and cybersecurity through practical IT coursework. Prepare to design and support the digital systems used by organizations.',
     image: '/images/courses/bsc-it.svg'
   },
   {
@@ -484,7 +484,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 19000,
     eligibility: 'Pass in +2 Higher Secondary in any stream from recognized board.',
     highlights: 'Cognitive Science, Clinical counseling, Neuropsychology, and advanced psychometric testing lab.',
-    summary: 'Understand human thought and behaviour with the B.Sc. Psychology Honours programme. Explore cognitive science, clinical counselling, and neuropsychology, and gain exposure to psychometric testing in a dedicated laboratory. Build a foundation for further study and work in psychology and related fields.',
+    summary: 'Study human behaviour, cognition, and mental processes. Coursework and practical exposure provide a foundation for further study and work in psychology-related fields.',
     image: '/images/courses/bsc-psy.svg'
   },
   {
@@ -498,6 +498,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 14500,
     eligibility: 'Pass in +2 Higher Secondary with Physics and Mathematics.',
     highlights: 'Quantum mechanics, Condensed matter, Advanced optics, Electronics lab, and Computational physics.',
+    summary: 'Explore the principles of matter, energy, and the physical world. Combine core theory with laboratory and computational work in areas such as optics and quantum physics.',
     image: '/images/courses/bsc-phy.svg'
   },
   {
@@ -511,6 +512,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15500,
     eligibility: 'Pass in +2 with Chemistry and Mathematics / Biology.',
     highlights: 'Organic synthesis, Analytical instrumentation, Polymer chemistry, and Green chemical methods.',
+    summary: 'Build a strong foundation in chemical principles and laboratory methods. Study areas such as organic chemistry, analytical techniques, polymers, and sustainable chemistry.',
     image: '/images/courses/bsc-chem.svg'
   },
   {
@@ -524,6 +526,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 13000,
     eligibility: 'Pass in +2 with Mathematics group or equivalent.',
     highlights: 'Linear algebra, Real analysis, Data modeling, Graph theory, and Mathematical computing.',
+    summary: 'Develop mathematical reasoning and problem-solving skills through topics such as algebra, analysis, data modelling, and computing. Prepare for further study and analytical careers.',
     image: '/images/courses/bsc-math.svg'
   },
   {
@@ -537,7 +540,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 13500,
     eligibility: 'Pass in +2 in Science or Humanities group.',
     highlights: 'Geomorphology, Cartography, Satellite Remote Sensing, GIS mapping, and Field spatial surveys.',
-    summary: 'Explore the landscapes and places that shape our world with the B.Sc. Geography Honours programme. Study geomorphology, cartography, satellite remote sensing, and GIS mapping, and develop practical skills through field surveys. Build a foundation for understanding spatial patterns and using geographic tools to investigate real-world environments.',
+    summary: 'Study landscapes, people, and the spatial patterns that shape our world. Develop practical skills in mapping, GIS, remote sensing, and fieldwork.',
     image: '/images/courses/bsc-geo.svg'
   },
   {
@@ -551,7 +554,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 16500,
     eligibility: 'Pass in +2 with Science (Physics, Chemistry, Maths/Biology).',
     highlights: 'Mineralogy, Petrology, Structural geology, Paleontology, and Geoscience field training in Kerala terrain.',
-    summary: 'Discover the materials and processes that shape the Earth with the B.Sc. Geology Honours programme. Explore mineralogy, petrology, structural geology, and paleontology, with field training in Kerala’s varied terrain. Develop scientific and observational skills to investigate Earth’s history and resources.',
+    summary: 'Explore Earth materials, structures, and history through mineralogy, petrology, and fieldwork. Develop scientific skills for understanding geological processes and resources.',
     image: '/images/courses/bsc-geology.svg'
   },
   {
@@ -565,7 +568,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15000,
     eligibility: 'Pass in +2 with Biology / Life Sciences group.',
     highlights: 'Cell biology, Animal physiology, Genetics, Ecology, Applied zoology, and Biodiversity field studies.',
-    summary: 'Study animal life and the systems that sustain it with the B.Sc. Zoology Honours programme. Explore cell biology, animal physiology, genetics, ecology, and applied zoology, alongside biodiversity field studies. Build a broad foundation for understanding living organisms and the natural world.',
+    summary: 'Study animal life, from cell biology and physiology to genetics and ecology. Laboratory and field-based learning build a foundation in life sciences and biodiversity.',
     image: '/images/courses/bsc-zoology.svg'
   },
   {
@@ -579,7 +582,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 15000,
     eligibility: 'Pass in +2 with Biology / Botany / Science group.',
     highlights: 'Plant anatomy, Phytochemistry, Plant tissue culture, Horticulture, and Herbal resource exploration.',
-    summary: "Discover the fascinating world of plants with our Botany course! Learn how plants grow, make food, reproduce, and thrive in different environments, from tiny cells to vast forests. Through hands-on lab work, field visits, and plant studies, you'll explore the living green world around us and its role in sustaining life. Whether your goal is research, agriculture, forestry, or environmental conservation, this course opens the door to a rewarding career in nature and science.",
+    summary: 'Study plant structure, growth, and diversity through coursework, laboratory practice, and fieldwork. Build knowledge relevant to plant science, agriculture, and environmental studies.',
     image: '/images/courses/bsc-botany.svg'
   },
   {
@@ -593,6 +596,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 16500,
     eligibility: 'Pass in +2 with Commerce group or minimum 45% aggregate in other streams.',
     highlights: 'Corporate financial management, Investment analysis, Direct & Indirect tax, and Fintech tools.',
+    summary: 'Learn how organizations manage money, investments, and taxation. The programme builds a foundation in finance and contemporary financial tools.',
     image: '/images/courses/bcom-fin.svg'
   },
   {
@@ -606,6 +610,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 17500,
     eligibility: 'Pass in +2 with Commerce or relevant qualifying stream.',
     highlights: 'E-commerce frameworks, Tally ERP, Database administration, and Business digital systems.',
+    summary: 'Combine commerce studies with computing and business applications. Develop practical knowledge of digital systems, databases, and e-commerce.',
     image: '/images/courses/bcom-ca.svg'
   },
   {
@@ -619,6 +624,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 19500,
     eligibility: 'Pass in +2 with Commerce with high aggregate or qualifying marks.',
     highlights: 'Integrated CA/CMA preparation, Advanced corporate auditing, Strategic management, and Corporate governance.',
+    summary: 'Build advanced commerce knowledge alongside preparation aligned with CA and CMA pathways. Study accounting, auditing, taxation, and business management.',
     image: '/images/courses/bcom-prof.svg'
   },
 
@@ -636,6 +642,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 22000,
     eligibility: 'Pass in any recognized Bachelor degree (B.A / B.Sc / B.Com / BSW) with minimum 50% aggregate marks under University of Calicut PGCAP.',
     highlights: 'Specialization in Disaster Preparedness, Psychosocial Rehabilitation, Community Work, and Humanitarian Relief Logistics.',
+    summary: 'Prepare for professional social work with a focus on disaster management. Study preparedness, community support, psychosocial care, and recovery practice.',
     image: '/images/courses/msw-dm.svg'
   },
   {
@@ -649,6 +656,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 26000,
     eligibility: 'B.A / B.Sc in Psychology with minimum 50% aggregate marks from University of Calicut or recognized equivalent.',
     highlights: 'Advanced Psychometrics, Cognitive Neuroscience, Clinical Practicum, and State-of-the-Art Experimental Psychology Laboratory.',
+    summary: 'Advance your understanding of psychology through psychometrics, neuroscience, and clinical practice. Develop research and assessment skills for professional or academic pathways.',
     image: '/images/courses/msc-psy.svg'
   },
   {
@@ -662,6 +670,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 26000,
     eligibility: 'B.Sc Geography or recognized allied geospatial/earth science degree with minimum 50% marks.',
     highlights: 'GIS & Remote Sensing Lab, GPS Surveying, Spatial Analytics, Urban Planning, and Environmental Field Work.',
+    summary: 'Develop advanced skills in GIS, remote sensing, surveying, and spatial analysis. Apply geographic methods to planning and environmental questions.',
     image: '/images/courses/msc-geo.svg'
   },
   {
@@ -675,6 +684,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 26000,
     eligibility: 'B.Sc Physics with Mathematics subsidiary / complementary with minimum 50% marks under University of Calicut.',
     highlights: 'Condensed Matter Physics, Quantum Mechanics, Computational Modeling, and Advanced Optical & Electronic Instrumentation.',
+    summary: 'Study advanced physics through quantum theory, condensed matter, and computational methods. Laboratory work supports deeper understanding of physical systems and instrumentation.',
     image: '/images/courses/msc-phy.svg'
   },
   {
@@ -688,6 +698,7 @@ export const COURSES_SUMMARY: CourseSummary[] = [
     feePerSem: 20000,
     eligibility: 'B.Com or BBA degree with at least 45% aggregate marks from University of Calicut or recognized university.',
     highlights: 'Financial Derivatives, Corporate Taxation, Portfolio Theory, Financial Econometrics, and Strategic Corporate Analysis.',
+    summary: 'Build advanced knowledge in finance, taxation, investments, and financial analysis. Prepare for professional roles or further study in commerce and finance.',
     image: '/images/courses/mcom-fin.svg'
   }
 ];
