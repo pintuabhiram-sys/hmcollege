@@ -392,11 +392,11 @@ const getCourseDepartmentMeta = (course: CourseSummary) => {
 };
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'academics' | 'course' | 'portal' | 'apply'>('home');
-  const [activeNavItem, setActiveNavItem] = useState<'home' | 'about' | 'academics' | 'portal' | 'contact' | 'apply'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'academics' | 'course' | 'apply'>('home');
+  const [activeNavItem, setActiveNavItem] = useState<'home' | 'about' | 'academics' | 'contact' | 'apply'>('home');
   const hasUnsentApplicationRef = useRef(false);
-  const currentPageRef = useRef<'home' | 'academics' | 'course' | 'portal' | 'apply'>('home');
-  const navigateToRef = useRef<(page: 'home' | 'academics' | 'portal' | 'apply', anchor?: string) => void>(() => {});
+  const currentPageRef = useRef<'home' | 'academics' | 'course' | 'apply'>('home');
+  const navigateToRef = useRef<(page: 'home' | 'academics' | 'apply', anchor?: string) => void>(() => {});
   const backGuardArmedRef = useRef(false);
   const [showLeaveApplyModal, setShowLeaveApplyModal] = useState(false);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
@@ -467,12 +467,6 @@ export default function App() {
     window.history.pushState({ applyTrap: true }, '', '/#apply');
   };
 
-  // Student portal state
-  const [portalUsername, setPortalUsername] = useState('');
-  const [portalPassword, setPortalPassword] = useState('');
-  const [showPortalPassword, setShowPortalPassword] = useState(false);
-  const [isLoggedInStudent, setIsLoggedInStudent] = useState(false);
-
   // Keep routed views and home section navigation in sync with the browser URL.
  const syncNavigationFromUrl = useCallback((event?: Event) => {
     if (
@@ -503,8 +497,13 @@ export default function App() {
       return;
     }
 
-    const path = window.location.pathname.replace(/\/+$/, '') || '/';
-    const hash = window.location.hash.toLowerCase();
+    let path = window.location.pathname.replace(/\/+$/, '') || '/';
+    let hash = window.location.hash.toLowerCase();
+    if (hash === '#student-portal' || path === '/student-portal' || path === '/portal') {
+      window.history.replaceState({}, '', '/#home');
+      path = '/';
+      hash = '#home';
+    }
 
     if (hash.startsWith('#course-')) {
       const courseId = hash.slice('#course-'.length);
@@ -520,22 +519,18 @@ export default function App() {
         return;
       }
     }
-    const routePages: Record<string, 'home' | 'academics' | 'portal' | 'apply' | undefined> = {
+    const routePages: Record<string, 'home' | 'academics' | 'apply' | undefined> = {
       '/academics': 'academics',
       '/courses': 'academics',
-      '/student-portal': 'portal',
-      '/portal': 'portal',
       '/apply': 'apply',
       '#home': 'home',
       '#academics': 'academics',
       '#academics-programmes': 'academics',
       '#academics-departments': 'academics',
       '#courses': 'academics',
-      '#student-portal': 'portal',
-      '#portal': 'portal',
       '#apply': 'apply'
     };
-    const page: 'home' | 'academics' | 'portal' | 'apply' = routePages[hash] || routePages[path] || 'home';
+    const page: 'home' | 'academics' | 'apply' = routePages[hash] || routePages[path] || 'home';
     currentPageRef.current = page;
     setCurrentPage(page);
 
@@ -644,11 +639,10 @@ export default function App() {
     if (whatsappSent) backGuardArmedRef.current = false;
   }, [whatsappSent]);
 
-  const navigateTo = (page: 'home' | 'academics' | 'portal' | 'apply', anchor?: string) => {
+  const navigateTo = (page: 'home' | 'academics' | 'apply', anchor?: string) => {
     const performNavigation = () => {
-      const routeHashes: Record<'academics' | 'portal' | 'apply', string> = {
+      const routeHashes: Record<'academics' | 'apply', string> = {
         academics: anchor ? `#${anchor.replace(/^#/, '')}` : '#academics',
-        portal: '#student-portal',
         apply: '#apply'
       };
       const destination = page === 'home'
@@ -907,11 +901,6 @@ export default function App() {
     !whatsappSent &&
     hasApplicationProgress &&
     dismissedReminderKey !== applicationReminderKey;
-
-  const handlePortalLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoggedInStudent(true);
-  };
 
   const normalizeCourseSearch = (value: string) =>
     value.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
@@ -1219,19 +1208,6 @@ export default function App() {
                     ))}
                   </div>
                 )}
-              </li>
-              <li>
-                <a
-                  href="/#student-portal"
-                  className={`nav-link ${activeNavItem === 'portal' ? 'active' : ''}`}
-                  aria-current={activeNavItem === 'portal' ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateTo('portal');
-                  }}
-                >
-                  Student portal
-                </a>
               </li>
               <li>
                 <a
@@ -2142,168 +2118,6 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          PAGE VIEW: STUDENT PORTAL
-          ===================================================================== */}
-      {currentPage === 'portal' && (
-        <main className="wrap">
-          <div className="ph1">
-            <h1>Student portal</h1>
-            <p>Log in to see your attendance, marks, fees and documents.</p>
-          </div>
-
-          <div className="demo">
-            Demo screens with sample data. A real login needs a backend and your college records (ERP). Any ID and password work here.
-          </div>
-
-          {!isLoggedInStudent ? (
-            <div className="panel" id="lg">
-              <form className="f" onSubmit={handlePortalLogin}>
-                <label>
-                  Register number
-                  <input
-                    id="u"
-                    type="text"
-                    value={portalUsername}
-                    onChange={(e) => setPortalUsername(e.target.value)}
-                    placeholder="e.g. HMC24IT012"
-                    required
-                    autoComplete="username"
-                  />
-                </label>
-                <label>
-                  Password
-                  <input
-                    id="pw"
-                    type={showPortalPassword ? 'text' : 'password'}
-                    value={portalPassword}
-                    onChange={(e) => setPortalPassword(e.target.value)}
-                    placeholder="Enter password"
-                    required
-                    autoComplete="current-password"
-                  />
-                </label>
-                <label style={{ display: 'flex', gap: '8px', alignItems: 'center', fontWeight: 500, cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    checked={showPortalPassword}
-                    onChange={(e) => setShowPortalPassword(e.target.checked)}
-                    style={{ width: 'auto', minHeight: 0 }}
-                  />
-                  <span>Show password</span>
-                </label>
-                <button className="btn p" type="submit">
-                  Log in
-                </button>
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert('Password reset link sent to registered email address or contact college office.');
-                  }}
-                  style={{ color: 'var(--green2)', fontSize: '14px', textDecoration: 'underline' }}
-                >
-                  Forgot password?
-                </a>
-              </form>
-            </div>
-          ) : (
-            <div id="db">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-                <h2 className="sh" style={{ margin: 0, fontSize: '26px' }}>
-                  Welcome, {portalUsername || 'Student'}
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setIsLoggedInStudent(false)}
-                  className="btn s"
-                  style={{ minHeight: '36px', padding: '6px 16px', fontSize: '13.5px' }}
-                >
-                  Log out
-                </button>
-              </div>
-
-              <div className="g3">
-                <div className="panel">
-                  <div style={{ color: 'var(--muted)', fontSize: '14px', fontWeight: 600 }}>Attendance</div>
-                  <div className="bn" style={{ color: 'var(--green2)' }}>86%</div>
-                </div>
-                <div className="panel">
-                  <div style={{ color: 'var(--muted)', fontSize: '14px', fontWeight: 600 }}>Pending fees</div>
-                  <div className="bn" style={{ color: '#111827' }}>₹ 0</div>
-                </div>
-                <div className="panel">
-                  <div style={{ color: 'var(--muted)', fontSize: '14px', fontWeight: 600 }}>Next exam</div>
-                  <div className="bn" style={{ fontSize: '24px', color: 'var(--coral)' }}>Nov 24, 2026</div>
-                </div>
-              </div>
-
-              <div className="panel" style={{ marginTop: '24px' }}>
-                <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Internal marks</h3>
-                <div className="tw">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Subject</th>
-                        <th>Marks</th>
-                        <th>Out of</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Data Structures &amp; Algorithms</td>
-                        <td style={{ fontWeight: 700 }}>18</td>
-                        <td>20</td>
-                      </tr>
-                      <tr>
-                        <td>Database Management Systems</td>
-                        <td style={{ fontWeight: 700 }}>16</td>
-                        <td>20</td>
-                      </tr>
-                      <tr>
-                        <td>Computer Networks</td>
-                        <td style={{ fontWeight: 700 }}>19</td>
-                        <td>20</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="panel">
-                <h3 style={{ marginBottom: '10px', fontSize: '20px' }}>Documents</h3>
-                <p style={{ margin: 0, color: '#374151', fontSize: '15px' }}>
-                  <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading Student Digital ID card...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                    ID card
-                  </a>{' '}
-                  •{' '}
-                  <a href="#" onClick={(e) => { e.preventDefault(); alert('Generating Bonafide certificate...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                    Bonafide certificate
-                  </a>{' '}
-                  •{' '}
-                  <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading Hall ticket...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                    Hall ticket
-                  </a>{' '}
-                  •{' '}
-                  <a href="#" onClick={(e) => { e.preventDefault(); alert('Downloading Fee receipts archive...'); }} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                    Fee receipts
-                  </a>
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className="btn s"
-                onClick={() => openApplicationForm()}
-                style={{ marginTop: '10px' }}
-              >
-                Apply for a Programme
-              </button>
-            </div>
-          )}
-        </main>
-      )}
-
-      {/* =====================================================================
           PAGE VIEW: COURSE DETAIL (FULL-SCREEN CLEAN PAGE)
           ===================================================================== */}
       {currentPage === 'course' && selectedCourseInfo && (
@@ -2438,15 +2252,6 @@ export default function App() {
                   onClick={(e) => { e.preventDefault(); navigateTo('academics'); }}
                 >
                   Academics &amp; Programmes
-                </a>
-              </li>
-<li>
-                <a
-                  href="/#student-portal"
-                  className="site-footer-link"
-                  onClick={(e) => { e.preventDefault(); navigateTo('portal'); }}
-                >
-                  Student Portal
                 </a>
               </li>
               <li>
